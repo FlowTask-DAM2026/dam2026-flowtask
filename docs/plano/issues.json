@@ -1,765 +1,1126 @@
 {
-  "milestones": [
+  "labels_rename": {
+    "docs": "documentation",
+    "testes": "testing",
+    "parser": "voz"
+  },
+  "labels_new": {
+    "epic": [
+      "5319e7",
+      "Agrupa as tarefas de uma fase"
+    ],
+    "security": [
+      "b60205",
+      "Alteração sensível para a segurança"
+    ],
+    "decision": [
+      "d876e3",
+      "Uma decisão a tomar e registar num ADR"
+    ],
+    "documentation": [
+      "0075ca",
+      "Documentação, README, relatório"
+    ],
+    "testing": [
+      "fbca04",
+      "Testes automáticos, manuais e walkthroughs"
+    ]
+  },
+  "milestone": {
+    "title": "Entrega DAM — janeiro 2027",
+    "due_on": "2027-01-06T23:59:59Z",
+    "description": "Entrega do trabalho de DAM 2026/27: app na Google Play, APK, código e relatório."
+  },
+  "epics": [
     {
-      "title": "F0 · Fundações",
-      "due_on": "2026-12-08T23:59:59Z",
-      "description": "Estrutura da app e do backend, dependências, navegação e ecrã Sobre."
+      "phase": "F0",
+      "title": "Fase 0 — Fundações",
+      "body": "> **Fase 0** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Objetivo\n\nA app e o backend existem com a arquitetura dos ADRs, compilam e arrancam, e o ecrã Sobre obrigatório já está lá.\n\n## Âmbito\n\n- {{T-01}} [0.1] Estrutura de pacotes e AppContainer\n- {{T-02}} [0.2] Adicionar dependências base ao version catalog\n- {{T-03}} [0.3] Navegação e esqueleto dos ecrãs\n- {{T-04}} [0.4] Ecrã Sobre (obrigatório pela UC)\n- {{T-05}} [0.5] Esqueleto do backend Spring Boot em backend/\n- {{T-06}} [0.6] Configuração por variáveis de ambiente e base de dados local\n\n## Concluída quando\n\n- [ ] A app compila e navega entre todos os ecrãs (vazios)\n- [ ] O ecrã Sobre está acessível a partir do ecrã inicial\n- [ ] O backend arranca localmente e `/actuator/health` responde UP\n- [ ] Nenhum segredo está no repositório\n\nAs tarefas desta fase são as suas sub-issues.\n\n## Dependências\n\nNenhuma.\n\n## Notas\n\n**Porquê nesta ordem.** Mexer na estrutura de pacotes e nas dependências toca em tudo. Feito agora, move só esqueletos; feito depois, move comportamento e testes.\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 0 — Fundações*",
+      "labels": [
+        "epic"
+      ],
+      "size": "M"
     },
     {
-      "title": "F1 · Backend base",
-      "due_on": "2026-12-13T23:59:59Z",
-      "description": "Base de dados, API REST de boards, tarefas e eventos, deploy no Render com Neon."
+      "phase": "F1",
+      "title": "Fase 1 — Backend base",
+      "body": "> **Fase 1** · Tamanho **L** · Fonte: FlowTask-Plan-1\n\n## Objetivo\n\nO backend guarda boards, tarefas e eventos numa base de dados real, com validação e erros uniformes, e já está publicado no Render.\n\n## Âmbito\n\n- {{T-07}} [1.1] Modelo de dados e migrações Flyway\n- {{T-08}} [1.2] Entidades JPA e repositórios\n- {{T-09}} [1.3] Tratamento de erros uniforme\n- {{T-10}} [1.4] API REST de boards\n- {{T-11}} [1.5] API REST de tarefas\n- {{T-12}} [1.6] API REST de eventos\n- {{T-13}} [1.7] Deploy no Render com base de dados no Neon\n- {{T-14}} [1.8] Dados de exemplo realistas e utilizadores de teste\n\n## Concluída quando\n\n- [ ] As migrações Flyway correm do zero numa base de dados vazia\n- [ ] Os endpoints de boards, tarefas e eventos validam os dados e devolvem erros no formato uniforme\n- [ ] O URL público do Render responde em `/actuator/health`\n- [ ] Há dados de exemplo realistas para os utilizadores de teste\n\nAs tarefas desta fase são as suas sub-issues.\n\n## Dependências\n\nBloqueada por {{EPIC-F0}}.\n\n## Notas\n\n**Porquê nesta ordem.** O deploy entra cedo porque 512 MB para Spring Boot é o maior risco técnico do alojamento grátis (ADR-0004).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 1 — Backend base*",
+      "labels": [
+        "epic"
+      ],
+      "size": "L"
     },
     {
-      "title": "F2 · Autenticação",
-      "due_on": "2026-12-17T23:59:59Z",
-      "description": "Registo, login com email e Google, JWT, controlo de acesso, camada de rede da app."
+      "phase": "F2",
+      "title": "Fase 2 — Autenticação",
+      "body": "> **Fase 2** · Tamanho **L** · Fonte: FlowTask-Plan-1\n\n## Objetivo\n\nUm utilizador cria conta ou entra com email ou Google, fica com sessão guardada, e só vê os seus dados.\n\n## Âmbito\n\n- {{T-16}} [2.1] Registo e login com email e password\n- {{T-17}} [2.2] Spring Security e controlo de acesso\n- {{T-15}} [2.3] Testes de integração da API\n- {{T-18}} [2.4] Configurar OAuth no Google Cloud Console\n- {{T-19}} [2.5] Login com Google no backend\n- {{T-20}} [2.6] Camada de rede com Retrofit e OkHttp\n- {{T-21}} [2.7] Guardar a sessão em segurança\n- {{T-22}} [2.8] Ecrãs de login e registo\n- {{T-23}} [2.9] Login com Google na app\n- {{T-55}} [2.10] Walkthrough da fase 2 (autenticação)\n\n## Concluída quando\n\n- [ ] Pedido sem token devolve 401 e pedido a recurso de outro utilizador devolve 404\n- [ ] Um token expirado é renovado sem o utilizador perceber\n- [ ] Os testes de integração da API passam\n- [ ] O walkthrough da fase passa no emulador e num telemóvel físico\n\nAs tarefas desta fase são as suas sub-issues.\n\n## Dependências\n\nBloqueada por {{EPIC-F1}}.\n\n## Notas\n\n**Porquê nesta ordem.** Sem autenticação, os endpoints de dados teriam de receber o id do utilizador como parâmetro e seriam reescritos depois.\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 2 — Autenticação*",
+      "labels": [
+        "epic"
+      ],
+      "size": "L"
     },
     {
-      "title": "F3 · Boards e tarefas",
-      "due_on": "2026-12-21T23:59:59Z",
-      "description": "Cache Room, lista de boards, board Kanban e formulário de tarefa na app."
+      "phase": "F3",
+      "title": "Fase 3 — Boards e tarefas",
+      "body": "> **Fase 3** · Tamanho **L** · Fonte: FlowTask-Plan-1\n\n## Objetivo\n\nNa app, o utilizador gere os seus boards Kanban e as tarefas de cada um, e continua a ver o que já carregou quando está sem rede.\n\n## Âmbito\n\n- {{T-24}} [3.1] Base de dados Room\n- {{T-25}} [3.2] Repositórios de boards e tarefas\n- {{T-26}} [3.3] Ecrã de lista de boards\n- {{T-27}} [3.4] Ecrã do board Kanban\n- {{T-28}} [3.5] Formulário de tarefa (criar e editar)\n- {{T-29}} [3.6] Detalhe e remoção de tarefa\n- {{T-56}} [3.7] Walkthrough da fase 3 (boards e tarefas)\n\n## Concluída quando\n\n- [ ] Criar, editar, mover e apagar tarefas funciona contra o backend em produção\n- [ ] Apagar exige sempre confirmação\n- [ ] Sem rede, os dados já vistos continuam visíveis\n- [ ] O walkthrough da fase passa\n\nAs tarefas desta fase são as suas sub-issues.\n\n## Dependências\n\nBloqueada por {{EPIC-F2}}.\n\n## Notas\n\n**Porquê nesta ordem.** O formulário de tarefa é reaproveitado pelo ecrã de confirmação de voz (ADR-0012), por isso tem de existir antes da Fase 5.\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 3 — Boards e tarefas*",
+      "labels": [
+        "epic"
+      ],
+      "size": "L"
     },
     {
-      "title": "F4 · Calendário e eventos",
-      "due_on": "2026-12-23T23:59:59Z",
-      "description": "Vista de calendário, formulário e gestão de eventos na app."
+      "phase": "F4",
+      "title": "Fase 4 — Calendário e eventos",
+      "body": "> **Fase 4** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Objetivo\n\nNa app, o utilizador vê o seu calendário mensal e cria, edita e apaga eventos.\n\n## Âmbito\n\n- {{T-30}} [4.1] Repositório de eventos\n- {{T-31}} [4.2] Ecrã de calendário\n- {{T-32}} [4.3] Formulário de evento (criar e editar)\n- {{T-33}} [4.4] Detalhe e remoção de evento\n- {{T-57}} [4.5] Walkthrough da fase 4 (calendário)\n\n## Concluída quando\n\n- [ ] Os eventos aparecem no dia certo\n- [ ] Não é possível guardar um evento com fim antes do início\n- [ ] O walkthrough da fase passa\n\nAs tarefas desta fase são as suas sub-issues.\n\n## Dependências\n\nBloqueada por {{EPIC-F3}}.\n\n## Notas\n\n**Porquê nesta ordem.** Tal como o formulário de tarefa, o de evento é reaproveitado pela voz.\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 4 — Calendário e eventos*",
+      "labels": [
+        "epic"
+      ],
+      "size": "M"
     },
     {
-      "title": "F5 · Voz",
-      "due_on": "2026-12-30T23:59:59Z",
-      "description": "Gravação, transcrição via backend e Groq, parser de comandos e ecrã de confirmação."
+      "phase": "F5",
+      "title": "Fase 5 — Voz",
+      "body": "> **Fase 5** · Tamanho **L** · Fonte: FlowTask-Plan-1\n\n## Objetivo\n\nO utilizador fala um comando, vê o que foi entendido, corrige se for preciso, e a tarefa ou o evento é criado.\n\n## Âmbito\n\n- {{T-34}} [5.1] Criar conta e chave da Groq\n- {{T-35}} [5.2] Endpoint de transcrição\n- {{T-36}} [5.3] Permissão do microfone\n- {{T-37}} [5.4] Gravação de áudio\n- {{T-38}} [5.5] Envio do áudio e receção do texto\n- {{T-39}} [5.6] Parser: normalização e deteção da ação\n- {{T-40}} [5.7] Parser: extração de campos por palavra-chave\n- {{T-41}} [5.8] Parser: datas e horas em português\n- {{T-42}} [5.9] Testes do parser com transcrições reais\n- {{T-43}} [5.10] Ecrã de confirmação do comando\n- {{T-44}} [5.11] Ecrã de ajuda com exemplos de comandos\n- {{T-58}} [5.12] Walkthrough da fase 5 (voz)\n\n## Concluída quando\n\n- [ ] Os testes unitários do parser passam, incluindo os exemplos do ADR-0011\n- [ ] Pelo menos 80% dos comandos reais bem formados são interpretados corretamente\n- [ ] Nenhum comando é executado sem confirmação\n- [ ] O walkthrough da fase passa num telemóvel físico\n\nAs tarefas desta fase são as suas sub-issues.\n\n## Dependências\n\nBloqueada por {{EPIC-F4}}.\n\n## Notas\n\n**Porquê nesta ordem.** É a funcionalidade central, mas depende de tudo o resto. O parser é Kotlin puro e pode avançar em paralelo desde o início.\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 5 — Voz*",
+      "labels": [
+        "epic"
+      ],
+      "size": "L"
     },
     {
-      "title": "F6 · Qualidade",
-      "due_on": "2027-01-03T23:59:59Z",
-      "description": "Erros, estados sem rede, usabilidade, comentários, README e testes finais."
+      "phase": "F6",
+      "title": "Fase 6 — Qualidade",
+      "body": "> **Fase 6** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Objetivo\n\nA app cumpre todas as regras de avaliação da UC: erros claros, usabilidade, código comentado e documentação.\n\n## Âmbito\n\n- {{T-45}} [6.1] Estados de erro, sem rede e servidor a acordar\n- {{T-46}} [6.2] Revisão de usabilidade e acessibilidade\n- {{T-47}} [6.3] Comentários, formatação e referências a código de terceiros\n- {{T-48}} [6.4] README do repositório\n- {{T-49}} [6.5] Teste de ponta a ponta com a lista de regras da UC\n\n## Concluída quando\n\n- [ ] Nenhum ecrã fica em branco ou falha sem explicação\n- [ ] Todos os requisitos da tabela de ADRs estão verificados\n- [ ] O README permite correr o projeto\n\nAs tarefas desta fase são as suas sub-issues.\n\n## Dependências\n\nBloqueada por {{EPIC-F5}}.\n\n## Notas\n\n**Porquê nesta ordem.** Agrupa o que só se consegue rever com a app completa.\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 6 — Qualidade*",
+      "labels": [
+        "epic"
+      ],
+      "size": "M"
     },
     {
-      "title": "F7 · Entrega",
-      "due_on": "2027-01-06T23:59:59Z",
-      "description": "Assinatura, Google Play, APK, relatório e disponibilidade para a avaliação."
+      "phase": "F7",
+      "title": "Fase 7 — Entrega",
+      "body": "> **Fase 7** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Objetivo\n\nA app está publicada na Google Play, entregue no e-learning, e o backend fica disponível durante toda a avaliação.\n\n## Âmbito\n\n- {{T-50}} [7.1] Assinatura e builds de release\n- {{T-51}} [7.2] Publicação na Google Play\n- {{T-52}} [7.3] Relatório PDF\n- {{T-53}} [7.4] Disponibilidade durante a avaliação\n- {{T-54}} [7.5] Preparar a defesa\n\n## Concluída quando\n\n- [ ] A app está na Google Play\n- [ ] APK, código e relatório PDF entregues no e-learning\n- [ ] O repositório é público\n- [ ] O backend responde no dia da defesa\n\nAs tarefas desta fase são as suas sub-issues.\n\n## Dependências\n\nBloqueada por {{EPIC-F6}}.\n\n## Notas\n\n**Porquê nesta ordem.** A revisão da Google Play pode demorar dias, por isso esta fase deve começar com margem antes do prazo.\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 7 — Entrega*",
+      "labels": [
+        "epic"
+      ],
+      "size": "M"
     }
   ],
-  "issues": [
+  "tasks": [
     {
       "id": "T-01",
-      "title": "Estrutura de pacotes e AppContainer",
-      "milestone": "F0 · Fundações",
+      "number_hint": 1,
+      "phase": "F0",
+      "code": "0.1",
+      "title": "[0.1] Estrutura de pacotes e AppContainer",
+      "body": "> Tarefa **0.1** · Parte de {{EPIC-F0}} (Fase 0 — Fundações) · Prioridade **P0** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nCriar a estrutura base da app segundo a arquitetura MVVM simples com injeção manual de dependências.\n\n## Âmbito\n\n- Criar os pacotes `ui/`, `data/remote/`, `data/local/`, `data/repository/`, `parser/` e `di/`\n- Criar `FlowTaskApplication` e registá-la no `AndroidManifest.xml`\n- Criar `AppContainer` (vazio por agora) e um helper para `ViewModelProvider.Factory`\n- Remover o `Greeting` do template\n\n## Critérios de aceitação\n\n- [ ] A app arranca e o `AppContainer` é acessível a partir dos ViewModels\n- [ ] A estrutura de pacotes está documentada no README\n\n## Dependências\n\nNenhuma.\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 0 — Fundações*\n- [ADR-0013](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0013-arquitetura-da-app-mvvm-simples.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app"
       ],
-      "deps": [],
-      "body": "**Fase:** F0 · Fundações  \n**ID no plano:** T-01  \n**ADRs:** ADR-0013\n\n## Objetivo\nCriar a estrutura base da app segundo a arquitetura MVVM simples com injeção manual de dependências.\n\n## Tarefas\n- [ ] Criar os pacotes `ui/`, `data/remote/`, `data/local/`, `data/repository/`, `parser/` e `di/`\n- [ ] Criar `FlowTaskApplication` e registá-la no `AndroidManifest.xml`\n- [ ] Criar `AppContainer` (vazio por agora) e um helper para `ViewModelProvider.Factory`\n- [ ] Remover o `Greeting` do template\n\n## Critérios de aceitação\n- A app arranca e o `AppContainer` é acessível a partir dos ViewModels\n- A estrutura de pacotes está documentada no README"
+      "priority": "P0",
+      "size": "S",
+      "deps": []
     },
     {
       "id": "T-02",
-      "title": "Adicionar dependências base ao version catalog",
-      "milestone": "F0 · Fundações",
+      "number_hint": 2,
+      "phase": "F0",
+      "code": "0.2",
+      "title": "[0.2] Adicionar dependências base ao version catalog",
+      "body": "> Tarefa **0.2** · Parte de {{EPIC-F0}} (Fase 0 — Fundações) · Prioridade **P0** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nAdicionar as bibliotecas escolhidas ao `libs.versions.toml` e ao `app/build.gradle.kts`.\n\n## Âmbito\n\n- Navigation Compose e Lifecycle ViewModel Compose\n- Retrofit, OkHttp (logging) e kotlinx.serialization (plugin + converter)\n- Room com KSP (versão do KSP compatível com Kotlin 2.2.10)\n- DataStore Preferences\n- Credential Manager e Google Identity (`googleid`)\n- Atualizar as versões antigas do template (core-ktx, lifecycle, activity-compose)\n\n## Critérios de aceitação\n\n- [ ] O projeto compila sem avisos de versões incompatíveis\n- [ ] Cada biblioteca tem um comentário com o motivo no `build.gradle.kts`\n\n## Dependências\n\nBloqueada por {{T-01}} (0.1).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 0 — Fundações*\n- [ADR-0013](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0013-arquitetura-da-app-mvvm-simples.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app"
       ],
+      "priority": "P0",
+      "size": "S",
       "deps": [
         "T-01"
-      ],
-      "body": "**Fase:** F0 · Fundações  \n**ID no plano:** T-02  \n**ADRs:** ADR-0013\n\n## Objetivo\nAdicionar as bibliotecas escolhidas ao `libs.versions.toml` e ao `app/build.gradle.kts`.\n\n## Tarefas\n- [ ] Navigation Compose e Lifecycle ViewModel Compose\n- [ ] Retrofit, OkHttp (logging) e kotlinx.serialization (plugin + converter)\n- [ ] Room com KSP (versão do KSP compatível com Kotlin 2.2.10)\n- [ ] DataStore Preferences\n- [ ] Credential Manager e Google Identity (`googleid`)\n- [ ] Atualizar as versões antigas do template (core-ktx, lifecycle, activity-compose)\n\n## Critérios de aceitação\n- O projeto compila sem avisos de versões incompatíveis\n- Cada biblioteca tem um comentário com o motivo no `build.gradle.kts`\n\n## Depende de\n- T-01 (Estrutura de pacotes e AppContainer)"
+      ]
     },
     {
       "id": "T-03",
-      "title": "Navegação e esqueleto dos ecrãs",
-      "milestone": "F0 · Fundações",
+      "number_hint": 3,
+      "phase": "F0",
+      "code": "0.3",
+      "title": "[0.3] Navegação e esqueleto dos ecrãs",
+      "body": "> Tarefa **0.3** · Parte de {{EPIC-F0}} (Fase 0 — Fundações) · Prioridade **P0** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nDefinir as rotas da app e ecrãs vazios para cada uma.\n\n## Âmbito\n\n- `NavHost` com rotas: login, registo, boards, board/{id}, calendário, voz, confirmação, ajuda, sobre\n- Barra inferior com Boards e Calendário, e botão flutuante de microfone\n- Acesso ao ecrã Sobre a partir do ecrã inicial\n\n## Critérios de aceitação\n\n- [ ] É possível navegar entre todos os ecrãs (vazios)\n- [ ] O botão de voltar funciona como esperado\n\n## Dependências\n\nBloqueada por {{T-02}} (0.2).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 0 — Fundações*\n- [ADR-0013](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0013-arquitetura-da-app-mvvm-simples.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
         "ui"
       ],
+      "priority": "P0",
+      "size": "S",
       "deps": [
         "T-02"
-      ],
-      "body": "**Fase:** F0 · Fundações  \n**ID no plano:** T-03  \n**ADRs:** ADR-0013\n\n## Objetivo\nDefinir as rotas da app e ecrãs vazios para cada uma.\n\n## Tarefas\n- [ ] `NavHost` com rotas: login, registo, boards, board/{id}, calendário, voz, confirmação, ajuda, sobre\n- [ ] Barra inferior com Boards e Calendário, e botão flutuante de microfone\n- [ ] Acesso ao ecrã Sobre a partir do ecrã inicial\n\n## Critérios de aceitação\n- É possível navegar entre todos os ecrãs (vazios)\n- O botão de voltar funciona como esperado\n\n## Depende de\n- T-02 (Adicionar dependências base ao version catalog)"
+      ]
     },
     {
       "id": "T-04",
-      "title": "Ecrã Sobre (obrigatório pela UC)",
-      "milestone": "F0 · Fundações",
+      "number_hint": 4,
+      "phase": "F0",
+      "code": "0.4",
+      "title": "[0.4] Ecrã Sobre (obrigatório pela UC)",
+      "body": "> Tarefa **0.4** · Parte de {{EPIC-F0}} (Fase 0 — Fundações) · Prioridade **P0** · Tamanho **XS** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nCriar o ecrã exigido pelas regras de DAM, acessível a partir do ecrã inicial.\n\n## Âmbito\n\n- Curso (Licenciatura em Eng. Informática), UC (Desenvolvimento de Aplicações Móveis) e ano letivo 2026/27\n- Número, nome e fotografia de cada autor\n- Lista de bibliotecas, frameworks e serviços usados, com a origem (link)\n- Manter a lista atualizada sempre que se adiciona uma biblioteca\n\n## Critérios de aceitação\n\n- [ ] O ecrã está acessível a partir do ecrã inicial\n- [ ] Todas as bibliotecas do `build.gradle.kts` e serviços externos (Groq, Render, Neon) aparecem na lista\n\n## Dependências\n\nBloqueada por {{T-03}} (0.3).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 0 — Fundações*\n- [ADR-0014](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0014-fluxo-de-trabalho-github-e-entrega.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
         "ui",
         "entrega"
       ],
+      "priority": "P0",
+      "size": "XS",
       "deps": [
         "T-03"
-      ],
-      "body": "**Fase:** F0 · Fundações  \n**ID no plano:** T-04  \n**ADRs:** ADR-0014\n\n## Objetivo\nCriar o ecrã exigido pelas regras de DAM, acessível a partir do ecrã inicial.\n\n## Tarefas\n- [ ] Curso (Licenciatura em Eng. Informática), UC (Desenvolvimento de Aplicações Móveis) e ano letivo 2026/27\n- [ ] Número, nome e fotografia de cada autor\n- [ ] Lista de bibliotecas, frameworks e serviços usados, com a origem (link)\n- [ ] Manter a lista atualizada sempre que se adiciona uma biblioteca\n\n## Critérios de aceitação\n- O ecrã está acessível a partir do ecrã inicial\n- Todas as bibliotecas do `build.gradle.kts` e serviços externos (Groq, Render, Neon) aparecem na lista\n\n## Depende de\n- T-03 (Navegação e esqueleto dos ecrãs)"
+      ]
     },
     {
       "id": "T-05",
-      "title": "Esqueleto do backend Spring Boot em backend/",
-      "milestone": "F0 · Fundações",
+      "number_hint": 5,
+      "phase": "F0",
+      "code": "0.5",
+      "title": "[0.5] Esqueleto do backend Spring Boot em backend/",
+      "body": "> Tarefa **0.5** · Parte de {{EPIC-F0}} (Fase 0 — Fundações) · Prioridade **P0** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nCriar o projeto Spring Boot em Kotlin na pasta `backend/`, com build Gradle independente.\n\n## Âmbito\n\n- Gerar com Spring Initializr: Spring Boot 4.1, Kotlin, Gradle KTS, Java 21\n- Dependências: Web, Security, OAuth2 Resource Server, Data JPA, Validation, Flyway, PostgreSQL, Actuator\n- Garantir que `backend/` não entra no `settings.gradle.kts` da raiz\n- README do backend com instruções para correr localmente\n\n## Critérios de aceitação\n\n- [ ] `./gradlew bootRun` dentro de `backend/` arranca e `/actuator/health` responde UP\n\n## Dependências\n\nNenhuma.\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 0 — Fundações*\n- [ADR-0003](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0003-backend-rest-proprio-spring-boot.md), [ADR-0009](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0009-monorepo-app-e-backend.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome; o que depende da base de dados ou do Spring Security é testado contra PostgreSQL real.\n- [ ] Mudanças de esquema são migrações Flyway versionadas.\n- [ ] `./gradlew test` em `backend/` está verde.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "backend"
       ],
-      "deps": [],
-      "body": "**Fase:** F0 · Fundações  \n**ID no plano:** T-05  \n**ADRs:** ADR-0003, ADR-0009\n\n## Objetivo\nCriar o projeto Spring Boot em Kotlin na pasta `backend/`, com build Gradle independente.\n\n## Tarefas\n- [ ] Gerar com Spring Initializr: Spring Boot 4.1, Kotlin, Gradle KTS, Java 21\n- [ ] Dependências: Web, Security, OAuth2 Resource Server, Data JPA, Validation, Flyway, PostgreSQL, Actuator\n- [ ] Garantir que `backend/` não entra no `settings.gradle.kts` da raiz\n- [ ] README do backend com instruções para correr localmente\n\n## Critérios de aceitação\n- `./gradlew bootRun` dentro de `backend/` arranca e `/actuator/health` responde UP"
+      "priority": "P0",
+      "size": "M",
+      "deps": []
     },
     {
       "id": "T-06",
-      "title": "Configuração por variáveis de ambiente e base de dados local",
-      "milestone": "F0 · Fundações",
+      "number_hint": 6,
+      "phase": "F0",
+      "code": "0.6",
+      "title": "[0.6] Configuração por variáveis de ambiente e base de dados local",
+      "body": "> Tarefa **0.6** · Parte de {{EPIC-F0}} (Fase 0 — Fundações) · Prioridade **P0** · Tamanho **XS** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nPreparar a configuração para desenvolvimento local e produção sem segredos no repositório.\n\n## Âmbito\n\n- `application.yml` a ler `DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD`, `JWT_SECRET`, `GROQ_API_KEY`, `GOOGLE_CLIENT_ID`\n- Perfil `local` com PostgreSQL em Docker Compose (ou uma branch de desenvolvimento no Neon)\n- Ficheiro `.env.example` sem valores reais\n- Confirmar que `.env` está no `.gitignore`\n\n## Critérios de aceitação\n\n- [ ] Os dois membros conseguem correr o backend localmente\n- [ ] Nenhum segredo está no repositório\n\n## Dependências\n\nBloqueada por {{T-05}} (0.5).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 0 — Fundações*\n- [ADR-0004](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0004-alojamento-render-e-neon.md), [ADR-0014](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0014-fluxo-de-trabalho-github-e-entrega.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome; o que depende da base de dados ou do Spring Security é testado contra PostgreSQL real.\n- [ ] Mudanças de esquema são migrações Flyway versionadas.\n- [ ] `./gradlew test` em `backend/` está verde.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "backend",
         "infra"
       ],
+      "priority": "P0",
+      "size": "XS",
       "deps": [
         "T-05"
-      ],
-      "body": "**Fase:** F0 · Fundações  \n**ID no plano:** T-06  \n**ADRs:** ADR-0004, ADR-0014\n\n## Objetivo\nPreparar a configuração para desenvolvimento local e produção sem segredos no repositório.\n\n## Tarefas\n- [ ] `application.yml` a ler `DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD`, `JWT_SECRET`, `GROQ_API_KEY`, `GOOGLE_CLIENT_ID`\n- [ ] Perfil `local` com PostgreSQL em Docker Compose (ou uma branch de desenvolvimento no Neon)\n- [ ] Ficheiro `.env.example` sem valores reais\n- [ ] Confirmar que `.env` está no `.gitignore`\n\n## Critérios de aceitação\n- Os dois membros conseguem correr o backend localmente\n- Nenhum segredo está no repositório\n\n## Depende de\n- T-05 (Esqueleto do backend Spring Boot em backend/)"
+      ]
     },
     {
       "id": "T-07",
-      "title": "Modelo de dados e migrações Flyway",
-      "milestone": "F1 · Backend base",
+      "number_hint": 7,
+      "phase": "F1",
+      "code": "1.1",
+      "title": "[1.1] Modelo de dados e migrações Flyway",
+      "body": "> Tarefa **1.1** · Parte de {{EPIC-F1}} (Fase 1 — Backend base) · Prioridade **P0** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nCriar as tabelas do domínio com as restrições definidas no ADR-0010.\n\n## Âmbito\n\n- Tabelas `users`, `refresh_tokens`, `boards`, `tasks`, `events`\n- Nome do board único por utilizador; `ON DELETE CASCADE` de boards para tasks\n- Enums de prioridade (BAIXA, MEDIA, ALTA) e coluna (A_FAZER, EM_CURSO, CONCLUIDO)\n- Colunas `created_at` e `updated_at`\n\n## Critérios de aceitação\n\n- [ ] As migrações correm do zero numa base de dados vazia\n- [ ] O esquema corresponde ao ADR-0010\n\n## Dependências\n\nBloqueada por {{T-06}} (0.6).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 1 — Backend base*\n- [ADR-0010](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0010-modelo-de-dominio-boards-tarefas-eventos.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome; o que depende da base de dados ou do Spring Security é testado contra PostgreSQL real.\n- [ ] Mudanças de esquema são migrações Flyway versionadas.\n- [ ] `./gradlew test` em `backend/` está verde.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "backend"
       ],
+      "priority": "P0",
+      "size": "M",
       "deps": [
         "T-06"
-      ],
-      "body": "**Fase:** F1 · Backend base  \n**ID no plano:** T-07  \n**ADRs:** ADR-0010\n\n## Objetivo\nCriar as tabelas do domínio com as restrições definidas no ADR-0010.\n\n## Tarefas\n- [ ] Tabelas `users`, `refresh_tokens`, `boards`, `tasks`, `events`\n- [ ] Nome do board único por utilizador; `ON DELETE CASCADE` de boards para tasks\n- [ ] Enums de prioridade (BAIXA, MEDIA, ALTA) e coluna (A_FAZER, EM_CURSO, CONCLUIDO)\n- [ ] Colunas `created_at` e `updated_at`\n\n## Critérios de aceitação\n- As migrações correm do zero numa base de dados vazia\n- O esquema corresponde ao ADR-0010\n\n## Depende de\n- T-06 (Configuração por variáveis de ambiente e base de dados local)"
+      ]
     },
     {
       "id": "T-08",
-      "title": "Entidades JPA e repositórios",
-      "milestone": "F1 · Backend base",
+      "number_hint": 8,
+      "phase": "F1",
+      "code": "1.2",
+      "title": "[1.2] Entidades JPA e repositórios",
+      "body": "> Tarefa **1.2** · Parte de {{EPIC-F1}} (Fase 1 — Backend base) · Prioridade **P0** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nMapear as tabelas para entidades e criar os repositórios Spring Data.\n\n## Âmbito\n\n- Entidades `User`, `RefreshToken`, `Board`, `Task`, `Event`\n- Repositórios com consultas filtradas por utilizador (ex.: `findAllByOwnerId`)\n- DTOs de pedido e resposta separados das entidades\n\n## Critérios de aceitação\n\n- [ ] As entidades validam contra o esquema (`ddl-auto=validate`)\n\n## Dependências\n\nBloqueada por {{T-07}} (1.1).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 1 — Backend base*\n- [ADR-0003](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0003-backend-rest-proprio-spring-boot.md), [ADR-0010](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0010-modelo-de-dominio-boards-tarefas-eventos.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome; o que depende da base de dados ou do Spring Security é testado contra PostgreSQL real.\n- [ ] Mudanças de esquema são migrações Flyway versionadas.\n- [ ] `./gradlew test` em `backend/` está verde.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "backend"
       ],
+      "priority": "P0",
+      "size": "S",
       "deps": [
         "T-07"
-      ],
-      "body": "**Fase:** F1 · Backend base  \n**ID no plano:** T-08  \n**ADRs:** ADR-0003, ADR-0010\n\n## Objetivo\nMapear as tabelas para entidades e criar os repositórios Spring Data.\n\n## Tarefas\n- [ ] Entidades `User`, `RefreshToken`, `Board`, `Task`, `Event`\n- [ ] Repositórios com consultas filtradas por utilizador (ex.: `findAllByOwnerId`)\n- [ ] DTOs de pedido e resposta separados das entidades\n\n## Critérios de aceitação\n- As entidades validam contra o esquema (`ddl-auto=validate`)\n\n## Depende de\n- T-07 (Modelo de dados e migrações Flyway)"
+      ]
     },
     {
       "id": "T-09",
-      "title": "Tratamento de erros uniforme",
-      "milestone": "F1 · Backend base",
+      "number_hint": 9,
+      "phase": "F1",
+      "code": "1.3",
+      "title": "[1.3] Tratamento de erros uniforme",
+      "body": "> Tarefa **1.3** · Parte de {{EPIC-F1}} (Fase 1 — Backend base) · Prioridade **P0** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nDevolver erros num formato JSON único e em português, para a app mostrar mensagens claras.\n\n## Âmbito\n\n- `@RestControllerAdvice` para validação (400), não encontrado (404), proibido (403), conflito (409) e erro interno (500)\n- Formato: `{ \"codigo\": ..., \"mensagem\": ..., \"campos\": { campo: mensagem } }`\n\n## Critérios de aceitação\n\n- [ ] Um pedido inválido devolve 400 com a mensagem de cada campo em português\n\n## Dependências\n\nBloqueada por {{T-05}} (0.5).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 1 — Backend base*\n- [ADR-0003](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0003-backend-rest-proprio-spring-boot.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome; o que depende da base de dados ou do Spring Security é testado contra PostgreSQL real.\n- [ ] Mudanças de esquema são migrações Flyway versionadas.\n- [ ] `./gradlew test` em `backend/` está verde.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "backend"
       ],
+      "priority": "P0",
+      "size": "S",
       "deps": [
         "T-05"
-      ],
-      "body": "**Fase:** F1 · Backend base  \n**ID no plano:** T-09  \n**ADRs:** ADR-0003\n\n## Objetivo\nDevolver erros num formato JSON único e em português, para a app mostrar mensagens claras.\n\n## Tarefas\n- [ ] `@RestControllerAdvice` para validação (400), não encontrado (404), proibido (403), conflito (409) e erro interno (500)\n- [ ] Formato: `{ \"codigo\": ..., \"mensagem\": ..., \"campos\": { campo: mensagem } }`\n\n## Critérios de aceitação\n- Um pedido inválido devolve 400 com a mensagem de cada campo em português\n\n## Depende de\n- T-05 (Esqueleto do backend Spring Boot em backend/)"
+      ]
     },
     {
       "id": "T-10",
-      "title": "API REST de boards",
-      "milestone": "F1 · Backend base",
+      "number_hint": 10,
+      "phase": "F1",
+      "code": "1.4",
+      "title": "[1.4] API REST de boards",
+      "body": "> Tarefa **1.4** · Parte de {{EPIC-F1}} (Fase 1 — Backend base) · Prioridade **P0** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nCRUD de boards do utilizador autenticado.\n\n## Âmbito\n\n- `GET/POST /api/boards`, `GET/PUT/DELETE /api/boards/{id}`\n- Validação: nome obrigatório, até 50 caracteres, único por utilizador (409 se repetido)\n- Apagar um board apaga as suas tarefas\n\n## Critérios de aceitação\n\n- [ ] Todos os endpoints só veem os boards do próprio utilizador\n\n## Dependências\n\nBloqueada por {{T-08}} (1.2), {{T-09}} (1.3).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 1 — Backend base*\n- [ADR-0010](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0010-modelo-de-dominio-boards-tarefas-eventos.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome; o que depende da base de dados ou do Spring Security é testado contra PostgreSQL real.\n- [ ] Mudanças de esquema são migrações Flyway versionadas.\n- [ ] `./gradlew test` em `backend/` está verde.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "backend",
         "kanban"
       ],
+      "priority": "P0",
+      "size": "S",
       "deps": [
         "T-08",
         "T-09"
-      ],
-      "body": "**Fase:** F1 · Backend base  \n**ID no plano:** T-10  \n**ADRs:** ADR-0010\n\n## Objetivo\nCRUD de boards do utilizador autenticado.\n\n## Tarefas\n- [ ] `GET/POST /api/boards`, `GET/PUT/DELETE /api/boards/{id}`\n- [ ] Validação: nome obrigatório, até 50 caracteres, único por utilizador (409 se repetido)\n- [ ] Apagar um board apaga as suas tarefas\n\n## Critérios de aceitação\n- Todos os endpoints só veem os boards do próprio utilizador\n\n## Depende de\n- T-08 (Entidades JPA e repositórios)\n- T-09 (Tratamento de erros uniforme)"
+      ]
     },
     {
       "id": "T-11",
-      "title": "API REST de tarefas",
-      "milestone": "F1 · Backend base",
+      "number_hint": 11,
+      "phase": "F1",
+      "code": "1.5",
+      "title": "[1.5] API REST de tarefas",
+      "body": "> Tarefa **1.5** · Parte de {{EPIC-F1}} (Fase 1 — Backend base) · Prioridade **P0** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nCRUD de tarefas dentro de um board.\n\n## Âmbito\n\n- `GET/POST /api/boards/{boardId}/tasks`, `GET/PUT/DELETE /api/tasks/{id}`\n- `PATCH /api/tasks/{id}/coluna` para mover entre colunas\n- Validação: título obrigatório até 100, descrição até 1000, data limite não pode estar no passado ao criar, prioridade Média por omissão\n\n## Critérios de aceitação\n\n- [ ] Não é possível criar ou ver tarefas num board de outro utilizador\n\n## Dependências\n\nBloqueada por {{T-10}} (1.4).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 1 — Backend base*\n- [ADR-0010](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0010-modelo-de-dominio-boards-tarefas-eventos.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome; o que depende da base de dados ou do Spring Security é testado contra PostgreSQL real.\n- [ ] Mudanças de esquema são migrações Flyway versionadas.\n- [ ] `./gradlew test` em `backend/` está verde.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "backend",
         "kanban"
       ],
+      "priority": "P0",
+      "size": "M",
       "deps": [
         "T-10"
-      ],
-      "body": "**Fase:** F1 · Backend base  \n**ID no plano:** T-11  \n**ADRs:** ADR-0010\n\n## Objetivo\nCRUD de tarefas dentro de um board.\n\n## Tarefas\n- [ ] `GET/POST /api/boards/{boardId}/tasks`, `GET/PUT/DELETE /api/tasks/{id}`\n- [ ] `PATCH /api/tasks/{id}/coluna` para mover entre colunas\n- [ ] Validação: título obrigatório até 100, descrição até 1000, data limite não pode estar no passado ao criar, prioridade Média por omissão\n\n## Critérios de aceitação\n- Não é possível criar ou ver tarefas num board de outro utilizador\n\n## Depende de\n- T-10 (API REST de boards)"
+      ]
     },
     {
       "id": "T-12",
-      "title": "API REST de eventos",
-      "milestone": "F1 · Backend base",
+      "number_hint": 12,
+      "phase": "F1",
+      "code": "1.6",
+      "title": "[1.6] API REST de eventos",
+      "body": "> Tarefa **1.6** · Parte de {{EPIC-F1}} (Fase 1 — Backend base) · Prioridade **P0** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nCRUD de eventos do calendário do utilizador.\n\n## Âmbito\n\n- `GET /api/events?de=AAAA-MM-DD&ate=AAAA-MM-DD`, `POST /api/events`, `GET/PUT/DELETE /api/events/{id}`\n- Validação: título obrigatório, data e hora de início obrigatórias, fim posterior ao início, fim por omissão = início + 1 hora\n- Título por omissão \"Reunião\" quando o pedido indica tipo reunião sem título\n\n## Critérios de aceitação\n\n- [ ] Os eventos são filtrados por intervalo de datas e por utilizador\n\n## Dependências\n\nBloqueada por {{T-08}} (1.2), {{T-09}} (1.3).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 1 — Backend base*\n- [ADR-0010](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0010-modelo-de-dominio-boards-tarefas-eventos.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome; o que depende da base de dados ou do Spring Security é testado contra PostgreSQL real.\n- [ ] Mudanças de esquema são migrações Flyway versionadas.\n- [ ] `./gradlew test` em `backend/` está verde.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "backend",
         "calendario"
       ],
+      "priority": "P0",
+      "size": "M",
       "deps": [
         "T-08",
         "T-09"
-      ],
-      "body": "**Fase:** F1 · Backend base  \n**ID no plano:** T-12  \n**ADRs:** ADR-0010\n\n## Objetivo\nCRUD de eventos do calendário do utilizador.\n\n## Tarefas\n- [ ] `GET /api/events?de=AAAA-MM-DD&ate=AAAA-MM-DD`, `POST /api/events`, `GET/PUT/DELETE /api/events/{id}`\n- [ ] Validação: título obrigatório, data e hora de início obrigatórias, fim posterior ao início, fim por omissão = início + 1 hora\n- [ ] Título por omissão \"Reunião\" quando o pedido indica tipo reunião sem título\n\n## Critérios de aceitação\n- Os eventos são filtrados por intervalo de datas e por utilizador\n\n## Depende de\n- T-08 (Entidades JPA e repositórios)\n- T-09 (Tratamento de erros uniforme)"
+      ]
     },
     {
       "id": "T-13",
-      "title": "Deploy no Render com base de dados no Neon",
-      "milestone": "F1 · Backend base",
+      "number_hint": 13,
+      "phase": "F1",
+      "code": "1.7",
+      "title": "[1.7] Deploy no Render com base de dados no Neon",
+      "body": "> Tarefa **1.7** · Parte de {{EPIC-F1}} (Fase 1 — Backend base) · Prioridade **P0** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nPôr o backend acessível na Internet com custo zero.\n\n## Âmbito\n\n- Criar projeto e base de dados no Neon (plano grátis)\n- Dockerfile multi-stage em `backend/` (build com Gradle, runtime JRE 21)\n- Opções JVM para 512 MB: `-XX:MaxRAMPercentage=75 -XX:+UseSerialGC`\n- Web service grátis no Render com raiz `backend/`, variáveis de ambiente e health check `/actuator/health`\n- Deploy automático a cada push na `main`\n\n## Critérios de aceitação\n\n- [ ] O URL público responde em `/actuator/health`\n- [ ] A app de testes (Postman/curl) consegue criar um board em produção\n\n## Dependências\n\nBloqueada por {{T-07}} (1.1).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 1 — Backend base*\n- [ADR-0004](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0004-alojamento-render-e-neon.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome; o que depende da base de dados ou do Spring Security é testado contra PostgreSQL real.\n- [ ] Mudanças de esquema são migrações Flyway versionadas.\n- [ ] `./gradlew test` em `backend/` está verde.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "backend",
         "infra"
       ],
+      "priority": "P0",
+      "size": "M",
       "deps": [
         "T-07"
-      ],
-      "body": "**Fase:** F1 · Backend base  \n**ID no plano:** T-13  \n**ADRs:** ADR-0004\n\n## Objetivo\nPôr o backend acessível na Internet com custo zero.\n\n## Tarefas\n- [ ] Criar projeto e base de dados no Neon (plano grátis)\n- [ ] Dockerfile multi-stage em `backend/` (build com Gradle, runtime JRE 21)\n- [ ] Opções JVM para 512 MB: `-XX:MaxRAMPercentage=75 -XX:+UseSerialGC`\n- [ ] Web service grátis no Render com raiz `backend/`, variáveis de ambiente e health check `/actuator/health`\n- [ ] Deploy automático a cada push na `main`\n\n## Critérios de aceitação\n- O URL público responde em `/actuator/health`\n- A app de testes (Postman/curl) consegue criar um board em produção\n\n## Depende de\n- T-07 (Modelo de dados e migrações Flyway)"
+      ]
     },
     {
       "id": "T-14",
-      "title": "Dados de exemplo realistas e utilizadores de teste",
-      "milestone": "F1 · Backend base",
+      "number_hint": 14,
+      "phase": "F1",
+      "code": "1.8",
+      "title": "[1.8] Dados de exemplo realistas e utilizadores de teste",
+      "body": "> Tarefa **1.8** · Parte de {{EPIC-F1}} (Fase 1 — Backend base) · Prioridade **P0** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nPreencher a base de dados com conteúdos que pareçam reais, como pedem as regras da UC.\n\n## Âmbito\n\n- Migração ou perfil `demo` com 2 utilizadores de teste, cada um com 2 a 3 boards, tarefas variadas e eventos nas próximas semanas\n- Registar as credenciais de teste para o relatório (sem as pôr no README público)\n\n## Critérios de aceitação\n\n- [ ] Ao entrar com um utilizador de teste há dados realistas em todos os ecrãs\n\n## Dependências\n\nBloqueada por {{T-11}} (1.5), {{T-12}} (1.6).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 1 — Backend base*\n- [ADR-0003](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0003-backend-rest-proprio-spring-boot.md), [ADR-0014](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0014-fluxo-de-trabalho-github-e-entrega.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome; o que depende da base de dados ou do Spring Security é testado contra PostgreSQL real.\n- [ ] Mudanças de esquema são migrações Flyway versionadas.\n- [ ] `./gradlew test` em `backend/` está verde.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "backend"
       ],
+      "priority": "P0",
+      "size": "S",
       "deps": [
         "T-11",
         "T-12"
+      ]
+    },
+    {
+      "id": "T-16",
+      "number_hint": 16,
+      "phase": "F2",
+      "code": "2.1",
+      "title": "[2.1] Registo e login com email e password",
+      "body": "> Tarefa **2.1** · Parte de {{EPIC-F2}} (Fase 2 — Autenticação) · Prioridade **P0** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nEndpoints de autenticação com tokens emitidos pelo backend.\n\n## Âmbito\n\n- `POST /api/auth/registo`, `/login`, `/refresh`, `/logout`\n- Passwords com BCrypt; validação de email e password com pelo menos 8 caracteres\n- Access token JWT de curta duração (ex.: 15 min) e refresh token guardado na base de dados (ex.: 30 dias), revogado no logout\n- Criar o board \"Pessoal\" no registo\n\n## Critérios de aceitação\n\n- [ ] Registo com email repetido devolve 409\n- [ ] Refresh com token revogado devolve 401\n\n## Dependências\n\nBloqueada por {{T-08}} (1.2), {{T-09}} (1.3).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 2 — Autenticação*\n- [ADR-0007](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0007-autenticacao-email-google-jwt.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome; o que depende da base de dados ou do Spring Security é testado contra PostgreSQL real.\n- [ ] Mudanças de esquema são migrações Flyway versionadas.\n- [ ] `./gradlew test` em `backend/` está verde.\n- [ ] O PR fecha esta issue.",
+      "labels": [
+        "backend",
+        "auth",
+        "security"
       ],
-      "body": "**Fase:** F1 · Backend base  \n**ID no plano:** T-14  \n**ADRs:** ADR-0003, ADR-0014\n\n## Objetivo\nPreencher a base de dados com conteúdos que pareçam reais, como pedem as regras da UC.\n\n## Tarefas\n- [ ] Migração ou perfil `demo` com 2 utilizadores de teste, cada um com 2 a 3 boards, tarefas variadas e eventos nas próximas semanas\n- [ ] Registar as credenciais de teste para o relatório (sem as pôr no README público)\n\n## Critérios de aceitação\n- Ao entrar com um utilizador de teste há dados realistas em todos os ecrãs\n\n## Depende de\n- T-11 (API REST de tarefas)\n- T-12 (API REST de eventos)"
+      "priority": "P0",
+      "size": "M",
+      "deps": [
+        "T-08",
+        "T-09"
+      ]
+    },
+    {
+      "id": "T-17",
+      "number_hint": 17,
+      "phase": "F2",
+      "code": "2.2",
+      "title": "[2.2] Spring Security e controlo de acesso",
+      "body": "> Tarefa **2.2** · Parte de {{EPIC-F2}} (Fase 2 — Autenticação) · Prioridade **P0** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nProteger todas as rotas e garantir que cada utilizador só acede aos seus recursos.\n\n## Âmbito\n\n- Validação do JWT com o OAuth2 Resource Server (chave HMAC a partir de `JWT_SECRET`)\n- Rotas públicas: `/api/auth/**` e `/actuator/health`; o resto exige token\n- Obter o utilizador atual a partir do token em todos os serviços\n\n## Critérios de aceitação\n\n- [ ] Pedido sem token devolve 401; pedido a recurso de outro utilizador devolve 404\n\n## Dependências\n\nBloqueada por {{T-16}} (2.1).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 2 — Autenticação*\n- [ADR-0007](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0007-autenticacao-email-google-jwt.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome; o que depende da base de dados ou do Spring Security é testado contra PostgreSQL real.\n- [ ] Mudanças de esquema são migrações Flyway versionadas.\n- [ ] `./gradlew test` em `backend/` está verde.\n- [ ] O PR fecha esta issue.",
+      "labels": [
+        "backend",
+        "auth",
+        "security"
+      ],
+      "priority": "P0",
+      "size": "M",
+      "deps": [
+        "T-16"
+      ]
     },
     {
       "id": "T-15",
-      "title": "Testes de integração da API",
-      "milestone": "F2 · Autenticação",
+      "number_hint": 15,
+      "phase": "F2",
+      "code": "2.3",
+      "title": "[2.3] Testes de integração da API",
+      "body": "> Tarefa **2.3** · Parte de {{EPIC-F2}} (Fase 2 — Autenticação) · Prioridade **P1** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nGarantir que validação e controlo de acesso funcionam.\n\n## Âmbito\n\n- Testes com MockMvc (ou WebTestClient) para boards, tarefas e eventos\n- Casos: dados inválidos, recurso de outro utilizador, sem autenticação\n\n## Critérios de aceitação\n\n- [ ] `./gradlew test` passa no backend\n\n## Dependências\n\nBloqueada por {{T-11}} (1.5), {{T-12}} (1.6), {{T-17}} (2.2).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 2 — Autenticação*\n- [ADR-0003](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0003-backend-rest-proprio-spring-boot.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome; o que depende da base de dados ou do Spring Security é testado contra PostgreSQL real.\n- [ ] Mudanças de esquema são migrações Flyway versionadas.\n- [ ] `./gradlew test` em `backend/` está verde.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "backend",
-        "testes"
+        "testing"
       ],
+      "priority": "P1",
+      "size": "S",
       "deps": [
         "T-11",
         "T-12",
         "T-17"
-      ],
-      "body": "**Fase:** F2 · Autenticação  \n**ID no plano:** T-15  \n**ADRs:** ADR-0003\n\n## Objetivo\nGarantir que validação e controlo de acesso funcionam.\n\n## Tarefas\n- [ ] Testes com MockMvc (ou WebTestClient) para boards, tarefas e eventos\n- [ ] Casos: dados inválidos, recurso de outro utilizador, sem autenticação\n\n## Critérios de aceitação\n- `./gradlew test` passa no backend\n\n## Depende de\n- T-11 (API REST de tarefas)\n- T-12 (API REST de eventos)\n- T-17 (Spring Security e controlo de acesso)"
-    },
-    {
-      "id": "T-16",
-      "title": "Registo e login com email e password",
-      "milestone": "F2 · Autenticação",
-      "labels": [
-        "backend",
-        "auth"
-      ],
-      "deps": [
-        "T-08",
-        "T-09"
-      ],
-      "body": "**Fase:** F2 · Autenticação  \n**ID no plano:** T-16  \n**ADRs:** ADR-0007\n\n## Objetivo\nEndpoints de autenticação com tokens emitidos pelo backend.\n\n## Tarefas\n- [ ] `POST /api/auth/registo`, `/login`, `/refresh`, `/logout`\n- [ ] Passwords com BCrypt; validação de email e password com pelo menos 8 caracteres\n- [ ] Access token JWT de curta duração (ex.: 15 min) e refresh token guardado na base de dados (ex.: 30 dias), revogado no logout\n- [ ] Criar o board \"Pessoal\" no registo\n\n## Critérios de aceitação\n- Registo com email repetido devolve 409\n- Refresh com token revogado devolve 401\n\n## Depende de\n- T-08 (Entidades JPA e repositórios)\n- T-09 (Tratamento de erros uniforme)"
-    },
-    {
-      "id": "T-17",
-      "title": "Spring Security e controlo de acesso",
-      "milestone": "F2 · Autenticação",
-      "labels": [
-        "backend",
-        "auth"
-      ],
-      "deps": [
-        "T-16"
-      ],
-      "body": "**Fase:** F2 · Autenticação  \n**ID no plano:** T-17  \n**ADRs:** ADR-0007\n\n## Objetivo\nProteger todas as rotas e garantir que cada utilizador só acede aos seus recursos.\n\n## Tarefas\n- [ ] Validação do JWT com o OAuth2 Resource Server (chave HMAC a partir de `JWT_SECRET`)\n- [ ] Rotas públicas: `/api/auth/**` e `/actuator/health`; o resto exige token\n- [ ] Obter o utilizador atual a partir do token em todos os serviços\n\n## Critérios de aceitação\n- Pedido sem token devolve 401; pedido a recurso de outro utilizador devolve 404\n\n## Depende de\n- T-16 (Registo e login com email e password)"
+      ]
     },
     {
       "id": "T-18",
-      "title": "Configurar OAuth no Google Cloud Console",
-      "milestone": "F2 · Autenticação",
+      "number_hint": 18,
+      "phase": "F2",
+      "code": "2.4",
+      "title": "[2.4] Configurar OAuth no Google Cloud Console",
+      "body": "> Tarefa **2.4** · Parte de {{EPIC-F2}} (Fase 2 — Autenticação) · Prioridade **P1** · Tamanho **XS** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nCriar as credenciais necessárias para o login com Google.\n\n## Âmbito\n\n- Criar projeto no Google Cloud Console e configurar o ecrã de consentimento\n- Client ID do tipo Web (usado como `serverClientId` e audience no backend)\n- Client ID Android com o package `pt.uptomar.dam2026.flowtask` e SHA-1 de debug de cada membro\n- Mais tarde, juntar a SHA-1 da chave de assinatura da Google Play (T-50)\n\n## Critérios de aceitação\n\n- [ ] Os client IDs estão guardados como variáveis (não no código público)\n\n## Dependências\n\nNenhuma.\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 2 — Autenticação*\n- [ADR-0007](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0007-autenticacao-email-google-jwt.md)\n\n## Definição de pronto\n\n- [ ] Os critérios de aceitação estão verificados e descritos no PR.\n- [ ] O PR fecha esta issue (ou, sem código, a issue é fechada com um comentário a dizer o que foi feito).",
       "labels": [
         "infra",
         "auth"
       ],
-      "deps": [],
-      "body": "**Fase:** F2 · Autenticação  \n**ID no plano:** T-18  \n**ADRs:** ADR-0007\n\n## Objetivo\nCriar as credenciais necessárias para o login com Google.\n\n## Tarefas\n- [ ] Criar projeto no Google Cloud Console e configurar o ecrã de consentimento\n- [ ] Client ID do tipo Web (usado como `serverClientId` e audience no backend)\n- [ ] Client ID Android com o package `pt.uptomar.dam2026.flowtask` e SHA-1 de debug de cada membro\n- [ ] Mais tarde, juntar a SHA-1 da chave de assinatura da Google Play (T-50)\n\n## Critérios de aceitação\n- Os client IDs estão guardados como variáveis (não no código público)"
+      "priority": "P1",
+      "size": "XS",
+      "deps": []
     },
     {
       "id": "T-19",
-      "title": "Login com Google no backend",
-      "milestone": "F2 · Autenticação",
+      "number_hint": 19,
+      "phase": "F2",
+      "code": "2.5",
+      "title": "[2.5] Login com Google no backend",
+      "body": "> Tarefa **2.5** · Parte de {{EPIC-F2}} (Fase 2 — Autenticação) · Prioridade **P1** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nValidar o ID token da Google e devolver o JWT da FlowTask.\n\n## Âmbito\n\n- `POST /api/auth/google` com o ID token\n- Validar assinatura, emissor e audience (`GOOGLE_CLIENT_ID`) com as chaves públicas da Google\n- Criar o utilizador se não existir ou associá-lo pelo email; devolver access e refresh token\n\n## Critérios de aceitação\n\n- [ ] Um token inválido ou de outro client devolve 401\n\n## Dependências\n\nBloqueada por {{T-16}} (2.1), {{T-18}} (2.4).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 2 — Autenticação*\n- [ADR-0007](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0007-autenticacao-email-google-jwt.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome; o que depende da base de dados ou do Spring Security é testado contra PostgreSQL real.\n- [ ] Mudanças de esquema são migrações Flyway versionadas.\n- [ ] `./gradlew test` em `backend/` está verde.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "backend",
-        "auth"
+        "auth",
+        "security"
       ],
+      "priority": "P1",
+      "size": "M",
       "deps": [
         "T-16",
         "T-18"
-      ],
-      "body": "**Fase:** F2 · Autenticação  \n**ID no plano:** T-19  \n**ADRs:** ADR-0007\n\n## Objetivo\nValidar o ID token da Google e devolver o JWT da FlowTask.\n\n## Tarefas\n- [ ] `POST /api/auth/google` com o ID token\n- [ ] Validar assinatura, emissor e audience (`GOOGLE_CLIENT_ID`) com as chaves públicas da Google\n- [ ] Criar o utilizador se não existir ou associá-lo pelo email; devolver access e refresh token\n\n## Critérios de aceitação\n- Um token inválido ou de outro client devolve 401\n\n## Depende de\n- T-16 (Registo e login com email e password)\n- T-18 (Configurar OAuth no Google Cloud Console)"
+      ]
     },
     {
       "id": "T-20",
-      "title": "Camada de rede com Retrofit e OkHttp",
-      "milestone": "F2 · Autenticação",
+      "number_hint": 20,
+      "phase": "F2",
+      "code": "2.6",
+      "title": "[2.6] Camada de rede com Retrofit e OkHttp",
+      "body": "> Tarefa **2.6** · Parte de {{EPIC-F2}} (Fase 2 — Autenticação) · Prioridade **P0** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nCliente HTTP para o backend com tratamento de tokens e erros.\n\n## Âmbito\n\n- Interfaces Retrofit para auth, boards, tarefas, eventos e voz\n- Interceptor que junta `Authorization: Bearer` e `Authenticator` que renova o token com o refresh token\n- Timeouts generosos (ex.: 60 s) por causa do backend a acordar\n- Converter o JSON de erro do backend numa classe de erro com mensagem em português\n- URL do backend em `BuildConfig` (debug local, release Render)\n\n## Critérios de aceitação\n\n- [ ] Um token expirado é renovado sem o utilizador perceber\n- [ ] Sem rede, a camada devolve um erro tratável\n\n## Dependências\n\nBloqueada por {{T-02}} (0.2), {{T-16}} (2.1).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 2 — Autenticação*\n- [ADR-0007](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0007-autenticacao-email-google-jwt.md), [ADR-0013](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0013-arquitetura-da-app-mvvm-simples.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app"
       ],
+      "priority": "P0",
+      "size": "M",
       "deps": [
         "T-02",
         "T-16"
-      ],
-      "body": "**Fase:** F2 · Autenticação  \n**ID no plano:** T-20  \n**ADRs:** ADR-0007, ADR-0013\n\n## Objetivo\nCliente HTTP para o backend com tratamento de tokens e erros.\n\n## Tarefas\n- [ ] Interfaces Retrofit para auth, boards, tarefas, eventos e voz\n- [ ] Interceptor que junta `Authorization: Bearer` e `Authenticator` que renova o token com o refresh token\n- [ ] Timeouts generosos (ex.: 60 s) por causa do backend a acordar\n- [ ] Converter o JSON de erro do backend numa classe de erro com mensagem em português\n- [ ] URL do backend em `BuildConfig` (debug local, release Render)\n\n## Critérios de aceitação\n- Um token expirado é renovado sem o utilizador perceber\n- Sem rede, a camada devolve um erro tratável\n\n## Depende de\n- T-02 (Adicionar dependências base ao version catalog)\n- T-16 (Registo e login com email e password)"
+      ]
     },
     {
       "id": "T-21",
-      "title": "Guardar a sessão em segurança",
-      "milestone": "F2 · Autenticação",
+      "number_hint": 21,
+      "phase": "F2",
+      "code": "2.7",
+      "title": "[2.7] Guardar a sessão em segurança",
+      "body": "> Tarefa **2.7** · Parte de {{EPIC-F2}} (Fase 2 — Autenticação) · Prioridade **P0** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nGuardar tokens e preferências com DataStore e Android Keystore.\n\n## Âmbito\n\n- `SessionStore` com DataStore e encriptação por chave do Keystore\n- Guardar também o \"último board usado\" (ADR-0012)\n- Logout: revogar no backend, apagar tokens e limpar a cache Room\n\n## Critérios de aceitação\n\n- [ ] Fechar e abrir a app mantém a sessão; o logout leva ao ecrã de login\n\n## Dependências\n\nBloqueada por {{T-20}} (2.6).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 2 — Autenticação*\n- [ADR-0007](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0007-autenticacao-email-google-jwt.md), [ADR-0008](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0008-dados-locais-online-primeiro-com-room.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
-        "auth"
+        "auth",
+        "security"
       ],
+      "priority": "P0",
+      "size": "S",
       "deps": [
         "T-20"
-      ],
-      "body": "**Fase:** F2 · Autenticação  \n**ID no plano:** T-21  \n**ADRs:** ADR-0007, ADR-0008\n\n## Objetivo\nGuardar tokens e preferências com DataStore e Android Keystore.\n\n## Tarefas\n- [ ] `SessionStore` com DataStore e encriptação por chave do Keystore\n- [ ] Guardar também o \"último board usado\" (ADR-0012)\n- [ ] Logout: revogar no backend, apagar tokens e limpar a cache Room\n\n## Critérios de aceitação\n- Fechar e abrir a app mantém a sessão; o logout leva ao ecrã de login\n\n## Depende de\n- T-20 (Camada de rede com Retrofit e OkHttp)"
+      ]
     },
     {
       "id": "T-22",
-      "title": "Ecrãs de login e registo",
-      "milestone": "F2 · Autenticação",
+      "number_hint": 22,
+      "phase": "F2",
+      "code": "2.8",
+      "title": "[2.8] Ecrãs de login e registo",
+      "body": "> Tarefa **2.8** · Parte de {{EPIC-F2}} (Fase 2 — Autenticação) · Prioridade **P0** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nPermitir entrar e criar conta com email e password.\n\n## Âmbito\n\n- Formulários com validação: email válido, password com pelo menos 8 caracteres, confirmar password\n- Mensagens de erro do backend mostradas junto do campo ou numa snackbar\n- Indicador de carregamento com texto \"A ligar ao servidor...\" no primeiro pedido\n- Redirecionar para os boards se já existir sessão\n\n## Critérios de aceitação\n\n- [ ] Não é possível submeter dados inválidos\n- [ ] Os erros são claros e em português\n\n## Dependências\n\nBloqueada por {{T-03}} (0.3), {{T-21}} (2.7).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 2 — Autenticação*\n- [ADR-0007](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0007-autenticacao-email-google-jwt.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
         "auth",
         "ui"
       ],
+      "priority": "P0",
+      "size": "M",
       "deps": [
         "T-03",
         "T-21"
-      ],
-      "body": "**Fase:** F2 · Autenticação  \n**ID no plano:** T-22  \n**ADRs:** ADR-0007\n\n## Objetivo\nPermitir entrar e criar conta com email e password.\n\n## Tarefas\n- [ ] Formulários com validação: email válido, password com pelo menos 8 caracteres, confirmar password\n- [ ] Mensagens de erro do backend mostradas junto do campo ou numa snackbar\n- [ ] Indicador de carregamento com texto \"A ligar ao servidor...\" no primeiro pedido\n- [ ] Redirecionar para os boards se já existir sessão\n\n## Critérios de aceitação\n- Não é possível submeter dados inválidos\n- Os erros são claros e em português\n\n## Depende de\n- T-03 (Navegação e esqueleto dos ecrãs)\n- T-21 (Guardar a sessão em segurança)"
+      ]
     },
     {
       "id": "T-23",
-      "title": "Login com Google na app",
-      "milestone": "F2 · Autenticação",
+      "number_hint": 23,
+      "phase": "F2",
+      "code": "2.9",
+      "title": "[2.9] Login com Google na app",
+      "body": "> Tarefa **2.9** · Parte de {{EPIC-F2}} (Fase 2 — Autenticação) · Prioridade **P1** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nBotão \"Entrar com Google\" usando o Credential Manager.\n\n## Âmbito\n\n- `GetSignInWithGoogleOption` com o client ID Web como `serverClientId`\n- Enviar o ID token para `/api/auth/google` e guardar a sessão\n- Tratar cancelamento e falta de contas Google no dispositivo\n\n## Critérios de aceitação\n\n- [ ] É possível entrar com uma conta Google num dispositivo real\n\n## Dependências\n\nBloqueada por {{T-19}} (2.5), {{T-22}} (2.8).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 2 — Autenticação*\n- [ADR-0007](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0007-autenticacao-email-google-jwt.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
         "auth"
       ],
+      "priority": "P1",
+      "size": "S",
       "deps": [
         "T-19",
         "T-22"
+      ]
+    },
+    {
+      "id": "T-55",
+      "number_hint": null,
+      "phase": "F2",
+      "code": "2.10",
+      "title": "[2.10] Walkthrough da fase 2 (autenticação)",
+      "body": "> Tarefa **2.10** · Parte de {{EPIC-F2}} (Fase 2 — Autenticação) · Prioridade **P0** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nProvar à mão, num emulador e num telemóvel físico, que a autenticação funciona contra o backend em produção.\n\n## Âmbito\n\n- Correr os passos numerados do walkthrough da Fase 2 no FlowTask-Plan-1\n- Registar o resultado no PR e abrir issues para o que falhar\n\n## Critérios de aceitação\n\n- [ ] Todos os passos do walkthrough passam no emulador e num telemóvel físico\n\n## Dependências\n\nBloqueada por {{T-22}} (2.8), {{T-23}} (2.9), {{T-17}} (2.2).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 2 — Autenticação*\n- [ADR-0007](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0007-autenticacao-email-google-jwt.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
+      "labels": [
+        "app",
+        "testing"
       ],
-      "body": "**Fase:** F2 · Autenticação  \n**ID no plano:** T-23  \n**ADRs:** ADR-0007\n\n## Objetivo\nBotão \"Entrar com Google\" usando o Credential Manager.\n\n## Tarefas\n- [ ] `GetSignInWithGoogleOption` com o client ID Web como `serverClientId`\n- [ ] Enviar o ID token para `/api/auth/google` e guardar a sessão\n- [ ] Tratar cancelamento e falta de contas Google no dispositivo\n\n## Critérios de aceitação\n- É possível entrar com uma conta Google num dispositivo real\n\n## Depende de\n- T-19 (Login com Google no backend)\n- T-22 (Ecrãs de login e registo)"
+      "priority": "P0",
+      "size": "S",
+      "deps": [
+        "T-22",
+        "T-23",
+        "T-17"
+      ]
     },
     {
       "id": "T-24",
-      "title": "Base de dados Room",
-      "milestone": "F3 · Boards e tarefas",
+      "number_hint": 24,
+      "phase": "F3",
+      "code": "3.1",
+      "title": "[3.1] Base de dados Room",
+      "body": "> Tarefa **3.1** · Parte de {{EPIC-F3}} (Fase 3 — Boards e tarefas) · Prioridade **P0** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nCache local para boards, tarefas e eventos.\n\n## Âmbito\n\n- Entidades e DAOs para boards, tarefas e eventos\n- Consultas que devolvem `Flow`\n- Conversores para datas (`LocalDate`, `LocalTime`) e enums\n\n## Critérios de aceitação\n\n- [ ] Os DAOs têm testes simples (ou são verificados num teste instrumentado)\n\n## Dependências\n\nBloqueada por {{T-02}} (0.2).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 3 — Boards e tarefas*\n- [ADR-0008](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0008-dados-locais-online-primeiro-com-room.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app"
       ],
+      "priority": "P0",
+      "size": "M",
       "deps": [
         "T-02"
-      ],
-      "body": "**Fase:** F3 · Boards e tarefas  \n**ID no plano:** T-24  \n**ADRs:** ADR-0008\n\n## Objetivo\nCache local para boards, tarefas e eventos.\n\n## Tarefas\n- [ ] Entidades e DAOs para boards, tarefas e eventos\n- [ ] Consultas que devolvem `Flow`\n- [ ] Conversores para datas (`LocalDate`, `LocalTime`) e enums\n\n## Critérios de aceitação\n- Os DAOs têm testes simples (ou são verificados num teste instrumentado)\n\n## Depende de\n- T-02 (Adicionar dependências base ao version catalog)"
+      ]
     },
     {
       "id": "T-25",
-      "title": "Repositórios de boards e tarefas",
-      "milestone": "F3 · Boards e tarefas",
+      "number_hint": 25,
+      "phase": "F3",
+      "code": "3.2",
+      "title": "[3.2] Repositórios de boards e tarefas",
+      "body": "> Tarefa **3.2** · Parte de {{EPIC-F3}} (Fase 3 — Boards e tarefas) · Prioridade **P0** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nJuntar a API e o Room segundo a abordagem online primeiro.\n\n## Âmbito\n\n- A UI lê do Room; `refresh()` vai ao backend e atualiza o Room\n- Criar, editar, mover e apagar vão ao backend primeiro e só depois ao Room\n- Sem rede: devolver erro sem perder o que o utilizador escreveu\n\n## Critérios de aceitação\n\n- [ ] Sem rede, os boards e tarefas já vistos continuam visíveis\n\n## Dependências\n\nBloqueada por {{T-20}} (2.6), {{T-24}} (3.1).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 3 — Boards e tarefas*\n- [ADR-0008](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0008-dados-locais-online-primeiro-com-room.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
         "kanban"
       ],
+      "priority": "P0",
+      "size": "M",
       "deps": [
         "T-20",
         "T-24"
-      ],
-      "body": "**Fase:** F3 · Boards e tarefas  \n**ID no plano:** T-25  \n**ADRs:** ADR-0008\n\n## Objetivo\nJuntar a API e o Room segundo a abordagem online primeiro.\n\n## Tarefas\n- [ ] A UI lê do Room; `refresh()` vai ao backend e atualiza o Room\n- [ ] Criar, editar, mover e apagar vão ao backend primeiro e só depois ao Room\n- [ ] Sem rede: devolver erro sem perder o que o utilizador escreveu\n\n## Critérios de aceitação\n- Sem rede, os boards e tarefas já vistos continuam visíveis\n\n## Depende de\n- T-20 (Camada de rede com Retrofit e OkHttp)\n- T-24 (Base de dados Room)"
+      ]
     },
     {
       "id": "T-26",
-      "title": "Ecrã de lista de boards",
-      "milestone": "F3 · Boards e tarefas",
+      "number_hint": 26,
+      "phase": "F3",
+      "code": "3.3",
+      "title": "[3.3] Ecrã de lista de boards",
+      "body": "> Tarefa **3.3** · Parte de {{EPIC-F3}} (Fase 3 — Boards e tarefas) · Prioridade **P0** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nMostrar, criar, renomear e apagar boards.\n\n## Âmbito\n\n- Lista com número de tarefas por board, puxar para atualizar e estado vazio\n- Diálogo para criar e renomear com validação do nome\n- Apagar com diálogo de confirmação a avisar que as tarefas também são apagadas\n\n## Critérios de aceitação\n\n- [ ] Não é possível criar dois boards com o mesmo nome\n- [ ] Apagar exige confirmação\n\n## Dependências\n\nBloqueada por {{T-25}} (3.2).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 3 — Boards e tarefas*\n- [ADR-0010](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0010-modelo-de-dominio-boards-tarefas-eventos.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
         "kanban",
         "ui"
       ],
+      "priority": "P0",
+      "size": "S",
       "deps": [
         "T-25"
-      ],
-      "body": "**Fase:** F3 · Boards e tarefas  \n**ID no plano:** T-26  \n**ADRs:** ADR-0010\n\n## Objetivo\nMostrar, criar, renomear e apagar boards.\n\n## Tarefas\n- [ ] Lista com número de tarefas por board, puxar para atualizar e estado vazio\n- [ ] Diálogo para criar e renomear com validação do nome\n- [ ] Apagar com diálogo de confirmação a avisar que as tarefas também são apagadas\n\n## Critérios de aceitação\n- Não é possível criar dois boards com o mesmo nome\n- Apagar exige confirmação\n\n## Depende de\n- T-25 (Repositórios de boards e tarefas)"
+      ]
     },
     {
       "id": "T-27",
-      "title": "Ecrã do board Kanban",
-      "milestone": "F3 · Boards e tarefas",
+      "number_hint": 27,
+      "phase": "F3",
+      "code": "3.4",
+      "title": "[3.4] Ecrã do board Kanban",
+      "body": "> Tarefa **3.4** · Parte de {{EPIC-F3}} (Fase 3 — Boards e tarefas) · Prioridade **P0** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nMostrar as tarefas de um board pelas três colunas fixas.\n\n## Âmbito\n\n- Colunas A fazer, Em curso e Concluído (tabs ou scroll horizontal)\n- Cartão de tarefa com título, prioridade e data limite\n- Mover tarefa entre colunas (menu no cartão ou arrastar)\n\n## Critérios de aceitação\n\n- [ ] Mover uma tarefa reflete-se no backend e depois de atualizar\n\n## Dependências\n\nBloqueada por {{T-25}} (3.2).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 3 — Boards e tarefas*\n- [ADR-0010](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0010-modelo-de-dominio-boards-tarefas-eventos.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
         "kanban",
         "ui"
       ],
+      "priority": "P0",
+      "size": "M",
       "deps": [
         "T-25"
-      ],
-      "body": "**Fase:** F3 · Boards e tarefas  \n**ID no plano:** T-27  \n**ADRs:** ADR-0010\n\n## Objetivo\nMostrar as tarefas de um board pelas três colunas fixas.\n\n## Tarefas\n- [ ] Colunas A fazer, Em curso e Concluído (tabs ou scroll horizontal)\n- [ ] Cartão de tarefa com título, prioridade e data limite\n- [ ] Mover tarefa entre colunas (menu no cartão ou arrastar)\n\n## Critérios de aceitação\n- Mover uma tarefa reflete-se no backend e depois de atualizar\n\n## Depende de\n- T-25 (Repositórios de boards e tarefas)"
+      ]
     },
     {
       "id": "T-28",
-      "title": "Formulário de tarefa (criar e editar)",
-      "milestone": "F3 · Boards e tarefas",
+      "number_hint": 28,
+      "phase": "F3",
+      "code": "3.5",
+      "title": "[3.5] Formulário de tarefa (criar e editar)",
+      "body": "> Tarefa **3.5** · Parte de {{EPIC-F3}} (Fase 3 — Boards e tarefas) · Prioridade **P0** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nFormulário reutilizável, também usado pelo ecrã de confirmação de voz.\n\n## Âmbito\n\n- Campos: board, título, descrição, prioridade, data limite (DatePicker Material 3), coluna\n- Aceita valores iniciais (para o fluxo de voz)\n- Validações iguais às do backend, com mensagens junto de cada campo\n- Botão guardar desativado enquanto houver erros\n\n## Critérios de aceitação\n\n- [ ] Criar e editar funcionam e rejeitam dados inválidos\n\n## Dependências\n\nBloqueada por {{T-27}} (3.4).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 3 — Boards e tarefas*\n- [ADR-0010](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0010-modelo-de-dominio-boards-tarefas-eventos.md), [ADR-0012](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0012-confirmacao-antes-de-executar.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
         "kanban",
         "ui"
       ],
+      "priority": "P0",
+      "size": "M",
       "deps": [
         "T-27"
-      ],
-      "body": "**Fase:** F3 · Boards e tarefas  \n**ID no plano:** T-28  \n**ADRs:** ADR-0010, ADR-0012\n\n## Objetivo\nFormulário reutilizável, também usado pelo ecrã de confirmação de voz.\n\n## Tarefas\n- [ ] Campos: board, título, descrição, prioridade, data limite (DatePicker Material 3), coluna\n- [ ] Aceita valores iniciais (para o fluxo de voz)\n- [ ] Validações iguais às do backend, com mensagens junto de cada campo\n- [ ] Botão guardar desativado enquanto houver erros\n\n## Critérios de aceitação\n- Criar e editar funcionam e rejeitam dados inválidos\n\n## Depende de\n- T-27 (Ecrã do board Kanban)"
+      ]
     },
     {
       "id": "T-29",
-      "title": "Detalhe e remoção de tarefa",
-      "milestone": "F3 · Boards e tarefas",
+      "number_hint": 29,
+      "phase": "F3",
+      "code": "3.6",
+      "title": "[3.6] Detalhe e remoção de tarefa",
+      "body": "> Tarefa **3.6** · Parte de {{EPIC-F3}} (Fase 3 — Boards e tarefas) · Prioridade **P1** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nVer todos os dados de uma tarefa, editar e apagar com confirmação.\n\n## Âmbito\n\n- Ecrã ou bottom sheet de detalhe\n- Apagar com diálogo de confirmação\n\n## Critérios de aceitação\n\n- [ ] Apagar exige confirmação e a tarefa desaparece do board\n\n## Dependências\n\nBloqueada por {{T-28}} (3.5).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 3 — Boards e tarefas*\n- [ADR-0010](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0010-modelo-de-dominio-boards-tarefas-eventos.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
         "kanban",
         "ui"
       ],
+      "priority": "P1",
+      "size": "S",
       "deps": [
         "T-28"
+      ]
+    },
+    {
+      "id": "T-56",
+      "number_hint": null,
+      "phase": "F3",
+      "code": "3.7",
+      "title": "[3.7] Walkthrough da fase 3 (boards e tarefas)",
+      "body": "> Tarefa **3.7** · Parte de {{EPIC-F3}} (Fase 3 — Boards e tarefas) · Prioridade **P0** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nProvar à mão que boards e tarefas funcionam de ponta a ponta, com e sem rede.\n\n## Âmbito\n\n- Correr os passos numerados do walkthrough da Fase 3 no FlowTask-Plan-1\n- Registar o resultado no PR e abrir issues para o que falhar\n\n## Critérios de aceitação\n\n- [ ] Todos os passos do walkthrough passam no emulador e num telemóvel físico\n\n## Dependências\n\nBloqueada por {{T-26}} (3.3), {{T-27}} (3.4), {{T-28}} (3.5), {{T-29}} (3.6).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 3 — Boards e tarefas*\n- [ADR-0008](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0008-dados-locais-online-primeiro-com-room.md), [ADR-0010](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0010-modelo-de-dominio-boards-tarefas-eventos.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
+      "labels": [
+        "app",
+        "testing"
       ],
-      "body": "**Fase:** F3 · Boards e tarefas  \n**ID no plano:** T-29  \n**ADRs:** ADR-0010\n\n## Objetivo\nVer todos os dados de uma tarefa, editar e apagar com confirmação.\n\n## Tarefas\n- [ ] Ecrã ou bottom sheet de detalhe\n- [ ] Apagar com diálogo de confirmação\n\n## Critérios de aceitação\n- Apagar exige confirmação e a tarefa desaparece do board\n\n## Depende de\n- T-28 (Formulário de tarefa (criar e editar))"
+      "priority": "P0",
+      "size": "S",
+      "deps": [
+        "T-26",
+        "T-27",
+        "T-28",
+        "T-29"
+      ]
     },
     {
       "id": "T-30",
-      "title": "Repositório de eventos",
-      "milestone": "F4 · Calendário e eventos",
+      "number_hint": 30,
+      "phase": "F4",
+      "code": "4.1",
+      "title": "[4.1] Repositório de eventos",
+      "body": "> Tarefa **4.1** · Parte de {{EPIC-F4}} (Fase 4 — Calendário e eventos) · Prioridade **P0** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nJuntar a API de eventos e o Room.\n\n## Âmbito\n\n- Carregar eventos por intervalo (mês visível)\n- Criar, editar e apagar online primeiro\n\n## Critérios de aceitação\n\n- [ ] Os eventos já vistos aparecem sem rede\n\n## Dependências\n\nBloqueada por {{T-20}} (2.6), {{T-24}} (3.1).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 4 — Calendário e eventos*\n- [ADR-0008](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0008-dados-locais-online-primeiro-com-room.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
         "calendario"
       ],
+      "priority": "P0",
+      "size": "S",
       "deps": [
         "T-20",
         "T-24"
-      ],
-      "body": "**Fase:** F4 · Calendário e eventos  \n**ID no plano:** T-30  \n**ADRs:** ADR-0008\n\n## Objetivo\nJuntar a API de eventos e o Room.\n\n## Tarefas\n- [ ] Carregar eventos por intervalo (mês visível)\n- [ ] Criar, editar e apagar online primeiro\n\n## Critérios de aceitação\n- Os eventos já vistos aparecem sem rede\n\n## Depende de\n- T-20 (Camada de rede com Retrofit e OkHttp)\n- T-24 (Base de dados Room)"
+      ]
     },
     {
       "id": "T-31",
-      "title": "Ecrã de calendário",
-      "milestone": "F4 · Calendário e eventos",
+      "number_hint": 31,
+      "phase": "F4",
+      "code": "4.2",
+      "title": "[4.2] Ecrã de calendário",
+      "body": "> Tarefa **4.2** · Parte de {{EPIC-F4}} (Fase 4 — Calendário e eventos) · Prioridade **P0** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nVista mensal com os eventos de cada dia.\n\n## Âmbito\n\n- Vista mensal com marcação dos dias com eventos e lista dos eventos do dia selecionado\n- Avaliar a biblioteca kizitonwose/Calendar (Compose) antes de fazer à mão; se for usada, referenciar no ecrã Sobre\n- Navegar entre meses e voltar a hoje\n\n## Critérios de aceitação\n\n- [ ] Os eventos aparecem no dia certo\n\n## Dependências\n\nBloqueada por {{T-30}} (4.1).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 4 — Calendário e eventos*\n- [ADR-0010](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0010-modelo-de-dominio-boards-tarefas-eventos.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
         "calendario",
-        "ui"
+        "ui",
+        "decision"
       ],
+      "priority": "P0",
+      "size": "M",
       "deps": [
         "T-30"
-      ],
-      "body": "**Fase:** F4 · Calendário e eventos  \n**ID no plano:** T-31  \n**ADRs:** ADR-0010\n\n## Objetivo\nVista mensal com os eventos de cada dia.\n\n## Tarefas\n- [ ] Vista mensal com marcação dos dias com eventos e lista dos eventos do dia selecionado\n- [ ] Avaliar a biblioteca kizitonwose/Calendar (Compose) antes de fazer à mão; se for usada, referenciar no ecrã Sobre\n- [ ] Navegar entre meses e voltar a hoje\n\n## Critérios de aceitação\n- Os eventos aparecem no dia certo\n\n## Depende de\n- T-30 (Repositório de eventos)"
+      ]
     },
     {
       "id": "T-32",
-      "title": "Formulário de evento (criar e editar)",
-      "milestone": "F4 · Calendário e eventos",
+      "number_hint": 32,
+      "phase": "F4",
+      "code": "4.3",
+      "title": "[4.3] Formulário de evento (criar e editar)",
+      "body": "> Tarefa **4.3** · Parte de {{EPIC-F4}} (Fase 4 — Calendário e eventos) · Prioridade **P0** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nFormulário reutilizável, também usado pelo ecrã de confirmação de voz.\n\n## Âmbito\n\n- Campos: título, data, hora de início, hora de fim, local, descrição (DatePicker e TimePicker Material 3)\n- Hora de fim por omissão = início + 1 hora\n- Validações: obrigatórios, fim depois do início\n- Aceita valores iniciais\n\n## Critérios de aceitação\n\n- [ ] Não é possível guardar um evento com fim antes do início\n\n## Dependências\n\nBloqueada por {{T-31}} (4.2).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 4 — Calendário e eventos*\n- [ADR-0010](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0010-modelo-de-dominio-boards-tarefas-eventos.md), [ADR-0012](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0012-confirmacao-antes-de-executar.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
         "calendario",
         "ui"
       ],
+      "priority": "P0",
+      "size": "M",
       "deps": [
         "T-31"
-      ],
-      "body": "**Fase:** F4 · Calendário e eventos  \n**ID no plano:** T-32  \n**ADRs:** ADR-0010, ADR-0012\n\n## Objetivo\nFormulário reutilizável, também usado pelo ecrã de confirmação de voz.\n\n## Tarefas\n- [ ] Campos: título, data, hora de início, hora de fim, local, descrição (DatePicker e TimePicker Material 3)\n- [ ] Hora de fim por omissão = início + 1 hora\n- [ ] Validações: obrigatórios, fim depois do início\n- [ ] Aceita valores iniciais\n\n## Critérios de aceitação\n- Não é possível guardar um evento com fim antes do início\n\n## Depende de\n- T-31 (Ecrã de calendário)"
+      ]
     },
     {
       "id": "T-33",
-      "title": "Detalhe e remoção de evento",
-      "milestone": "F4 · Calendário e eventos",
+      "number_hint": 33,
+      "phase": "F4",
+      "code": "4.4",
+      "title": "[4.4] Detalhe e remoção de evento",
+      "body": "> Tarefa **4.4** · Parte de {{EPIC-F4}} (Fase 4 — Calendário e eventos) · Prioridade **P1** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nVer, editar e apagar eventos com confirmação.\n\n## Âmbito\n\n- Detalhe do evento\n- Apagar com diálogo de confirmação\n\n## Critérios de aceitação\n\n- [ ] Apagar exige confirmação\n\n## Dependências\n\nBloqueada por {{T-32}} (4.3).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 4 — Calendário e eventos*\n- [ADR-0010](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0010-modelo-de-dominio-boards-tarefas-eventos.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
         "calendario",
         "ui"
       ],
+      "priority": "P1",
+      "size": "S",
       "deps": [
         "T-32"
+      ]
+    },
+    {
+      "id": "T-57",
+      "number_hint": null,
+      "phase": "F4",
+      "code": "4.5",
+      "title": "[4.5] Walkthrough da fase 4 (calendário)",
+      "body": "> Tarefa **4.5** · Parte de {{EPIC-F4}} (Fase 4 — Calendário e eventos) · Prioridade **P0** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nProvar à mão que o calendário e os eventos funcionam de ponta a ponta.\n\n## Âmbito\n\n- Correr os passos numerados do walkthrough da Fase 4 no FlowTask-Plan-1\n- Registar o resultado no PR e abrir issues para o que falhar\n\n## Critérios de aceitação\n\n- [ ] Todos os passos do walkthrough passam no emulador e num telemóvel físico\n\n## Dependências\n\nBloqueada por {{T-31}} (4.2), {{T-32}} (4.3), {{T-33}} (4.4).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 4 — Calendário e eventos*\n- [ADR-0010](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0010-modelo-de-dominio-boards-tarefas-eventos.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
+      "labels": [
+        "app",
+        "testing"
       ],
-      "body": "**Fase:** F4 · Calendário e eventos  \n**ID no plano:** T-33  \n**ADRs:** ADR-0010\n\n## Objetivo\nVer, editar e apagar eventos com confirmação.\n\n## Tarefas\n- [ ] Detalhe do evento\n- [ ] Apagar com diálogo de confirmação\n\n## Critérios de aceitação\n- Apagar exige confirmação\n\n## Depende de\n- T-32 (Formulário de evento (criar e editar))"
+      "priority": "P0",
+      "size": "S",
+      "deps": [
+        "T-31",
+        "T-32",
+        "T-33"
+      ]
     },
     {
       "id": "T-34",
-      "title": "Criar conta e chave da Groq",
-      "milestone": "F5 · Voz",
+      "number_hint": 34,
+      "phase": "F5",
+      "code": "5.1",
+      "title": "[5.1] Criar conta e chave da Groq",
+      "body": "> Tarefa **5.1** · Parte de {{EPIC-F5}} (Fase 5 — Voz) · Prioridade **P0** · Tamanho **XS** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nObter acesso gratuito à API de transcrição.\n\n## Âmbito\n\n- Criar conta em console.groq.com (plano grátis, sem cartão)\n- Gerar a chave e guardá-la em `GROQ_API_KEY` no Render e no `.env` local\n- Testar com `curl` um áudio em português e `language=pt`\n\n## Critérios de aceitação\n\n- [ ] O `curl` devolve o texto transcrito\n\n## Dependências\n\nNenhuma.\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 5 — Voz*\n- [ADR-0005](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0005-transcricao-de-voz-groq-whisper.md)\n\n## Definição de pronto\n\n- [ ] Os critérios de aceitação estão verificados e descritos no PR.\n- [ ] O PR fecha esta issue (ou, sem código, a issue é fechada com um comentário a dizer o que foi feito).",
       "labels": [
         "infra",
         "voz"
       ],
-      "deps": [],
-      "body": "**Fase:** F5 · Voz  \n**ID no plano:** T-34  \n**ADRs:** ADR-0005\n\n## Objetivo\nObter acesso gratuito à API de transcrição.\n\n## Tarefas\n- [ ] Criar conta em console.groq.com (plano grátis, sem cartão)\n- [ ] Gerar a chave e guardá-la em `GROQ_API_KEY` no Render e no `.env` local\n- [ ] Testar com `curl` um áudio em português e `language=pt`\n\n## Critérios de aceitação\n- O `curl` devolve o texto transcrito"
+      "priority": "P0",
+      "size": "XS",
+      "deps": []
     },
     {
       "id": "T-35",
-      "title": "Endpoint de transcrição",
-      "milestone": "F5 · Voz",
+      "number_hint": 35,
+      "phase": "F5",
+      "code": "5.2",
+      "title": "[5.2] Endpoint de transcrição",
+      "body": "> Tarefa **5.2** · Parte de {{EPIC-F5}} (Fase 5 — Voz) · Prioridade **P0** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nReceber o áudio da app e reencaminhá-lo para a Groq.\n\n## Âmbito\n\n- `POST /api/voice/transcribe` com `multipart/form-data` (campo `audio`), autenticado\n- Limite de tamanho (ex.: 5 MB) e tipos aceites (m4a, webm, wav)\n- Chamar `https://api.groq.com/openai/v1/audio/transcriptions` com `model` configurável (por omissão `whisper-large-v3-turbo`) e `language=pt`\n- Mapear erros: limite da Groq (429), falha externa (502), áudio vazio (400)\n\n## Critérios de aceitação\n\n- [ ] Um áudio de teste devolve `{ \"texto\": ... }`\n- [ ] A chave nunca aparece em respostas ou logs\n\n## Dependências\n\nBloqueada por {{T-17}} (2.2), {{T-34}} (5.1).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 5 — Voz*\n- [ADR-0005](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0005-transcricao-de-voz-groq-whisper.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome; o que depende da base de dados ou do Spring Security é testado contra PostgreSQL real.\n- [ ] Mudanças de esquema são migrações Flyway versionadas.\n- [ ] `./gradlew test` em `backend/` está verde.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "backend",
-        "voz"
+        "voz",
+        "security"
       ],
+      "priority": "P0",
+      "size": "M",
       "deps": [
         "T-17",
         "T-34"
-      ],
-      "body": "**Fase:** F5 · Voz  \n**ID no plano:** T-35  \n**ADRs:** ADR-0005\n\n## Objetivo\nReceber o áudio da app e reencaminhá-lo para a Groq.\n\n## Tarefas\n- [ ] `POST /api/voice/transcribe` com `multipart/form-data` (campo `audio`), autenticado\n- [ ] Limite de tamanho (ex.: 5 MB) e tipos aceites (m4a, webm, wav)\n- [ ] Chamar `https://api.groq.com/openai/v1/audio/transcriptions` com `model` configurável (por omissão `whisper-large-v3-turbo`) e `language=pt`\n- [ ] Mapear erros: limite da Groq (429), falha externa (502), áudio vazio (400)\n\n## Critérios de aceitação\n- Um áudio de teste devolve `{ \"texto\": ... }`\n- A chave nunca aparece em respostas ou logs\n\n## Depende de\n- T-17 (Spring Security e controlo de acesso)\n- T-34 (Criar conta e chave da Groq)"
+      ]
     },
     {
       "id": "T-36",
-      "title": "Permissão do microfone",
-      "milestone": "F5 · Voz",
+      "number_hint": 36,
+      "phase": "F5",
+      "code": "5.3",
+      "title": "[5.3] Permissão do microfone",
+      "body": "> Tarefa **5.3** · Parte de {{EPIC-F5}} (Fase 5 — Voz) · Prioridade **P0** · Tamanho **XS** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nPedir a permissão `RECORD_AUDIO` de forma clara.\n\n## Âmbito\n\n- Declarar a permissão no manifest\n- Explicar porque é precisa antes de pedir\n- Tratar recusa e recusa permanente (abrir as definições)\n\n## Critérios de aceitação\n\n- [ ] Sem permissão, a app explica o que fazer e não falha\n\n## Dependências\n\nBloqueada por {{T-03}} (0.3).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 5 — Voz*\n- [ADR-0005](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0005-transcricao-de-voz-groq-whisper.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
         "voz"
       ],
+      "priority": "P0",
+      "size": "XS",
       "deps": [
         "T-03"
-      ],
-      "body": "**Fase:** F5 · Voz  \n**ID no plano:** T-36  \n**ADRs:** ADR-0005\n\n## Objetivo\nPedir a permissão `RECORD_AUDIO` de forma clara.\n\n## Tarefas\n- [ ] Declarar a permissão no manifest\n- [ ] Explicar porque é precisa antes de pedir\n- [ ] Tratar recusa e recusa permanente (abrir as definições)\n\n## Critérios de aceitação\n- Sem permissão, a app explica o que fazer e não falha\n\n## Depende de\n- T-03 (Navegação e esqueleto dos ecrãs)"
+      ]
     },
     {
       "id": "T-37",
-      "title": "Gravação de áudio",
-      "milestone": "F5 · Voz",
+      "number_hint": 37,
+      "phase": "F5",
+      "code": "5.4",
+      "title": "[5.4] Gravação de áudio",
+      "body": "> Tarefa **5.4** · Parte de {{EPIC-F5}} (Fase 5 — Voz) · Prioridade **P0** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nGravar o comando de voz com o microfone.\n\n## Âmbito\n\n- `MediaRecorder` em AAC/m4a para um ficheiro na cache\n- Ecrã de voz com botão gravar/parar, indicador de gravação e tempo\n- Paragem automática aos 30 segundos\n- Apagar o ficheiro depois do envio\n\n## Critérios de aceitação\n\n- [ ] É possível gravar e ouvir/enviar um comando num dispositivo real\n\n## Dependências\n\nBloqueada por {{T-36}} (5.3).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 5 — Voz*\n- [ADR-0005](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0005-transcricao-de-voz-groq-whisper.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
         "voz",
         "ui"
       ],
+      "priority": "P0",
+      "size": "M",
       "deps": [
         "T-36"
-      ],
-      "body": "**Fase:** F5 · Voz  \n**ID no plano:** T-37  \n**ADRs:** ADR-0005\n\n## Objetivo\nGravar o comando de voz com o microfone.\n\n## Tarefas\n- [ ] `MediaRecorder` em AAC/m4a para um ficheiro na cache\n- [ ] Ecrã de voz com botão gravar/parar, indicador de gravação e tempo\n- [ ] Paragem automática aos 30 segundos\n- [ ] Apagar o ficheiro depois do envio\n\n## Critérios de aceitação\n- É possível gravar e ouvir/enviar um comando num dispositivo real\n\n## Depende de\n- T-36 (Permissão do microfone)"
+      ]
     },
     {
       "id": "T-38",
-      "title": "Envio do áudio e receção do texto",
-      "milestone": "F5 · Voz",
+      "number_hint": 38,
+      "phase": "F5",
+      "code": "5.5",
+      "title": "[5.5] Envio do áudio e receção do texto",
+      "body": "> Tarefa **5.5** · Parte de {{EPIC-F5}} (Fase 5 — Voz) · Prioridade **P0** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\n`VoiceRepository` que envia o áudio ao backend e devolve o texto.\n\n## Âmbito\n\n- Pedido multipart para `/api/voice/transcribe`\n- Estados: a enviar, a transcrever, erro\n- Mensagens para sem rede, limite atingido e áudio sem fala\n\n## Critérios de aceitação\n\n- [ ] O texto transcrito aparece no ecrã depois de gravar\n\n## Dependências\n\nBloqueada por {{T-20}} (2.6), {{T-35}} (5.2), {{T-37}} (5.4).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 5 — Voz*\n- [ADR-0005](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0005-transcricao-de-voz-groq-whisper.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
         "voz"
       ],
+      "priority": "P0",
+      "size": "S",
       "deps": [
         "T-20",
         "T-35",
         "T-37"
-      ],
-      "body": "**Fase:** F5 · Voz  \n**ID no plano:** T-38  \n**ADRs:** ADR-0005\n\n## Objetivo\n`VoiceRepository` que envia o áudio ao backend e devolve o texto.\n\n## Tarefas\n- [ ] Pedido multipart para `/api/voice/transcribe`\n- [ ] Estados: a enviar, a transcrever, erro\n- [ ] Mensagens para sem rede, limite atingido e áudio sem fala\n\n## Critérios de aceitação\n- O texto transcrito aparece no ecrã depois de gravar\n\n## Depende de\n- T-20 (Camada de rede com Retrofit e OkHttp)\n- T-35 (Endpoint de transcrição)\n- T-37 (Gravação de áudio)"
+      ]
     },
     {
       "id": "T-39",
-      "title": "Parser: normalização e deteção da ação",
-      "milestone": "F5 · Voz",
+      "number_hint": 39,
+      "phase": "F5",
+      "code": "5.6",
+      "title": "[5.6] Parser: normalização e deteção da ação",
+      "body": "> Tarefa **5.6** · Parte de {{EPIC-F5}} (Fase 5 — Voz) · Prioridade **P0** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nPrimeira parte do parser de comandos (Kotlin puro, sem Android).\n\n## Âmbito\n\n- Normalizar: minúsculas, sem acentos para comparação, \"dois pontos\" para `:`\n- Detetar a ação: criar tarefa ou criar evento (tabela do ADR-0011)\n- Inferir a ação pelo board quando não há verbo\n\n## Critérios de aceitação\n\n- [ ] Testes unitários para cada expressão de ação do ADR-0011\n\n## Dependências\n\nBloqueada por {{T-01}} (0.1).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 5 — Voz*\n- [ADR-0006](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0006-interpretacao-por-palavras-chave.md), [ADR-0011](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0011-formato-dos-comandos-de-voz.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
-        "voz",
-        "parser"
+        "voz"
       ],
+      "priority": "P0",
+      "size": "S",
       "deps": [
         "T-01"
-      ],
-      "body": "**Fase:** F5 · Voz  \n**ID no plano:** T-39  \n**ADRs:** ADR-0006, ADR-0011\n\n## Objetivo\nPrimeira parte do parser de comandos (Kotlin puro, sem Android).\n\n## Tarefas\n- [ ] Normalizar: minúsculas, sem acentos para comparação, \"dois pontos\" para `:`\n- [ ] Detetar a ação: criar tarefa ou criar evento (tabela do ADR-0011)\n- [ ] Inferir a ação pelo board quando não há verbo\n\n## Critérios de aceitação\n- Testes unitários para cada expressão de ação do ADR-0011\n\n## Depende de\n- T-01 (Estrutura de pacotes e AppContainer)"
+      ]
     },
     {
       "id": "T-40",
-      "title": "Parser: extração de campos por palavra-chave",
-      "milestone": "F5 · Voz",
+      "number_hint": 40,
+      "phase": "F5",
+      "code": "5.7",
+      "title": "[5.7] Parser: extração de campos por palavra-chave",
+      "body": "> Tarefa **5.7** · Parte de {{EPIC-F5}} (Fase 5 — Voz) · Prioridade **P0** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nExtrair os valores de `board:`, `titulo:`, `descricao:`, `prioridade:`, `coluna:`, `data:`, `hora:`, `fim:`, `local:`.\n\n## Âmbito\n\n- Segmentar o texto pelas palavras-chave; o valor vai até à próxima palavra-chave\n- Remover pontuação no fim do valor e manter os acentos originais\n- Tabela de palavras-chave fácil de alargar\n- Devolver comando estruturado e lista de campos em falta\n\n## Critérios de aceitação\n\n- [ ] Os dois exemplos do ADR-0011 produzem o resultado esperado\n\n## Dependências\n\nBloqueada por {{T-39}} (5.6).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 5 — Voz*\n- [ADR-0006](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0006-interpretacao-por-palavras-chave.md), [ADR-0011](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0011-formato-dos-comandos-de-voz.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
-        "voz",
-        "parser"
+        "voz"
       ],
+      "priority": "P0",
+      "size": "M",
       "deps": [
         "T-39"
-      ],
-      "body": "**Fase:** F5 · Voz  \n**ID no plano:** T-40  \n**ADRs:** ADR-0006, ADR-0011\n\n## Objetivo\nExtrair os valores de `board:`, `titulo:`, `descricao:`, `prioridade:`, `coluna:`, `data:`, `hora:`, `fim:`, `local:`.\n\n## Tarefas\n- [ ] Segmentar o texto pelas palavras-chave; o valor vai até à próxima palavra-chave\n- [ ] Remover pontuação no fim do valor e manter os acentos originais\n- [ ] Tabela de palavras-chave fácil de alargar\n- [ ] Devolver comando estruturado e lista de campos em falta\n\n## Critérios de aceitação\n- Os dois exemplos do ADR-0011 produzem o resultado esperado\n\n## Depende de\n- T-39 (Parser: normalização e deteção da ação)"
+      ]
     },
     {
       "id": "T-41",
-      "title": "Parser: datas e horas em português",
-      "milestone": "F5 · Voz",
+      "number_hint": 41,
+      "phase": "F5",
+      "code": "5.8",
+      "title": "[5.8] Parser: datas e horas em português",
+      "body": "> Tarefa **5.8** · Parte de {{EPIC-F5}} (Fase 5 — Voz) · Prioridade **P0** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nReconhecer datas e horas simples com `java.time`.\n\n## Âmbito\n\n- Datas: hoje, amanhã, depois de amanhã, dia 15, 15 de dezembro, 15/12, dias da semana\n- Horas: às 15 horas, 15h, 15h30, 15:30, às 3 da tarde\n- Procurar dentro de `data:`/`hora:`/`fim:` e no texto livre antes das palavras-chave\n- Data de referência injetável para os testes\n\n## Critérios de aceitação\n\n- [ ] Testes unitários com data de referência fixa para cada formato\n\n## Dependências\n\nBloqueada por {{T-40}} (5.7).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 5 — Voz*\n- [ADR-0011](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0011-formato-dos-comandos-de-voz.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
-        "voz",
-        "parser"
+        "voz"
       ],
+      "priority": "P0",
+      "size": "M",
       "deps": [
         "T-40"
-      ],
-      "body": "**Fase:** F5 · Voz  \n**ID no plano:** T-41  \n**ADRs:** ADR-0011\n\n## Objetivo\nReconhecer datas e horas simples com `java.time`.\n\n## Tarefas\n- [ ] Datas: hoje, amanhã, depois de amanhã, dia 15, 15 de dezembro, 15/12, dias da semana\n- [ ] Horas: às 15 horas, 15h, 15h30, 15:30, às 3 da tarde\n- [ ] Procurar dentro de `data:`/`hora:`/`fim:` e no texto livre antes das palavras-chave\n- [ ] Data de referência injetável para os testes\n\n## Critérios de aceitação\n- Testes unitários com data de referência fixa para cada formato\n\n## Depende de\n- T-40 (Parser: extração de campos por palavra-chave)"
+      ]
     },
     {
       "id": "T-42",
-      "title": "Testes do parser com transcrições reais",
-      "milestone": "F5 · Voz",
+      "number_hint": 42,
+      "phase": "F5",
+      "code": "5.9",
+      "title": "[5.9] Testes do parser com transcrições reais",
+      "body": "> Tarefa **5.9** · Parte de {{EPIC-F5}} (Fase 5 — Voz) · Prioridade **P1** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nValidar o parser com frases ditas por pessoas e transcritas pelo Whisper.\n\n## Âmbito\n\n- Gravar pelo menos 20 comandos (os dois membros, sotaques e ritmos diferentes)\n- Guardar as transcrições como casos de teste\n- Ajustar a normalização às variações encontradas\n\n## Critérios de aceitação\n\n- [ ] Pelo menos 80% dos comandos bem formados são interpretados corretamente\n\n## Dependências\n\nBloqueada por {{T-38}} (5.5), {{T-41}} (5.8).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 5 — Voz*\n- [ADR-0006](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0006-interpretacao-por-palavras-chave.md), [ADR-0011](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0011-formato-dos-comandos-de-voz.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
-        "testes",
-        "parser"
+        "testing",
+        "voz"
       ],
+      "priority": "P1",
+      "size": "M",
       "deps": [
         "T-38",
         "T-41"
-      ],
-      "body": "**Fase:** F5 · Voz  \n**ID no plano:** T-42  \n**ADRs:** ADR-0006, ADR-0011\n\n## Objetivo\nValidar o parser com frases ditas por pessoas e transcritas pelo Whisper.\n\n## Tarefas\n- [ ] Gravar pelo menos 20 comandos (os dois membros, sotaques e ritmos diferentes)\n- [ ] Guardar as transcrições como casos de teste\n- [ ] Ajustar a normalização às variações encontradas\n\n## Critérios de aceitação\n- Pelo menos 80% dos comandos bem formados são interpretados corretamente\n\n## Depende de\n- T-38 (Envio do áudio e receção do texto)\n- T-41 (Parser: datas e horas em português)"
+      ]
     },
     {
       "id": "T-43",
-      "title": "Ecrã de confirmação do comando",
-      "milestone": "F5 · Voz",
+      "number_hint": 43,
+      "phase": "F5",
+      "code": "5.10",
+      "title": "[5.10] Ecrã de confirmação do comando",
+      "body": "> Tarefa **5.10** · Parte de {{EPIC-F5}} (Fase 5 — Voz) · Prioridade **P0** · Tamanho **L** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nMostrar o que foi entendido e deixar corrigir antes de executar.\n\n## Âmbito\n\n- Texto transcrito editável, com botão para interpretar de novo\n- Ação entendida e formulário de tarefa (T-28) ou evento (T-32) pré-preenchido\n- Campos em falta assinalados; board por omissão = último usado ou \"Pessoal\"\n- Board inexistente: escolher da lista ou criar\n- Botões cancelar, gravar de novo e criar\n\n## Critérios de aceitação\n\n- [ ] Nenhum comando é executado sem confirmação\n- [ ] Após criar, a app abre o board ou o dia do calendário com o novo item\n\n## Dependências\n\nBloqueada por {{T-28}} (3.5), {{T-32}} (4.3), {{T-38}} (5.5), {{T-40}} (5.7).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 5 — Voz*\n- [ADR-0012](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0012-confirmacao-antes-de-executar.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
         "voz",
         "ui"
       ],
+      "priority": "P0",
+      "size": "L",
       "deps": [
         "T-28",
         "T-32",
         "T-38",
         "T-40"
-      ],
-      "body": "**Fase:** F5 · Voz  \n**ID no plano:** T-43  \n**ADRs:** ADR-0012\n\n## Objetivo\nMostrar o que foi entendido e deixar corrigir antes de executar.\n\n## Tarefas\n- [ ] Texto transcrito editável, com botão para interpretar de novo\n- [ ] Ação entendida e formulário de tarefa (T-28) ou evento (T-32) pré-preenchido\n- [ ] Campos em falta assinalados; board por omissão = último usado ou \"Pessoal\"\n- [ ] Board inexistente: escolher da lista ou criar\n- [ ] Botões cancelar, gravar de novo e criar\n\n## Critérios de aceitação\n- Nenhum comando é executado sem confirmação\n- Após criar, a app abre o board ou o dia do calendário com o novo item\n\n## Depende de\n- T-28 (Formulário de tarefa (criar e editar))\n- T-32 (Formulário de evento (criar e editar))\n- T-38 (Envio do áudio e receção do texto)\n- T-40 (Parser: extração de campos por palavra-chave)"
+      ]
     },
     {
       "id": "T-44",
-      "title": "Ecrã de ajuda com exemplos de comandos",
-      "milestone": "F5 · Voz",
+      "number_hint": 44,
+      "phase": "F5",
+      "code": "5.11",
+      "title": "[5.11] Ecrã de ajuda com exemplos de comandos",
+      "body": "> Tarefa **5.11** · Parte de {{EPIC-F5}} (Fase 5 — Voz) · Prioridade **P2** · Tamanho **XS** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nEnsinar o formato dos comandos ao utilizador.\n\n## Âmbito\n\n- Lista de palavras-chave e exemplos do ADR-0011\n- Acessível a partir do ecrã de voz\n\n## Critérios de aceitação\n\n- [ ] Os exemplos mostrados funcionam quando ditos\n\n## Dependências\n\nBloqueada por {{T-03}} (0.3).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 5 — Voz*\n- [ADR-0011](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0011-formato-dos-comandos-de-voz.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
         "voz",
         "ui"
       ],
+      "priority": "P2",
+      "size": "XS",
       "deps": [
         "T-03"
+      ]
+    },
+    {
+      "id": "T-58",
+      "number_hint": null,
+      "phase": "F5",
+      "code": "5.12",
+      "title": "[5.12] Walkthrough da fase 5 (voz)",
+      "body": "> Tarefa **5.12** · Parte de {{EPIC-F5}} (Fase 5 — Voz) · Prioridade **P0** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nProvar à mão que um comando falado cria uma tarefa ou um evento.\n\n## Âmbito\n\n- Correr os passos numerados do walkthrough da Fase 5 no FlowTask-Plan-1\n- Registar o resultado no PR e abrir issues para o que falhar\n\n## Critérios de aceitação\n\n- [ ] Todos os passos do walkthrough passam num telemóvel físico (o emulador não serve para o microfone)\n\n## Dependências\n\nBloqueada por {{T-43}} (5.10), {{T-44}} (5.11).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 5 — Voz*\n- [ADR-0005](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0005-transcricao-de-voz-groq-whisper.md), [ADR-0011](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0011-formato-dos-comandos-de-voz.md), [ADR-0012](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0012-confirmacao-antes-de-executar.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
+      "labels": [
+        "app",
+        "testing"
       ],
-      "body": "**Fase:** F5 · Voz  \n**ID no plano:** T-44  \n**ADRs:** ADR-0011\n\n## Objetivo\nEnsinar o formato dos comandos ao utilizador.\n\n## Tarefas\n- [ ] Lista de palavras-chave e exemplos do ADR-0011\n- [ ] Acessível a partir do ecrã de voz\n\n## Critérios de aceitação\n- Os exemplos mostrados funcionam quando ditos\n\n## Depende de\n- T-03 (Navegação e esqueleto dos ecrãs)"
+      "priority": "P0",
+      "size": "S",
+      "deps": [
+        "T-43",
+        "T-44"
+      ]
     },
     {
       "id": "T-45",
-      "title": "Estados de erro, sem rede e servidor a acordar",
-      "milestone": "F6 · Qualidade",
+      "number_hint": 45,
+      "phase": "F6",
+      "code": "6.1",
+      "title": "[6.1] Estados de erro, sem rede e servidor a acordar",
+      "body": "> Tarefa **6.1** · Parte de {{EPIC-F6}} (Fase 6 — Qualidade) · Prioridade **P0** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nMensagens de erro adequadas em todos os ecrãs, como pedem as regras da UC.\n\n## Âmbito\n\n- Componente comum para carregamento, erro com botão tentar de novo e estado vazio\n- Aviso quando se está sem rede a ver dados em cache\n- Mensagem específica quando o servidor demora a responder\n\n## Critérios de aceitação\n\n- [ ] Nenhum ecrã fica em branco ou falha sem explicação\n\n## Dependências\n\nBloqueada por {{T-26}} (3.3), {{T-31}} (4.2), {{T-43}} (5.10).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 6 — Qualidade*\n- [ADR-0008](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0008-dados-locais-online-primeiro-com-room.md), [ADR-0013](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0013-arquitetura-da-app-mvvm-simples.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
         "ui"
       ],
+      "priority": "P0",
+      "size": "M",
       "deps": [
         "T-26",
         "T-31",
         "T-43"
-      ],
-      "body": "**Fase:** F6 · Qualidade  \n**ID no plano:** T-45  \n**ADRs:** ADR-0008, ADR-0013\n\n## Objetivo\nMensagens de erro adequadas em todos os ecrãs, como pedem as regras da UC.\n\n## Tarefas\n- [ ] Componente comum para carregamento, erro com botão tentar de novo e estado vazio\n- [ ] Aviso quando se está sem rede a ver dados em cache\n- [ ] Mensagem específica quando o servidor demora a responder\n\n## Critérios de aceitação\n- Nenhum ecrã fica em branco ou falha sem explicação\n\n## Depende de\n- T-26 (Ecrã de lista de boards)\n- T-31 (Ecrã de calendário)\n- T-43 (Ecrã de confirmação do comando)"
+      ]
     },
     {
       "id": "T-46",
-      "title": "Revisão de usabilidade e acessibilidade",
-      "milestone": "F6 · Qualidade",
+      "number_hint": 46,
+      "phase": "F6",
+      "code": "6.2",
+      "title": "[6.2] Revisão de usabilidade e acessibilidade",
+      "body": "> Tarefa **6.2** · Parte de {{EPIC-F6}} (Fase 6 — Qualidade) · Prioridade **P1** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nRever a app segundo as regras de usabilidade.\n\n## Âmbito\n\n- Todos os textos em português e em `strings.xml`\n- `contentDescription` em ícones e botões, áreas de toque de 48 dp\n- Tema claro e escuro\n- Ícone da app e nome\n\n## Critérios de aceitação\n\n- [ ] Revisão feita pelos dois membros com uma lista de verificação\n\n## Dependências\n\nBloqueada por {{T-45}} (6.1).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 6 — Qualidade*\n- [ADR-0002](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0002-app-android-nativa-kotlin-compose.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
         "ui"
       ],
+      "priority": "P1",
+      "size": "S",
       "deps": [
         "T-45"
-      ],
-      "body": "**Fase:** F6 · Qualidade  \n**ID no plano:** T-46  \n**ADRs:** ADR-0002\n\n## Objetivo\nRever a app segundo as regras de usabilidade.\n\n## Tarefas\n- [ ] Todos os textos em português e em `strings.xml`\n- [ ] `contentDescription` em ícones e botões, áreas de toque de 48 dp\n- [ ] Tema claro e escuro\n- [ ] Ícone da app e nome\n\n## Critérios de aceitação\n- Revisão feita pelos dois membros com uma lista de verificação\n\n## Depende de\n- T-45 (Estados de erro, sem rede e servidor a acordar)"
+      ]
     },
     {
       "id": "T-47",
-      "title": "Comentários, formatação e referências a código de terceiros",
-      "milestone": "F6 · Qualidade",
+      "number_hint": 47,
+      "phase": "F6",
+      "code": "6.3",
+      "title": "[6.3] Comentários, formatação e referências a código de terceiros",
+      "body": "> Tarefa **6.3** · Parte de {{EPIC-F6}} (Fase 6 — Qualidade) · Prioridade **P0** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nCumprir a regra de código formatado e comentado.\n\n## Âmbito\n\n- KDoc nas classes públicas (ViewModels, repositórios, parser, controllers, serviços)\n- Formatação consistente (ktlint ou o formatador do IDE)\n- Comentário com origem junto de qualquer código ou biblioteca de terceiros\n\n## Critérios de aceitação\n\n- [ ] Cada ficheiro tem comentários que explicam o que faz\n\n## Dependências\n\nNenhuma.\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 6 — Qualidade*\n- [ADR-0013](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0013-arquitetura-da-app-mvvm-simples.md), [ADR-0014](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0014-fluxo-de-trabalho-github-e-entrega.md)\n\n## Definição de pronto\n\n- [ ] Cada critério de aceitação tem um teste com nome (unitário ou de UI) ou um passo no walkthrough da fase.\n- [ ] Testado no emulador Android e num telemóvel físico.\n- [ ] Todos os textos que o utilizador lê estão em português (PT-PT), em `strings.xml`.\n- [ ] Bibliotecas novas aparecem no ecrã Sobre e num comentário junto do código.\n- [ ] O PR fecha esta issue.",
       "labels": [
         "app",
         "backend",
-        "docs"
+        "documentation"
       ],
-      "deps": [],
-      "body": "**Fase:** F6 · Qualidade  \n**ID no plano:** T-47  \n**ADRs:** ADR-0013, ADR-0014\n\n## Objetivo\nCumprir a regra de código formatado e comentado.\n\n## Tarefas\n- [ ] KDoc nas classes públicas (ViewModels, repositórios, parser, controllers, serviços)\n- [ ] Formatação consistente (ktlint ou o formatador do IDE)\n- [ ] Comentário com origem junto de qualquer código ou biblioteca de terceiros\n\n## Critérios de aceitação\n- Cada ficheiro tem comentários que explicam o que faz"
+      "priority": "P0",
+      "size": "S",
+      "deps": []
     },
     {
       "id": "T-48",
-      "title": "README do repositório",
-      "milestone": "F6 · Qualidade",
+      "number_hint": 48,
+      "phase": "F6",
+      "code": "6.4",
+      "title": "[6.4] README do repositório",
+      "body": "> Tarefa **6.4** · Parte de {{EPIC-F6}} (Fase 6 — Qualidade) · Prioridade **P1** · Tamanho **XS** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nDescrever o projeto para quem o abre no GitHub.\n\n## Âmbito\n\n- Descrição, capturas de ecrã, arquitetura (link para os ADRs)\n- Como correr a app e o backend localmente\n- Autores\n\n## Critérios de aceitação\n\n- [ ] Um colega consegue correr o projeto seguindo o README\n\n## Dependências\n\nNenhuma.\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 6 — Qualidade*\n- [ADR-0014](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0014-fluxo-de-trabalho-github-e-entrega.md)\n\n## Definição de pronto\n\n- [ ] Os critérios de aceitação estão verificados e descritos no PR.\n- [ ] O PR fecha esta issue (ou, sem código, a issue é fechada com um comentário a dizer o que foi feito).",
       "labels": [
-        "docs"
+        "documentation"
       ],
-      "deps": [],
-      "body": "**Fase:** F6 · Qualidade  \n**ID no plano:** T-48  \n**ADRs:** ADR-0014\n\n## Objetivo\nDescrever o projeto para quem o abre no GitHub.\n\n## Tarefas\n- [ ] Descrição, capturas de ecrã, arquitetura (link para os ADRs)\n- [ ] Como correr a app e o backend localmente\n- [ ] Autores\n\n## Critérios de aceitação\n- Um colega consegue correr o projeto seguindo o README"
+      "priority": "P1",
+      "size": "XS",
+      "deps": []
     },
     {
       "id": "T-49",
-      "title": "Teste de ponta a ponta com a lista de regras da UC",
-      "milestone": "F6 · Qualidade",
+      "number_hint": 49,
+      "phase": "F6",
+      "code": "6.5",
+      "title": "[6.5] Teste de ponta a ponta com a lista de regras da UC",
+      "body": "> Tarefa **6.5** · Parte de {{EPIC-F6}} (Fase 6 — Qualidade) · Prioridade **P0** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nVerificar todas as regras de avaliação antes da entrega.\n\n## Âmbito\n\n- Percorrer a tabela \"Requisitos da UC cobertos\" em `docs/adr/README.md`\n- Testar num dispositivo real com o backend de produção\n- Abrir issues para o que falhar\n\n## Critérios de aceitação\n\n- [ ] Todos os requisitos estão cumpridos e verificados\n\n## Dependências\n\nBloqueada por {{T-45}} (6.1), {{T-46}} (6.2).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 6 — Qualidade*\n- [ADR-0014](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0014-fluxo-de-trabalho-github-e-entrega.md)\n\n## Definição de pronto\n\n- [ ] Os critérios de aceitação estão verificados e descritos no PR.\n- [ ] O PR fecha esta issue (ou, sem código, a issue é fechada com um comentário a dizer o que foi feito).",
       "labels": [
-        "testes"
+        "testing"
       ],
+      "priority": "P0",
+      "size": "S",
       "deps": [
         "T-45",
         "T-46"
-      ],
-      "body": "**Fase:** F6 · Qualidade  \n**ID no plano:** T-49  \n**ADRs:** ADR-0014\n\n## Objetivo\nVerificar todas as regras de avaliação antes da entrega.\n\n## Tarefas\n- [ ] Percorrer a tabela \"Requisitos da UC cobertos\" em `docs/adr/README.md`\n- [ ] Testar num dispositivo real com o backend de produção\n- [ ] Abrir issues para o que falhar\n\n## Critérios de aceitação\n- Todos os requisitos estão cumpridos e verificados\n\n## Depende de\n- T-45 (Estados de erro, sem rede e servidor a acordar)\n- T-46 (Revisão de usabilidade e acessibilidade)"
+      ]
     },
     {
       "id": "T-50",
-      "title": "Assinatura e builds de release",
-      "milestone": "F7 · Entrega",
+      "number_hint": 50,
+      "phase": "F7",
+      "code": "7.1",
+      "title": "[7.1] Assinatura e builds de release",
+      "body": "> Tarefa **7.1** · Parte de {{EPIC-F7}} (Fase 7 — Entrega) · Prioridade **P0** · Tamanho **M** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nGerar a app assinada para a loja e para o e-learning.\n\n## Âmbito\n\n- Criar a keystore de upload e guardá-la fora do repositório (configuração em `local.properties`)\n- Gerar `.aab` para a Google Play e `.apk` assinado\n- Juntar a SHA-1 da chave de assinatura da Google Play no Google Cloud Console (login Google)\n\n## Critérios de aceitação\n\n- [ ] O APK de release instala e faz login (email e Google) num dispositivo real\n\n## Dependências\n\nBloqueada por {{T-49}} (6.5).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 7 — Entrega*\n- [ADR-0007](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0007-autenticacao-email-google-jwt.md), [ADR-0014](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0014-fluxo-de-trabalho-github-e-entrega.md)\n\n## Definição de pronto\n\n- [ ] Os critérios de aceitação estão verificados e descritos no PR.\n- [ ] O PR fecha esta issue (ou, sem código, a issue é fechada com um comentário a dizer o que foi feito).",
       "labels": [
         "infra",
         "entrega"
       ],
+      "priority": "P0",
+      "size": "M",
       "deps": [
         "T-49"
-      ],
-      "body": "**Fase:** F7 · Entrega  \n**ID no plano:** T-50  \n**ADRs:** ADR-0007, ADR-0014\n\n## Objetivo\nGerar a app assinada para a loja e para o e-learning.\n\n## Tarefas\n- [ ] Criar a keystore de upload e guardá-la fora do repositório (configuração em `local.properties`)\n- [ ] Gerar `.aab` para a Google Play e `.apk` assinado\n- [ ] Juntar a SHA-1 da chave de assinatura da Google Play no Google Cloud Console (login Google)\n\n## Critérios de aceitação\n- O APK de release instala e faz login (email e Google) num dispositivo real\n\n## Depende de\n- T-49 (Teste de ponta a ponta com a lista de regras da UC)"
+      ]
     },
     {
       "id": "T-51",
-      "title": "Publicação na Google Play",
-      "milestone": "F7 · Entrega",
+      "number_hint": 51,
+      "phase": "F7",
+      "code": "7.2",
+      "title": "[7.2] Publicação na Google Play",
+      "body": "> Tarefa **7.2** · Parte de {{EPIC-F7}} (Fase 7 — Entrega) · Prioridade **P0** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nPublicar a app com a conta fornecida pelos docentes.\n\n## Âmbito\n\n- Ficha da loja em português: descrição, capturas, ícone\n- Política de privacidade (o áudio é enviado para transcrição na Groq)\n- Formulários de segurança dos dados e classificação de conteúdo\n- Publicar na faixa indicada pelos docentes\n\n## Critérios de aceitação\n\n- [ ] A app está disponível na Google Play\n\n## Dependências\n\nBloqueada por {{T-50}} (7.1).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 7 — Entrega*\n- [ADR-0014](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0014-fluxo-de-trabalho-github-e-entrega.md)\n\n## Definição de pronto\n\n- [ ] Os critérios de aceitação estão verificados e descritos no PR.\n- [ ] O PR fecha esta issue (ou, sem código, a issue é fechada com um comentário a dizer o que foi feito).",
       "labels": [
         "infra",
         "entrega"
       ],
+      "priority": "P0",
+      "size": "S",
       "deps": [
         "T-50"
-      ],
-      "body": "**Fase:** F7 · Entrega  \n**ID no plano:** T-51  \n**ADRs:** ADR-0014\n\n## Objetivo\nPublicar a app com a conta fornecida pelos docentes.\n\n## Tarefas\n- [ ] Ficha da loja em português: descrição, capturas, ícone\n- [ ] Política de privacidade (o áudio é enviado para transcrição na Groq)\n- [ ] Formulários de segurança dos dados e classificação de conteúdo\n- [ ] Publicar na faixa indicada pelos docentes\n\n## Critérios de aceitação\n- A app está disponível na Google Play\n\n## Depende de\n- T-50 (Assinatura e builds de release)"
+      ]
     },
     {
       "id": "T-52",
-      "title": "Relatório PDF",
-      "milestone": "F7 · Entrega",
+      "number_hint": 52,
+      "phase": "F7",
+      "code": "7.3",
+      "title": "[7.3] Relatório PDF",
+      "body": "> Tarefa **7.3** · Parte de {{EPIC-F7}} (Fase 7 — Entrega) · Prioridade **P0** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nRelatório assinado digitalmente por cada autor.\n\n## Âmbito\n\n- Dados da app, arquitetura (resumo dos ADRs) e funcionalidades\n- Credenciais dos utilizadores de teste\n- Assinatura digital de cada autor\n\n## Critérios de aceitação\n\n- [ ] O PDF está entregue no e-learning com o código e o APK\n\n## Dependências\n\nBloqueada por {{T-14}} (1.8), {{T-49}} (6.5).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 7 — Entrega*\n- [ADR-0014](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0014-fluxo-de-trabalho-github-e-entrega.md)\n\n## Definição de pronto\n\n- [ ] Os critérios de aceitação estão verificados e descritos no PR.\n- [ ] O PR fecha esta issue (ou, sem código, a issue é fechada com um comentário a dizer o que foi feito).",
       "labels": [
-        "docs",
-        "entrega"
+        "entrega",
+        "documentation"
       ],
+      "priority": "P0",
+      "size": "S",
       "deps": [
         "T-14",
         "T-49"
-      ],
-      "body": "**Fase:** F7 · Entrega  \n**ID no plano:** T-52  \n**ADRs:** ADR-0014\n\n## Objetivo\nRelatório assinado digitalmente por cada autor.\n\n## Tarefas\n- [ ] Dados da app, arquitetura (resumo dos ADRs) e funcionalidades\n- [ ] Credenciais dos utilizadores de teste\n- [ ] Assinatura digital de cada autor\n\n## Critérios de aceitação\n- O PDF está entregue no e-learning com o código e o APK\n\n## Depende de\n- T-14 (Dados de exemplo realistas e utilizadores de teste)\n- T-49 (Teste de ponta a ponta com a lista de regras da UC)"
+      ]
     },
     {
       "id": "T-53",
-      "title": "Disponibilidade durante a avaliação",
-      "milestone": "F7 · Entrega",
+      "number_hint": 53,
+      "phase": "F7",
+      "code": "7.4",
+      "title": "[7.4] Disponibilidade durante a avaliação",
+      "body": "> Tarefa **7.4** · Parte de {{EPIC-F7}} (Fase 7 — Entrega) · Prioridade **P0** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nGarantir que o backend e os serviços estão sempre disponíveis para avaliação.\n\n## Âmbito\n\n- Confirmar que o Neon e a Groq continuam dentro dos limites grátis\n- Acordar o backend antes da defesa\n- Opcional: monitor gratuito (ex.: UptimeRobot) a chamar `/actuator/health`\n- Tornar o repositório público\n\n## Critérios de aceitação\n\n- [ ] O backend responde no dia da defesa\n\n## Dependências\n\nBloqueada por {{T-13}} (1.7).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 7 — Entrega*\n- [ADR-0004](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0004-alojamento-render-e-neon.md), [ADR-0014](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0014-fluxo-de-trabalho-github-e-entrega.md)\n\n## Definição de pronto\n\n- [ ] Os critérios de aceitação estão verificados e descritos no PR.\n- [ ] O PR fecha esta issue (ou, sem código, a issue é fechada com um comentário a dizer o que foi feito).",
       "labels": [
         "infra",
         "entrega"
       ],
+      "priority": "P0",
+      "size": "S",
       "deps": [
         "T-13"
-      ],
-      "body": "**Fase:** F7 · Entrega  \n**ID no plano:** T-53  \n**ADRs:** ADR-0004, ADR-0014\n\n## Objetivo\nGarantir que o backend e os serviços estão sempre disponíveis para avaliação.\n\n## Tarefas\n- [ ] Confirmar que o Neon e a Groq continuam dentro dos limites grátis\n- [ ] Acordar o backend antes da defesa\n- [ ] Opcional: monitor gratuito (ex.: UptimeRobot) a chamar `/actuator/health`\n- [ ] Tornar o repositório público\n\n## Critérios de aceitação\n- O backend responde no dia da defesa\n\n## Depende de\n- T-13 (Deploy no Render com base de dados no Neon)"
+      ]
     },
     {
       "id": "T-54",
-      "title": "Preparar a defesa",
-      "milestone": "F7 · Entrega",
+      "number_hint": 54,
+      "phase": "F7",
+      "code": "7.5",
+      "title": "[7.5] Preparar a defesa",
+      "body": "> Tarefa **7.5** · Parte de {{EPIC-F7}} (Fase 7 — Entrega) · Prioridade **P1** · Tamanho **S** · Fonte: FlowTask-Plan-1\n\n## Contexto\n\nPreparar os 40 minutos de defesa, incluindo alterações de código ao vivo.\n\n## Âmbito\n\n- Lista de perguntas prováveis por ADR e respostas\n- Cada membro sabe explicar a app e o backend, incluindo o parser\n- Ensaio de uma pequena alteração ao vivo (ex.: nova palavra-chave no parser)\n\n## Critérios de aceitação\n\n- [ ] Os dois membros fizeram um ensaio completo\n\n## Dependências\n\nBloqueada por {{T-49}} (6.5).\n\n## Referências\n\n- [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) — *Fase 7 — Entrega*\n- [ADR-0001](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/0001-registar-decisoes-com-adrs.md)\n\n## Definição de pronto\n\n- [ ] Os critérios de aceitação estão verificados e descritos no PR.\n- [ ] O PR fecha esta issue (ou, sem código, a issue é fechada com um comentário a dizer o que foi feito).",
       "labels": [
-        "docs",
-        "entrega"
+        "entrega",
+        "documentation"
       ],
+      "priority": "P1",
+      "size": "S",
       "deps": [
         "T-49"
-      ],
-      "body": "**Fase:** F7 · Entrega  \n**ID no plano:** T-54  \n**ADRs:** ADR-0001\n\n## Objetivo\nPreparar os 40 minutos de defesa, incluindo alterações de código ao vivo.\n\n## Tarefas\n- [ ] Lista de perguntas prováveis por ADR e respostas\n- [ ] Cada membro sabe explicar a app e o backend, incluindo o parser\n- [ ] Ensaio de uma pequena alteração ao vivo (ex.: nova palavra-chave no parser)\n\n## Critérios de aceitação\n- Os dois membros fizeram um ensaio completo\n\n## Depende de\n- T-49 (Teste de ponta a ponta com a lista de regras da UC)"
+      ]
     }
-  ]
+  ],
+  "project_readme": "# FlowTask — implementação\n\nBoard da app FlowTask (DAM 2026/27): comandos de voz que criam tarefas em boards Kanban e eventos num calendário. Segue o [FlowTask-Plan-1](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/plano/FlowTask-Plan-1-implementacao.md) e os [ADRs](https://github.com/Sparda120/dam2026-flowtask/blob/main/docs/adr/README.md).\n\n## Fases\n\nCada fase é uma issue; as suas tarefas são sub-issues. As fases fazem-se por ordem e cada uma está bloqueada pela anterior (a Fase 4 pode correr em paralelo com a 3, e o parser da Fase 5 pode começar logo após a Fase 0).\n\n| Issue | Fase | Tamanho | Objetivo |\n|---|---|---|---|\n| {{EPIC-F0}} | Fase 0 — Fundações | M | A app e o backend existem com a arquitetura dos ADRs, compilam e arrancam, e o ecrã Sobre obrigatório já está lá. |\n| {{EPIC-F1}} | Fase 1 — Backend base | L | O backend guarda boards, tarefas e eventos numa base de dados real, com validação e erros uniformes, e já está publicado no Render. |\n| {{EPIC-F2}} | Fase 2 — Autenticação | L | Um utilizador cria conta ou entra com email ou Google, fica com sessão guardada, e só vê os seus dados. |\n| {{EPIC-F3}} | Fase 3 — Boards e tarefas | L | Na app, o utilizador gere os seus boards Kanban e as tarefas de cada um, e continua a ver o que já carregou quando está sem rede. |\n| {{EPIC-F4}} | Fase 4 — Calendário e eventos | M | Na app, o utilizador vê o seu calendário mensal e cria, edita e apaga eventos. |\n| {{EPIC-F5}} | Fase 5 — Voz | L | O utilizador fala um comando, vê o que foi entendido, corrige se for preciso, e a tarefa ou o evento é criado. |\n| {{EPIC-F6}} | Fase 6 — Qualidade | M | A app cumpre todas as regras de avaliação da UC: erros claros, usabilidade, código comentado e documentação. |\n| {{EPIC-F7}} | Fase 7 — Entrega | M | A app está publicada na Google Play, entregue no e-learning, e o backend fica disponível durante toda a avaliação. |\n\n## Como este board está organizado\n\n| Campo | Significado |\n|---|---|\n| ID da tarefa (prefixo do título) | `[fase.tarefa]`, por exemplo `[1.4]` |\n| Status | Backlog → Ready (sem bloqueios abertos) → In progress → In review (PR aberto) → Done |\n| Priority | P0 caminho crítico ou regra da UC · P1 importante, pode ser simplificado se o prazo apertar · P2 opcional |\n| Size | XS < 2 h · S ≈ meio dia · M 1–2 dias · L 3–4 dias |\n| Dependências | Ligações nativas \"blocked by\", repetidas na secção *Dependências* de cada issue |\n| Milestone | *Entrega DAM — janeiro 2027* |\n\n## Regras para cada tarefa\n\n- Uma issue = uma branch = um PR: `<tipo>/<número-da-issue>-<descrição-curta>` (ADR-0015), squash merge para a `main`.\n- Cada critério de aceitação tem um teste com nome ou um passo no walkthrough da fase.\n- Mudanças de esquema são migrações Flyway versionadas.\n- Textos para o utilizador em português (PT-PT); bibliotecas novas no ecrã Sobre.\n- Os invariantes do plano (sem token → 401, cada utilizador só vê os seus dados, a chave da Groq nunca sai do backend, nada é criado por voz sem confirmação, apagar exige confirmação) nunca são apagados para fazer um teste passar.\n\n## Caminho crítico (P0)\n\n[1.1] → [1.2] → [2.1] → [2.2] → [5.2] → [5.5] → [5.10] → [6.5] → [7.1] → [7.2]\n\n## Deliberadamente fora deste board\n\nLembretes e notificações, eventos recorrentes, partilha de boards, colunas configuráveis, integração com o Google Calendar, modo offline com sincronização e interpretação com LLM.\n",
+  "project_description": "FlowTask (DAM 2026/27): FlowTask-Plan-1, fases 0–7 — fundações, backend, autenticação, boards, calendário, voz, qualidade e entrega."
 }
