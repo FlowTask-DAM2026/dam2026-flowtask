@@ -1,0 +1,27 @@
+# Testes do backend Spring Boot em backend/ (ADR-0009), no mesmo formato do workflow
+# "Tests and lint" do Thoth. Só corre quando o backend muda.
+name: Backend
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend.yaml'
+
+defaults:
+  run:
+    working-directory: backend
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+      # Os testes arrancam o seu próprio PostgreSQL com Testcontainers; o runner já tem Docker.
+      - run: ./gradlew test --rerun
