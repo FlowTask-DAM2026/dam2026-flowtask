@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: flowtask-backend
+  # Em desenvolvimento, a base de dados vem do compose.yaml (spring-boot-docker-compose).
+  jpa:
+    # O esquema é criado só pelas migrações do Flyway; o Hibernate apenas confirma que bate certo.
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
