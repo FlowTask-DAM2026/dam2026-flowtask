@@ -155,7 +155,7 @@ class NavigationTest {
         composeRule.onNodeWithContentDescription(text(R.string.action_about)).performClick()
 
         assertCurrentRoute(AboutRoute::class)
-        composeRule.onNodeWithText(text(R.string.about_placeholder)).assertIsDisplayed()
+        composeRule.onNodeWithText(text(R.string.about_course)).assertIsDisplayed()
         Espresso.pressBack()
         assertCurrentRoute(BoardsRoute::class)
     }

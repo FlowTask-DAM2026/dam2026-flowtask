@@ -49,6 +49,8 @@ Abrir a raiz do repositório no Android Studio e correr a configuração `app`. 
 ./gradlew :app:connectedDebugAndroidTest   # testes de UI (precisa de um emulador ou telemóvel ligado)
 ```
 
+Sempre que se adiciona uma biblioteca, ela entra também no ecrã Sobre (`ui/about/AboutContent.kt`); o teste `AboutLibrariesTest` falha se faltar alguma.
+
 ## Correr o backend
 
 Ver [backend/README.md](backend/README.md).
