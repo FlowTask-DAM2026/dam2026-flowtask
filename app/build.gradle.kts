@@ -54,7 +54,8 @@ room {
     schemaDirectory("$projectDir/schemas")
 }
 
-// Cada biblioteca aqui tem de aparecer também no ecrã Sobre (regras de DAM, ADR-0013).
+// Cada biblioteca aqui tem de aparecer também no ecrã Sobre (ui/about/AboutContent.kt);
+// o teste AboutLibrariesTest falha se faltar alguma.
 dependencies {
     // Jetpack Compose + Material 3: interface declarativa (ADR-0002).
     implementation(platform(libs.androidx.compose.bom))

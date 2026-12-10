@@ -5,6 +5,7 @@
     <string name="action_back">Voltar</string>
     <string name="action_about">Sobre a FlowTask</string>
     <string name="action_voice">Gravar comando de voz</string>
+    <string name="action_open_link">Abrir %1$s no navegador</string>
 
     <!-- Barra de navegação inferior -->
     <string name="nav_boards">Boards</string>
@@ -42,5 +43,49 @@
 
     <!-- Ecrã Sobre (obrigatório pelas regras de DAM, ADR-0014) -->
     <string name="about_title">Sobre</string>
-    <string name="about_placeholder">Aqui vais ver o curso, os autores e as bibliotecas usadas pela FlowTask.</string>
+    <string name="about_app_description">Transforma comandos de voz em tarefas e eventos.</string>
+    <string name="about_section_course">Curso</string>
+    <string name="about_course_label">Curso</string>
+    <string name="about_course">Licenciatura em Engenharia Informática</string>
+    <string name="about_uc_label">Unidade curricular</string>
+    <string name="about_uc">Desenvolvimento de Aplicações Móveis</string>
+    <string name="about_year_label">Ano letivo</string>
+    <string name="about_year">2026/27</string>
+    <string name="about_section_authors">Autores</string>
+    <string name="about_author_photo">Fotografia de %1$s</string>
+    <string name="about_author_number">Nº %1$s</string>
+    <string name="about_section_app_libraries">Bibliotecas da app</string>
+    <string name="about_section_backend">Backend</string>
+    <string name="about_section_services">Serviços externos</string>
+
+    <!-- Autores (número de aluno). As fotografias são referidas em ui/about/AboutContent.kt. -->
+    <string name="about_author_1_name" translatable="false">Gabriel Alith Puga</string>
+    <string name="about_author_1_number" translatable="false">27459</string>
+    <string name="about_author_2_name" translatable="false">José Henrique Coelho Lopes</string>
+    <string name="about_author_2_number" translatable="false">22104</string>
+
+    <!-- Para que serve cada biblioteca ou serviço, no ecrã Sobre -->
+    <string name="credit_compose">Interface da app</string>
+    <string name="credit_activity">Ligação da Activity ao Compose</string>
+    <string name="credit_core_ktx">Extensões Kotlin para o Android</string>
+    <string name="credit_lifecycle">ViewModels e estado dos ecrãs</string>
+    <string name="credit_navigation">Navegação entre ecrãs</string>
+    <string name="credit_serialization">Conversão de JSON</string>
+    <string name="credit_retrofit">Chamadas à API REST</string>
+    <string name="credit_okhttp">Cliente HTTP e envio do token</string>
+    <string name="credit_room">Base de dados local</string>
+    <string name="credit_datastore">Sessão e preferências</string>
+    <string name="credit_credentials">Gestão de credenciais do Android</string>
+    <string name="credit_googleid">Entrar com Google</string>
+    <string name="credit_coroutines">Trabalho assíncrono</string>
+    <string name="credit_material_symbols">Ícones</string>
+    <string name="credit_spring_boot">Servidor da API REST</string>
+    <string name="credit_spring_security">Autenticação e controlo de acesso</string>
+    <string name="credit_spring_data_jpa">Acesso à base de dados</string>
+    <string name="credit_flyway">Migrações da base de dados</string>
+    <string name="credit_postgresql">Base de dados do servidor</string>
+    <string name="credit_testcontainers">Testes do backend com PostgreSQL real</string>
+    <string name="credit_groq">Transcrição de voz (modelo Whisper)</string>
+    <string name="credit_render">Alojamento do backend</string>
+    <string name="credit_neon">Alojamento da base de dados</string>
 </resources>
