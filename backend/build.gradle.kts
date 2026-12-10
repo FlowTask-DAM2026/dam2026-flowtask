@@ -43,7 +43,7 @@ dependencies {
     implementation("org.flywaydb:flyway-database-postgresql")
     // Actuator: /actuator/health, usado pelo Render para saber se o serviço está vivo.
     implementation("org.springframework.boot:spring-boot-starter-actuator")
-    // Só em desenvolvimento: `./gradlew bootRun` arranca o PostgreSQL do compose.yaml sozinho.
+    // Só em desenvolvimento: o perfil local arranca o PostgreSQL do compose.yaml sozinho.
     developmentOnly("org.springframework.boot:spring-boot-docker-compose")
 
     testImplementation("org.springframework.boot:spring-boot-starter-actuator-test")
@@ -71,3 +71,11 @@ tasks.withType<Test> {
     useJUnitPlatform()
 }
 
+// `./gradlew bootRun` usa o perfil local por omissão (PostgreSQL em Docker Compose).
+// Para usar outro perfil: SPRING_PROFILES_ACTIVE=outro ./gradlew bootRun
+tasks.bootRun {
+    systemProperty(
+        "spring.profiles.active",
+        providers.environmentVariable("SPRING_PROFILES_ACTIVE").getOrElse("local"),
+    )
+}

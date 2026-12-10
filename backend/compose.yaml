@@ -1,4 +1,4 @@
-# PostgreSQL para desenvolvimento local. `./gradlew bootRun` arranca este
+# PostgreSQL para desenvolvimento local. Com o perfil local, `./gradlew bootRun` arranca este
 # contentor sozinho e liga-se a ele (spring-boot-docker-compose); não é preciso `docker compose up`.
 # Usa a mesma versão principal do Neon (ADR-0004). As credenciais só servem este contentor local.
 name: flowtask
