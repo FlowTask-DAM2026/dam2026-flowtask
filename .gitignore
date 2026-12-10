@@ -1,15 +1,25 @@
 *.iml
 .gradle
+.kotlin
 /local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
 .DS_Store
 /build
 /captures
 .externalNativeBuild
 .cxx
 local.properties
+
+# Android Studio: a pasta .idea é regenerada pelo IDE em cada máquina (JDK, dispositivo
+# selecionado, sincronização do Gradle), por isso fica fora do repositório. Ficam só as
+# definições partilhadas pela equipa: estilo de código e mapeamento do Git.
+/.idea/*
+!/.idea/.gitignore
+!/.idea/codeStyles/
+!/.idea/vcs.xml
+
+# Segredos e configuração local (ADR-0014): nunca vão para o repositório.
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
