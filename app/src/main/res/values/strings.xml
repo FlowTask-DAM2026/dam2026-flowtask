@@ -1,3 +1,46 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="pt">
     <string name="app_name">FlowTask</string>
+
+    <!-- Ações comuns -->
+    <string name="action_back">Voltar</string>
+    <string name="action_about">Sobre a FlowTask</string>
+    <string name="action_voice">Gravar comando de voz</string>
+
+    <!-- Barra de navegação inferior -->
+    <string name="nav_boards">Boards</string>
+    <string name="nav_calendar">Calendário</string>
+
+    <!-- Login e registo -->
+    <string name="login_title">Entrar</string>
+    <string name="login_placeholder">Aqui vais entrar com o teu email e palavra-passe, ou com a tua conta Google.</string>
+    <string name="login_submit">Entrar</string>
+    <string name="login_go_to_register">Criar conta</string>
+    <string name="register_title">Criar conta</string>
+    <string name="register_placeholder">Aqui vais criar a tua conta FlowTask com nome, email e palavra-passe.</string>
+    <string name="register_submit">Criar conta</string>
+
+    <!-- Boards e tarefas -->
+    <string name="boards_title">Os meus boards</string>
+    <string name="boards_placeholder">Aqui vais ver os teus boards Kanban.</string>
+    <string name="boards_open_example">Abrir board de exemplo</string>
+    <string name="board_title">Board</string>
+    <string name="board_placeholder">Aqui vais ver as tarefas do board %1$d, nas colunas A fazer, Em curso e Concluído.</string>
+
+    <!-- Calendário -->
+    <string name="calendar_title">O meu calendário</string>
+    <string name="calendar_placeholder">Aqui vais ver os teus eventos e reuniões.</string>
+
+    <!-- Voz -->
+    <string name="voice_title">Comando de voz</string>
+    <string name="voice_placeholder">Aqui vais gravar um comando, por exemplo: \"Cria uma tarefa, board: Pessoal, titulo: estudar\".</string>
+    <string name="voice_go_to_confirmation">Ver confirmação</string>
+    <string name="voice_go_to_help">Ajuda com os comandos</string>
+    <string name="confirmation_title">Confirmar comando</string>
+    <string name="confirmation_placeholder">Aqui vais rever e corrigir o que foi entendido antes de criar a tarefa ou o evento.</string>
+    <string name="help_title">Ajuda</string>
+    <string name="help_placeholder">Aqui vais encontrar exemplos de comandos de voz e as palavras-chave aceites.</string>
+
+    <!-- Ecrã Sobre (obrigatório pelas regras de DAM, ADR-0014) -->
+    <string name="about_title">Sobre</string>
+    <string name="about_placeholder">Aqui vais ver o curso, os autores e as bibliotecas usadas pela FlowTask.</string>
 </resources>

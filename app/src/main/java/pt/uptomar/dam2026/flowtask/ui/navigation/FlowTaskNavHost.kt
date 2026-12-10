@@ -1,0 +1,104 @@
+package pt.uptomar.dam2026.flowtask.ui.navigation
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.toRoute
+import pt.uptomar.dam2026.flowtask.ui.about.AboutScreen
+import pt.uptomar.dam2026.flowtask.ui.auth.LoginScreen
+import pt.uptomar.dam2026.flowtask.ui.auth.RegisterScreen
+import pt.uptomar.dam2026.flowtask.ui.boards.BoardScreen
+import pt.uptomar.dam2026.flowtask.ui.boards.BoardsScreen
+import pt.uptomar.dam2026.flowtask.ui.calendar.CalendarScreen
+import pt.uptomar.dam2026.flowtask.ui.voice.ConfirmationScreen
+import pt.uptomar.dam2026.flowtask.ui.voice.HelpScreen
+import pt.uptomar.dam2026.flowtask.ui.voice.VoiceScreen
+
+/**
+ * Mapa de navegação da app: liga cada rota ao seu ecrã (Navigation Compose, ADR-0013).
+ *
+ * Os ecrãs não conhecem o [NavHostController]: recebem funções como `onBack` e é aqui que se
+ * decide para onde cada uma leva. Assim os ecrãs podem ser testados e pré-visualizados sozinhos.
+ */
+@Composable
+fun FlowTaskNavHost(
+    navController: NavHostController,
+    modifier: Modifier = Modifier,
+) {
+    val goBack: () -> Unit = { navController.navigateUp() }
+
+    NavHost(
+        navController = navController,
+        startDestination = LoginRoute,
+        modifier = modifier,
+    ) {
+        composable<LoginRoute> {
+            LoginScreen(
+                onLogin = navController::navigateToHome,
+                onRegister = { navController.navigate(RegisterRoute) },
+                onAbout = { navController.navigate(AboutRoute) },
+            )
+        }
+        composable<RegisterRoute> {
+            RegisterScreen(
+                onRegistered = navController::navigateToHome,
+                onBack = goBack,
+            )
+        }
+        composable<BoardsRoute> {
+            BoardsScreen(
+                onOpenBoard = { id -> navController.navigate(BoardRoute(id)) },
+                onAbout = { navController.navigate(AboutRoute) },
+            )
+        }
+        composable<BoardRoute> { entry ->
+            BoardScreen(
+                boardId = entry.toRoute<BoardRoute>().id,
+                onBack = goBack,
+            )
+        }
+        composable<CalendarRoute> {
+            CalendarScreen()
+        }
+        composable<VoiceRoute> {
+            VoiceScreen(
+                onConfirm = { navController.navigate(ConfirmationRoute) },
+                onHelp = { navController.navigate(HelpRoute) },
+                onBack = goBack,
+            )
+        }
+        composable<ConfirmationRoute> {
+            ConfirmationScreen(onBack = goBack)
+        }
+        composable<HelpRoute> {
+            HelpScreen(onBack = goBack)
+        }
+        composable<AboutRoute> {
+            AboutScreen(onBack = goBack)
+        }
+    }
+}
+
+/**
+ * Leva ao ecrã inicial depois do login ou do registo. Os ecrãs de autenticação saem da pilha,
+ * para o botão de voltar fechar a app em vez de regressar ao login.
+ */
+fun NavHostController.navigateToHome() {
+    navigate(BoardsRoute) {
+        popUpTo<LoginRoute> { inclusive = true }
+    }
+}
+
+/**
+ * Troca entre os separadores da barra inferior sem acumular ecrãs na pilha: voltar a partir do
+ * Calendário leva sempre aos Boards, e cada separador guarda o seu estado.
+ */
+fun NavHostController.navigateToTopLevel(destination: TopLevelDestination) {
+    navigate(destination.route) {
+        popUpTo<BoardsRoute> { saveState = true }
+        launchSingleTop = true
+        restoreState = true
+    }
+}
