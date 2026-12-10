@@ -1,6 +1,6 @@
 # ADR-0014: Fluxo de trabalho no GitHub e entrega
 
-- **Estado:** Aceite
+- **Estado:** Parcialmente substituído pelo [ADR-0015](0015-board-branches-e-pull-requests.md) (issues, milestones, branches e pull requests). As regras sobre segredos e entrega continuam em vigor.
 - **Data:** 2026-12-04
 - **Decisores:** Equipa FlowTask
 

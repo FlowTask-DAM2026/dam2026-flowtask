@@ -19,7 +19,8 @@ Cada ficheiro regista uma decisão de arquitetura, com o contexto, as opções c
 | [0011](0011-formato-dos-comandos-de-voz.md) | Formato dos comandos de voz | Aceite |
 | [0012](0012-confirmacao-antes-de-executar.md) | Confirmação antes de executar comandos de voz | Aceite |
 | [0013](0013-arquitetura-da-app-mvvm-simples.md) | Arquitetura da app: MVVM simples com bibliotecas Jetpack | Aceite |
-| [0014](0014-fluxo-de-trabalho-github-e-entrega.md) | Fluxo de trabalho no GitHub e entrega | Aceite |
+| [0014](0014-fluxo-de-trabalho-github-e-entrega.md) | Fluxo de trabalho no GitHub e entrega | Parcialmente substituído pelo 0015 |
+| [0015](0015-board-branches-e-pull-requests.md) | Board, branches e pull requests no modelo do Thoth | Aceite |
 
 ## Visão geral
 
@@ -44,18 +45,9 @@ Fluxo de um comando de voz: gravar áudio → backend → Groq devolve texto →
 | Autenticação e controlo de acesso | ADR-0007 |
 | Validação na inserção e edição, confirmação de remoções, mensagens de erro | ADR-0010, ADR-0012 |
 | Código de terceiros justificado e referenciado; ecrã "Sobre" | ADR-0013, ADR-0014 |
-| GitHub com evolução e contributos, repositório público | ADR-0014 |
+| GitHub com evolução e contributos, repositório público | ADR-0014, ADR-0015 |
 | Publicação na Google Play, APK, relatório, recursos disponíveis na avaliação | ADR-0004, ADR-0014 |
 
-## Proposta de fases para o plano de implementação
+## Plano de implementação
 
-Prazo: início de janeiro de 2027. Cada fase será uma milestone no GitHub Projects.
-
-1. **Fundações:** GitHub Project, labels e milestones; estrutura de pacotes da app (ADR-0013); navegação e tema; ecrã "Sobre"; esqueleto do backend em `backend/` (ADR-0009).
-2. **Backend base:** base de dados no Neon, migrações Flyway, entidades e CRUD de boards, tarefas e eventos com validação; deploy no Render (ADR-0003, 0004, 0010).
-3. **Autenticação:** registo e login com email, JWT e refresh token, login com Google, controlo de acesso no backend; ecrãs de login e registo na app (ADR-0007).
-4. **Boards e tarefas na app:** lista de boards, board Kanban com colunas, formulários de tarefa, cache em Room (ADR-0008, 0010).
-5. **Calendário e eventos na app:** vista de calendário, formulário de evento, validações de datas e horas (ADR-0010).
-6. **Voz:** permissão e gravação de áudio, endpoint de transcrição, parser com testes unitários, ecrã de confirmação, ecrã de ajuda com exemplos (ADR-0005, 0006, 0011, 0012).
-7. **Qualidade:** mensagens de erro, estados sem rede e de backend a acordar, usabilidade, comentários no código, dados de exemplo realistas.
-8. **Entrega:** assinatura e publicação na Google Play, APK, relatório PDF com credenciais de teste, verificação da disponibilidade do backend (ADR-0014).
+As fases e as tarefas estão no [FlowTask-Plan-1](../plano/FlowTask-Plan-1-implementacao.md). Cada fase é um épico no board do GitHub Projects e cada tarefa `[N.M]` é uma sub-issue desse épico ([ADR-0015](0015-board-branches-e-pull-requests.md)).
