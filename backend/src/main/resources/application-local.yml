@@ -1,0 +1,12 @@
+# Perfil local, usado por omissão em `./gradlew bootRun`.
+# O Spring Boot arranca o PostgreSQL do compose.yaml e liga-se a ele sozinho, por isso as
+# variáveis DATABASE_* não são precisas. Para usar uma branch de desenvolvimento do Neon em vez
+# do Docker, corre sem este perfil e preenche DATABASE_* no backend/.env.
+spring:
+  docker:
+    compose:
+      enabled: true
+      # Mantém o contentor ligado entre arranques, para não perder tempo nem dados.
+      lifecycle-management: start-only
+  jpa:
+    show-sql: true

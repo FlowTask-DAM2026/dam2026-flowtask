@@ -14,13 +14,33 @@ cd backend
 ./gradlew bootRun
 ```
 
-O `bootRun` arranca o PostgreSQL do [`compose.yaml`](compose.yaml) e liga-se a ele sozinho, sem ser preciso `docker compose up`. O contentor fica ligado entre arranques e os dados ficam no volume `flowtask-postgres`.
+O `bootRun` usa o perfil `local`: o Spring Boot arranca o PostgreSQL do [`compose.yaml`](compose.yaml) e liga-se a ele sozinho, sem ser preciso `docker compose up` nem variáveis de ambiente. O contentor fica ligado entre arranques e os dados ficam no volume `flowtask-postgres`.
 
 Para confirmar que está tudo bem:
 
 ```sh
 curl http://localhost:8080/actuator/health
 # {"groups":["liveness","readiness"],"status":"UP"}
+```
+
+## Configuração e segredos
+
+Nenhum segredo vai para o repositório ([ADR-0014](../docs/adr/0014-fluxo-de-trabalho-github-e-entrega.md)). O [`application.yml`](src/main/resources/application.yml) lê tudo de variáveis de ambiente:
+
+| Variável | Para quê |
+|---|---|
+| `DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD` | PostgreSQL no Neon (ignoradas no perfil `local`) |
+| `JWT_SECRET` | Assinar os tokens JWT (fase 2) |
+| `GROQ_API_KEY` | Transcrição de voz na Groq (fase 5) |
+| `GOOGLE_CLIENT_ID` | Validar o login com Google (fase 2) |
+| `PORT` | Porta HTTP (o Render define-a; por omissão 8080) |
+
+Em desenvolvimento, copia [`.env.example`](.env.example) para `.env` e preenche o que precisares; o `.env` é lido no arranque e está no `.gitignore`. No Render, as mesmas variáveis definem-se no painel do serviço.
+
+Para usar uma branch de desenvolvimento do Neon em vez do Docker, preenche `DATABASE_*` no `.env` e corre sem o perfil local:
+
+```sh
+SPRING_PROFILES_ACTIVE=default ./gradlew bootRun
 ```
 
 ## Testes
@@ -36,8 +56,9 @@ Os testes correm contra um PostgreSQL real, num contentor criado pelo Testcontai
 ```
 src/main/kotlin/pt/uptomar/dam2026/flowtask/backend/
 ├── FlowTaskBackendApplication.kt
-└── config/            # Spring Security
+└── config/            # Spring Security e FlowTaskProperties (configuração da secção "flowtask")
 src/main/resources/
-├── application.yml    # configuração
-└── db/migration/      # migrações Flyway (V1__..., a partir da fase 1)
+├── application.yml        # configuração comum, lida de variáveis de ambiente
+├── application-local.yml  # perfil local (PostgreSQL em Docker Compose)
+└── db/migration/          # migrações Flyway (V1__..., a partir da fase 1)
 ```

@@ -1,15 +1,43 @@
+# Configuração comum a todos os ambientes. Nenhum segredo fica aqui (ADR-0014): os valores vêm
+# de variáveis de ambiente (no Render) ou do ficheiro backend/.env (em desenvolvimento, fora do
+# Git). Ver .env.example para a lista completa.
 spring:
   application:
     name: flowtask-backend
-  # Em desenvolvimento, a base de dados vem do compose.yaml (spring-boot-docker-compose).
+  config:
+    # Em desenvolvimento lê backend/.env, se existir. No Render não existe e é ignorado.
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USER}
+    password: ${DATABASE_PASSWORD}
   jpa:
     # O esquema é criado só pelas migrações do Flyway; o Hibernate apenas confirma que bate certo.
     hibernate:
       ddl-auto: validate
     open-in-view: false
+  docker:
+    compose:
+      # Só o perfil local usa o compose.yaml (application-local.yml).
+      enabled: false
+
+server:
+  # O Render indica a porta na variável PORT.
+  port: ${PORT:8080}
 
 management:
   endpoints:
     web:
       exposure:
         include: health
+
+# Configuração própria da FlowTask (FlowTaskProperties). Os valores vazios por omissão permitem
+# arrancar antes de as funcionalidades existirem; cada fase valida o que passa a usar.
+flowtask:
+  jwt:
+    secret: ${JWT_SECRET:}
+  groq:
+    api-key: ${GROQ_API_KEY:}
+    model: whisper-large-v3-turbo
+  google:
+    client-id: ${GOOGLE_CLIENT_ID:}
