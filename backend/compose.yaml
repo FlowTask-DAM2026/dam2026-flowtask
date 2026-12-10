@@ -1,0 +1,20 @@
+# PostgreSQL para desenvolvimento local. `./gradlew bootRun` arranca este
+# contentor sozinho e liga-se a ele (spring-boot-docker-compose); não é preciso `docker compose up`.
+# Usa a mesma versão principal do Neon (ADR-0004). As credenciais só servem este contentor local.
+name: flowtask
+
+services:
+  postgres:
+    image: 'postgres:17-alpine'
+    environment:
+      - 'POSTGRES_DB=flowtask'
+      - 'POSTGRES_USER=flowtask'
+      - 'POSTGRES_PASSWORD=flowtask'
+    ports:
+      # Porta do computador escolhida pelo Docker, para não colidir com outro PostgreSQL.
+      - '5432'
+    volumes:
+      - 'flowtask-postgres:/var/lib/postgresql/data'
+
+volumes:
+  flowtask-postgres:
