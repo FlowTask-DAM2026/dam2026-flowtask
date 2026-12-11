@@ -57,6 +57,7 @@ Os testes correm contra um PostgreSQL real, num contentor criado pelo Testcontai
 src/main/kotlin/pt/uptomar/dam2026/flowtask/backend/
 ├── FlowTaskBackendApplication.kt
 ├── config/            # Spring Security e FlowTaskProperties (configuração da secção "flowtask")
+├── error/             # formato único dos erros da API (ApiError) e o ApiExceptionHandler
 ├── user/              # entidade User e UserRepository
 ├── auth/              # entidade RefreshToken e RefreshTokenRepository (autenticação, fase 2)
 ├── board/             # boards Kanban: entidade, repositório e DTOs
@@ -75,3 +76,27 @@ Os pacotes estão organizados por funcionalidade. Em cada um:
 - **DTOs** (`BoardRequest`, `BoardResponse`...): o JSON da API, separado das entidades. As propriedades estão em português, como o resto da API (`nome`, `titulo`, `criadoEm`).
 
 O esquema só muda com uma migração Flyway nova (`V2__...`); uma migração já aplicada nunca é editada. O Hibernate corre com `ddl-auto=validate` e recusa arrancar se uma entidade não bater certo com as tabelas.
+
+## Formato dos erros
+
+Todos os erros da API têm o mesmo formato JSON, com mensagens em português que a app pode mostrar diretamente:
+
+```json
+{
+  "codigo": "VALIDACAO",
+  "mensagem": "Alguns campos não são válidos.",
+  "campos": { "nome": "O nome do board é obrigatório." }
+}
+```
+
+| `codigo` | Estado HTTP | Quando |
+|---|---|---|
+| `VALIDACAO` | 400 | Um ou mais campos ou parâmetros inválidos; `campos` diz qual e porquê |
+| `PEDIDO_INVALIDO` | 400 | Corpo que não é JSON válido ou outro pedido mal formado |
+| `PROIBIDO` | 403 | Operação não permitida |
+| `NAO_ENCONTRADO` | 404 | O recurso não existe ou é de outro utilizador |
+| `METODO_NAO_PERMITIDO` | 405 | O endereço não aceita o método HTTP |
+| `CONFLITO` | 409 | Conflito com dados existentes, como um nome de board repetido |
+| `ERRO_INTERNO` | 500 | Erro inesperado; o detalhe fica só no log do servidor |
+
+`campos` está sempre presente e fica vazio (`{}`) quando o erro não é de um campo. Nos serviços, um erro esperado é uma exceção: `throw NotFoundException("Board não encontrado.")` ou `throw ConflictException(...)`. O `ApiExceptionHandler` converte-a.
