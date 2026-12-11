@@ -63,8 +63,18 @@ dependencies {
 
 kotlin {
     compilerOptions {
+        // annotation-default-target=param-property: uma anotação num parâmetro do construtor
+        // (@NotBlank, @Column...) também vai para o campo, onde o Bean Validation e o JPA a leem.
         freeCompilerArgs.addAll("-Xjsr305=strict", "-Xannotation-default-target=param-property", "-Xemit-jvm-type-annotations")
     }
+}
+
+// As classes Kotlin são final por omissão; o Hibernate precisa de as estender para carregar
+// relações de forma preguiçosa (proxies), por isso as entidades ficam abertas.
+allOpen {
+    annotation("jakarta.persistence.Entity")
+    annotation("jakarta.persistence.MappedSuperclass")
+    annotation("jakarta.persistence.Embeddable")
 }
 
 tasks.withType<Test> {

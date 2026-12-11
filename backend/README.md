@@ -56,9 +56,69 @@ Os testes correm contra um PostgreSQL real, num contentor criado pelo Testcontai
 ```
 src/main/kotlin/pt/uptomar/dam2026/flowtask/backend/
 ├── FlowTaskBackendApplication.kt
-└── config/            # Spring Security e FlowTaskProperties (configuração da secção "flowtask")
+├── config/            # Spring Security e FlowTaskProperties (configuração da secção "flowtask")
+├── error/             # formato único dos erros da API (ApiError) e o ApiExceptionHandler
+├── user/              # entidade User e UserRepository
+├── auth/              # RefreshToken e o id do utilizador autenticado (CurrentUser.kt); login na fase 2
+├── board/             # boards Kanban: entidade, repositório, DTOs, BoardService e BoardController
+├── task/              # tarefas: entidade, enums Priority e KanbanColumn, repositório e DTOs
+└── event/             # eventos do calendário: entidade, repositório e DTOs
 src/main/resources/
 ├── application.yml        # configuração comum, lida de variáveis de ambiente
 ├── application-local.yml  # perfil local (PostgreSQL em Docker Compose)
-└── db/migration/          # migrações Flyway (V1__..., a partir da fase 1)
+└── db/migration/          # migrações Flyway (V1__criar_esquema_do_dominio.sql, ...)
 ```
+
+Os pacotes estão organizados por funcionalidade. Em cada um:
+
+- **Entidade** (`Board`, `Task`...): uma tabela do esquema. Os nomes das propriedades estão em inglês, como as colunas.
+- **Repositório** (`BoardRepository`...): consultas do Spring Data. Recebem sempre o id do dono, para nunca devolverem dados de outro utilizador.
+- **DTOs** (`BoardRequest`, `BoardResponse`...): o JSON da API, separado das entidades. As propriedades estão em português, como o resto da API (`nome`, `titulo`, `criadoEm`).
+
+O esquema só muda com uma migração Flyway nova (`V2__...`); uma migração já aplicada nunca é editada. O Hibernate corre com `ddl-auto=validate` e recusa arrancar se uma entidade não bater certo com as tabelas.
+
+## API
+
+Todas as rotas `/api/**` exigem um utilizador autenticado e só veem os dados dele: um recurso de outro utilizador responde 404, como se não existisse. O utilizador é o `sub` do JWT, com o id do utilizador; a emissão dos tokens entra na fase 2 (ADR-0007). O JSON usa nomes em português e datas em ISO 8601 (`2026-12-11T13:38:03.914Z`).
+
+### Boards
+
+| Pedido | Corpo | Resposta |
+|---|---|---|
+| `GET /api/boards` | | 200, os boards do utilizador pela ordem de criação |
+| `POST /api/boards` | `{ "nome": "Escola" }` | 201, o board criado (cabeçalho `Location`) |
+| `GET /api/boards/{id}` | | 200, o board |
+| `PUT /api/boards/{id}` | `{ "nome": "Universidade" }` | 200, o board renomeado |
+| `DELETE /api/boards/{id}` | | 204; as tarefas do board também são apagadas |
+
+Um board é devolvido assim:
+
+```json
+{ "id": 1, "nome": "Escola", "criadoEm": "2026-12-11T13:38:03.914Z", "atualizadoEm": "2026-12-11T13:38:03.914Z" }
+```
+
+O nome é obrigatório, tem até 50 caracteres e é guardado sem espaços nas pontas. Um nome repetido no mesmo utilizador, sem distinguir maiúsculas, dá 409.
+
+## Formato dos erros
+
+Todos os erros da API têm o mesmo formato JSON, com mensagens em português que a app pode mostrar diretamente:
+
+```json
+{
+  "codigo": "VALIDACAO",
+  "mensagem": "Alguns campos não são válidos.",
+  "campos": { "nome": "O nome do board é obrigatório." }
+}
+```
+
+| `codigo` | Estado HTTP | Quando |
+|---|---|---|
+| `VALIDACAO` | 400 | Um ou mais campos ou parâmetros inválidos; `campos` diz qual e porquê |
+| `PEDIDO_INVALIDO` | 400 | Corpo que não é JSON válido ou outro pedido mal formado |
+| `PROIBIDO` | 403 | Operação não permitida |
+| `NAO_ENCONTRADO` | 404 | O recurso não existe ou é de outro utilizador |
+| `METODO_NAO_PERMITIDO` | 405 | O endereço não aceita o método HTTP |
+| `CONFLITO` | 409 | Conflito com dados existentes, como um nome de board repetido |
+| `ERRO_INTERNO` | 500 | Erro inesperado; o detalhe fica só no log do servidor |
+
+`campos` está sempre presente e fica vazio (`{}`) quando o erro não é de um campo. Nos serviços, um erro esperado é uma exceção: `throw NotFoundException("Board não encontrado.")` ou `throw ConflictException(...)`. O `ApiExceptionHandler` converte-a.
