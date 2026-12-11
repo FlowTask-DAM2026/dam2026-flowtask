@@ -15,4 +15,10 @@ interface BoardRepository : JpaRepository<Board, Long> {
 
     /** O board com este id, se pertencer ao utilizador; `null` se não existir ou for de outro. */
     fun findByIdAndOwnerId(id: Long, ownerId: Long): Board?
+
+    /** Se o utilizador já tem um board com este nome, sem distinguir maiúsculas. */
+    fun existsByOwnerIdAndNameIgnoreCase(ownerId: Long, name: String): Boolean
+
+    /** Como [existsByOwnerIdAndNameIgnoreCase], ignorando o board [id] (para renomear). */
+    fun existsByOwnerIdAndNameIgnoreCaseAndIdNot(ownerId: Long, name: String, id: Long): Boolean
 }
