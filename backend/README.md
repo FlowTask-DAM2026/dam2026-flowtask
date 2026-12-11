@@ -56,9 +56,22 @@ Os testes correm contra um PostgreSQL real, num contentor criado pelo Testcontai
 ```
 src/main/kotlin/pt/uptomar/dam2026/flowtask/backend/
 ├── FlowTaskBackendApplication.kt
-└── config/            # Spring Security e FlowTaskProperties (configuração da secção "flowtask")
+├── config/            # Spring Security e FlowTaskProperties (configuração da secção "flowtask")
+├── user/              # entidade User e UserRepository
+├── auth/              # entidade RefreshToken e RefreshTokenRepository (autenticação, fase 2)
+├── board/             # boards Kanban: entidade, repositório e DTOs
+├── task/              # tarefas: entidade, enums Priority e KanbanColumn, repositório e DTOs
+└── event/             # eventos do calendário: entidade, repositório e DTOs
 src/main/resources/
 ├── application.yml        # configuração comum, lida de variáveis de ambiente
 ├── application-local.yml  # perfil local (PostgreSQL em Docker Compose)
-└── db/migration/          # migrações Flyway (V1__..., a partir da fase 1)
+└── db/migration/          # migrações Flyway (V1__criar_esquema_do_dominio.sql, ...)
 ```
+
+Os pacotes estão organizados por funcionalidade. Em cada um:
+
+- **Entidade** (`Board`, `Task`...): uma tabela do esquema. Os nomes das propriedades estão em inglês, como as colunas.
+- **Repositório** (`BoardRepository`...): consultas do Spring Data. Recebem sempre o id do dono, para nunca devolverem dados de outro utilizador.
+- **DTOs** (`BoardRequest`, `BoardResponse`...): o JSON da API, separado das entidades. As propriedades estão em português, como o resto da API (`nome`, `titulo`, `criadoEm`).
+
+O esquema só muda com uma migração Flyway nova (`V2__...`); uma migração já aplicada nunca é editada. O Hibernate corre com `ddl-auto=validate` e recusa arrancar se uma entidade não bater certo com as tabelas.
