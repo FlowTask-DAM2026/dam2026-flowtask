@@ -56,9 +56,34 @@ Os testes correm contra um PostgreSQL real, num contentor criado pelo Testcontai
 ```
 src/main/kotlin/pt/uptomar/dam2026/flowtask/backend/
 ├── FlowTaskBackendApplication.kt
-└── config/            # Spring Security e FlowTaskProperties (configuração da secção "flowtask")
+├── config/            # Spring Security e FlowTaskProperties (configuração da secção "flowtask")
+└── error/             # formato único dos erros da API (ApiError) e o ApiExceptionHandler
 src/main/resources/
 ├── application.yml        # configuração comum, lida de variáveis de ambiente
 ├── application-local.yml  # perfil local (PostgreSQL em Docker Compose)
 └── db/migration/          # migrações Flyway (V1__..., a partir da fase 1)
 ```
+
+## Formato dos erros
+
+Todos os erros da API têm o mesmo formato JSON, com mensagens em português que a app pode mostrar diretamente:
+
+```json
+{
+  "codigo": "VALIDACAO",
+  "mensagem": "Alguns campos não são válidos.",
+  "campos": { "nome": "O nome do board é obrigatório." }
+}
+```
+
+| `codigo` | Estado HTTP | Quando |
+|---|---|---|
+| `VALIDACAO` | 400 | Um ou mais campos ou parâmetros inválidos; `campos` diz qual e porquê |
+| `PEDIDO_INVALIDO` | 400 | Corpo que não é JSON válido ou outro pedido mal formado |
+| `PROIBIDO` | 403 | Operação não permitida |
+| `NAO_ENCONTRADO` | 404 | O recurso não existe ou é de outro utilizador |
+| `METODO_NAO_PERMITIDO` | 405 | O endereço não aceita o método HTTP |
+| `CONFLITO` | 409 | Conflito com dados existentes, como um nome de board repetido |
+| `ERRO_INTERNO` | 500 | Erro inesperado; o detalhe fica só no log do servidor |
+
+`campos` está sempre presente e fica vazio (`{}`) quando o erro não é de um campo. Nos serviços, um erro esperado é uma exceção: `throw NotFoundException("Board não encontrado.")` ou `throw ConflictException(...)`. O `ApiExceptionHandler` converte-a.
