@@ -1,0 +1,49 @@
+package pt.uptomar.dam2026.flowtask.backend.auth
+
+import jakarta.validation.constraints.Email
+import jakarta.validation.constraints.NotBlank
+import jakarta.validation.constraints.Size
+
+// DTOs de autenticação (ADR-0007, issue #16). Os nomes das propriedades seguem o JSON em português.
+
+/** Corpo de `POST /api/auth/registo`. */
+data class RegisterRequest(
+    @NotBlank(message = "O email é obrigatório.")
+    @Email(message = "Indica um email válido.")
+    @Size(max = 254, message = "O email tem no máximo 254 caracteres.")
+    val email: String? = null,
+
+    @NotBlank(message = "A password é obrigatória.")
+    @Size(min = 8, max = 72, message = "A password tem de ter entre 8 e 72 caracteres.")
+    val password: String? = null,
+)
+
+/** Corpo de `POST /api/auth/login`. */
+data class LoginRequest(
+    @NotBlank(message = "O email é obrigatório.")
+    @Email(message = "Indica um email válido.")
+    val email: String? = null,
+
+    @NotBlank(message = "A password é obrigatória.")
+    val password: String? = null,
+)
+
+/** Corpo de `POST /api/auth/refresh` e `POST /api/auth/logout`. */
+data class RefreshRequest(
+    @NotBlank(message = "O refresh token é obrigatório.")
+    val refreshToken: String? = null,
+)
+
+/** Dados públicos do utilizador autenticado devolvidos junto dos tokens. */
+data class AuthUserResponse(
+    val id: Long,
+    val email: String,
+)
+
+/** Resposta de `POST /api/auth/registo`, `POST /api/auth/login` e `POST /api/auth/refresh`. */
+data class AuthResponse(
+    val accessToken: String,
+    val refreshToken: String,
+    val expiraEmSegundos: Long,
+    val utilizador: AuthUserResponse,
+)
