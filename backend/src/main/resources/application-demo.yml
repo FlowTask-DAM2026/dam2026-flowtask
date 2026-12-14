@@ -1,0 +1,9 @@
+# Perfil demo: preenche a base de dados com os utilizadores de teste e dados de exemplo
+# (db/demo/R__dados_de_exemplo.sql). Junta-se aos outros perfis: `local,demo` no computador e
+# `demo` no Render. Sem DEMO_PASSWORD o backend não arranca com este perfil.
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/demo
+    placeholders:
+      demo-password: ${DEMO_PASSWORD}
+      demo-date: ${DEMO_DATE:}
