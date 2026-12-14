@@ -35,4 +35,11 @@ class AppContainerTest {
 
         assertSame(application.container, viewModel.container)
     }
+
+    @Test
+    fun containerProvidesASingleRoomDatabaseInstance() {
+        val application = ApplicationProvider.getApplicationContext<FlowTaskApplication>()
+
+        assertSame(application.container.database, application.container.database)
+    }
 }
