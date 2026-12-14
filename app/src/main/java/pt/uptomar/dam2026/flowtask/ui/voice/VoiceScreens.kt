@@ -36,14 +36,6 @@ fun ConfirmationScreen(onBack: () -> Unit) {
     }
 }
 
-/** Exemplos de comandos e palavras-chave aceites (ADR-0011). */
-@Composable
-fun HelpScreen(onBack: () -> Unit) {
-    FlowTaskScaffold(title = stringResource(R.string.help_title), onBack = onBack) { padding ->
-        PlaceholderContent(stringResource(R.string.help_placeholder), padding)
-    }
-}
-
 @Preview(showBackground = true)
 @Composable
 private fun VoiceScreenPreview() {
