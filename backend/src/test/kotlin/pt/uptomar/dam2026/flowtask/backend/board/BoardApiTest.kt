@@ -3,6 +3,7 @@ package pt.uptomar.dam2026.flowtask.backend.board
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import org.hamcrest.Matchers.endsWith
+import org.hamcrest.Matchers.startsWith
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -110,6 +111,19 @@ class BoardApiTest(
             jsonPath("$.atualizadoEm") { isString() }
             // A resposta não expõe o dono nem outros dados internos.
             jsonPath("$.owner") { doesNotExist() }
+        }
+    }
+
+    @Test
+    fun `behind the Render proxy the location uses the public https address`() {
+        mockMvc.post("/api/boards") {
+            with(asUser(ana))
+            header("X-Forwarded-Proto", "https")
+            header("X-Forwarded-Host", "flowtask.example")
+            jsonBody("""{ "nome": "Escola" }""")
+        }.andExpect {
+            status { isCreated() }
+            header { string("Location", startsWith("https://flowtask.example/api/boards/")) }
         }
     }
 

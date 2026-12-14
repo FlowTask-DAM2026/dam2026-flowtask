@@ -1,0 +1,28 @@
+# Serviço do backend no Render (ADR-0004), criado a partir deste ficheiro com New → Blueprint.
+# Passo a passo em backend/README.md, secção "Deploy".
+# Referência: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: flowtask-backend
+    runtime: docker
+    plan: free
+    # A mesma região do Neon, para as consultas à base de dados serem rápidas.
+    region: frankfurt
+    # Os outros caminhos são relativos a esta pasta, e só mudanças dentro dela fazem um deploy.
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    # Deploy automático a cada push na main.
+    autoDeployTrigger: commit
+    healthCheckPath: /actuator/health
+    envVars:
+      # sync: false: o valor é pedido no painel do Render e nunca fica no repositório (ADR-0014).
+      # A GROQ_API_KEY e o GOOGLE_CLIENT_ID acrescentam-se no painel quando forem usados.
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_USER
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      # Segredo aleatório de 256 bits, gerado pelo Render uma só vez.
+      - key: JWT_SECRET
+        generateValue: true
