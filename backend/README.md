@@ -62,7 +62,7 @@ src/main/kotlin/pt/uptomar/dam2026/flowtask/backend/
 ├── auth/              # RefreshToken e o id do utilizador autenticado (CurrentUser.kt); login na fase 2
 ├── board/             # boards Kanban: entidade, repositório, DTOs, BoardService e BoardController
 ├── task/              # tarefas: entidade, enums Priority e KanbanColumn, repositório, DTOs, TaskService e TaskController
-└── event/             # eventos do calendário: entidade, repositório e DTOs
+└── event/             # eventos do calendário: entidade, repositório, DTOs e a sua validação, EventService e EventController
 src/main/resources/
 ├── application.yml        # configuração comum, lida de variáveis de ambiente
 ├── application-local.yml  # perfil local (PostgreSQL em Docker Compose)
@@ -121,6 +121,29 @@ A resposta tem os mesmos campos, mais `id`, `boardId`, `criadoEm` e `atualizadoE
 - `titulo` até 100 caracteres e `descricao` até 1000, guardados sem espaços nas pontas.
 - `prioridade`: `BAIXA`, `MEDIA` ou `ALTA`. `coluna`: `A_FAZER`, `EM_CURSO` ou `CONCLUIDO`. Ao criar, por omissão são `MEDIA` e `A_FAZER`; ao editar, se não vierem no pedido, ficam as atuais.
 - `dataLimite` não pode estar no passado ao criar (hora de Portugal); ao editar pode, para se poder corrigir uma tarefa atrasada. Ao editar, sem `descricao` ou sem `dataLimite` o valor anterior é apagado.
+
+### Eventos
+
+| Pedido | Corpo | Resposta |
+|---|---|---|
+| `GET /api/events?de=2026-12-01&ate=2026-12-31` | | 200, os eventos entre as duas datas (inclusive), por data e hora de início |
+| `POST /api/events` | um evento | 201, o evento criado (cabeçalho `Location`) |
+| `GET /api/events/{id}` | | 200, o evento |
+| `PUT /api/events/{id}` | um evento | 200, o evento alterado |
+| `DELETE /api/events/{id}` | | 204 |
+
+O corpo de um evento; só `titulo`, `data` e `horaInicio` são obrigatórios:
+
+```json
+{ "titulo": "Reunião de equipa", "data": "2026-12-15", "horaInicio": "15:00", "horaFim": "16:00", "local": "Sala B2.05", "descricao": "Rever o plano" }
+```
+
+A resposta tem os mesmos campos, mais `id`, `criadoEm` e `atualizadoEm`; as horas vêm com segundos (`"15:00:00"`).
+
+- `titulo` e `local` até 100 caracteres e `descricao` até 1000, guardados sem espaços nas pontas.
+- `horaFim` tem de ser posterior a `horaInicio`, no mesmo dia. Por omissão é uma hora depois; a partir das 23:00, é às 23:59.
+- `"tipo": "REUNIAO"` (opcional; o outro valor é `EVENTO`) permite enviar o pedido sem `titulo`, que fica "Reunião". O tipo não é guardado nem devolvido.
+- Ao editar, os campos opcionais em falta voltam ao valor por omissão.
 
 ## Formato dos erros
 
