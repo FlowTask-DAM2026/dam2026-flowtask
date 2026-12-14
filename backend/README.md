@@ -56,12 +56,12 @@ Os testes correm contra um PostgreSQL real, num contentor criado pelo Testcontai
 ```
 src/main/kotlin/pt/uptomar/dam2026/flowtask/backend/
 ├── FlowTaskBackendApplication.kt
-├── config/            # Spring Security e FlowTaskProperties (configuração da secção "flowtask")
+├── config/            # Spring Security, FlowTaskProperties (secção "flowtask") e o relógio com a hora de Portugal
 ├── error/             # formato único dos erros da API (ApiError) e o ApiExceptionHandler
 ├── user/              # entidade User e UserRepository
 ├── auth/              # RefreshToken e o id do utilizador autenticado (CurrentUser.kt); login na fase 2
 ├── board/             # boards Kanban: entidade, repositório, DTOs, BoardService e BoardController
-├── task/              # tarefas: entidade, enums Priority e KanbanColumn, repositório e DTOs
+├── task/              # tarefas: entidade, enums Priority e KanbanColumn, repositório, DTOs, TaskService e TaskController
 └── event/             # eventos do calendário: entidade, repositório e DTOs
 src/main/resources/
 ├── application.yml        # configuração comum, lida de variáveis de ambiente
@@ -99,6 +99,29 @@ Um board é devolvido assim:
 
 O nome é obrigatório, tem até 50 caracteres e é guardado sem espaços nas pontas. Um nome repetido no mesmo utilizador, sem distinguir maiúsculas, dá 409.
 
+### Tarefas
+
+| Pedido | Corpo | Resposta |
+|---|---|---|
+| `GET /api/boards/{boardId}/tasks` | | 200, as tarefas do board pela ordem de criação |
+| `POST /api/boards/{boardId}/tasks` | uma tarefa | 201, a tarefa criada (cabeçalho `Location`) |
+| `GET /api/tasks/{id}` | | 200, a tarefa |
+| `PUT /api/tasks/{id}` | uma tarefa | 200, a tarefa alterada |
+| `PATCH /api/tasks/{id}/coluna` | `{ "coluna": "EM_CURSO" }` | 200, a tarefa na coluna nova |
+| `DELETE /api/tasks/{id}` | | 204 |
+
+O corpo de uma tarefa; só o `titulo` é obrigatório:
+
+```json
+{ "titulo": "Estudar", "descricao": "Capítulos 1 a 3", "prioridade": "ALTA", "coluna": "A_FAZER", "dataLimite": "2027-01-08" }
+```
+
+A resposta tem os mesmos campos, mais `id`, `boardId`, `criadoEm` e `atualizadoEm`.
+
+- `titulo` até 100 caracteres e `descricao` até 1000, guardados sem espaços nas pontas.
+- `prioridade`: `BAIXA`, `MEDIA` ou `ALTA`. `coluna`: `A_FAZER`, `EM_CURSO` ou `CONCLUIDO`. Ao criar, por omissão são `MEDIA` e `A_FAZER`; ao editar, se não vierem no pedido, ficam as atuais.
+- `dataLimite` não pode estar no passado ao criar (hora de Portugal); ao editar pode, para se poder corrigir uma tarefa atrasada. Ao editar, sem `descricao` ou sem `dataLimite` o valor anterior é apagado.
+
 ## Formato dos erros
 
 Todos os erros da API têm o mesmo formato JSON, com mensagens em português que a app pode mostrar diretamente:
@@ -121,4 +144,4 @@ Todos os erros da API têm o mesmo formato JSON, com mensagens em português que
 | `CONFLITO` | 409 | Conflito com dados existentes, como um nome de board repetido |
 | `ERRO_INTERNO` | 500 | Erro inesperado; o detalhe fica só no log do servidor |
 
-`campos` está sempre presente e fica vazio (`{}`) quando o erro não é de um campo. Nos serviços, um erro esperado é uma exceção: `throw NotFoundException("Board não encontrado.")` ou `throw ConflictException(...)`. O `ApiExceptionHandler` converte-a.
+`campos` está sempre presente e fica vazio (`{}`) quando o erro não é de um campo. Nos serviços, um erro esperado é uma exceção: `throw NotFoundException("Board não encontrado.")` ou `throw ConflictException(...)`; uma regra de um campo que o Bean Validation não exprime é `throw InvalidFieldException("dataLimite", "...")`. O `ApiExceptionHandler` converte-a.
