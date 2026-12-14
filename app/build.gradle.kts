@@ -26,7 +26,15 @@ android {
     }
 
     buildTypes {
+        debug {
+            val debugApiUrl = (providers.gradleProperty("FLOWTASK_API_URL").orNull ?: "http://10.0.2.2:8080/")
+                .trimEnd('/') + "/"
+            buildConfigField("String", "API_BASE_URL", "\"$debugApiUrl\"")
+        }
         release {
+            val releaseApiUrl = (providers.gradleProperty("FLOWTASK_API_URL").orNull ?: "https://flowtask-api.onrender.com/")
+                .trimEnd('/') + "/"
+            buildConfigField("String", "API_BASE_URL", "\"$releaseApiUrl\"")
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
@@ -39,6 +47,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
