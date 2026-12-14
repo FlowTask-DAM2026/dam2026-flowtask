@@ -1,6 +1,7 @@
 package pt.uptomar.dam2026.flowtask.di
 
 import android.content.Context
+import pt.uptomar.dam2026.flowtask.data.local.FlowTaskDatabase
 
 /**
  * Contentor de dependências da app: injeção de dependências manual, sem Hilt (ADR-0013).
@@ -18,4 +19,9 @@ import android.content.Context
 class AppContainer(
     /** Contexto da aplicação (nunca de uma Activity), necessário para o Room e o DataStore. */
     val applicationContext: Context,
-)
+) {
+    /** Instância única da cache local Room (ADR-0008), criada apenas quando é acedida. */
+    val database: FlowTaskDatabase by lazy {
+        FlowTaskDatabase.build(applicationContext)
+    }
+}
