@@ -59,8 +59,8 @@ src/main/kotlin/pt/uptomar/dam2026/flowtask/backend/
 ├── config/            # Spring Security e FlowTaskProperties (configuração da secção "flowtask")
 ├── error/             # formato único dos erros da API (ApiError) e o ApiExceptionHandler
 ├── user/              # entidade User e UserRepository
-├── auth/              # entidade RefreshToken e RefreshTokenRepository (autenticação, fase 2)
-├── board/             # boards Kanban: entidade, repositório e DTOs
+├── auth/              # RefreshToken e o id do utilizador autenticado (CurrentUser.kt); login na fase 2
+├── board/             # boards Kanban: entidade, repositório, DTOs, BoardService e BoardController
 ├── task/              # tarefas: entidade, enums Priority e KanbanColumn, repositório e DTOs
 └── event/             # eventos do calendário: entidade, repositório e DTOs
 src/main/resources/
@@ -76,6 +76,28 @@ Os pacotes estão organizados por funcionalidade. Em cada um:
 - **DTOs** (`BoardRequest`, `BoardResponse`...): o JSON da API, separado das entidades. As propriedades estão em português, como o resto da API (`nome`, `titulo`, `criadoEm`).
 
 O esquema só muda com uma migração Flyway nova (`V2__...`); uma migração já aplicada nunca é editada. O Hibernate corre com `ddl-auto=validate` e recusa arrancar se uma entidade não bater certo com as tabelas.
+
+## API
+
+Todas as rotas `/api/**` exigem um utilizador autenticado e só veem os dados dele: um recurso de outro utilizador responde 404, como se não existisse. O utilizador é o `sub` do JWT, com o id do utilizador; a emissão dos tokens entra na fase 2 (ADR-0007). O JSON usa nomes em português e datas em ISO 8601 (`2026-12-11T13:38:03.914Z`).
+
+### Boards
+
+| Pedido | Corpo | Resposta |
+|---|---|---|
+| `GET /api/boards` | | 200, os boards do utilizador pela ordem de criação |
+| `POST /api/boards` | `{ "nome": "Escola" }` | 201, o board criado (cabeçalho `Location`) |
+| `GET /api/boards/{id}` | | 200, o board |
+| `PUT /api/boards/{id}` | `{ "nome": "Universidade" }` | 200, o board renomeado |
+| `DELETE /api/boards/{id}` | | 204; as tarefas do board também são apagadas |
+
+Um board é devolvido assim:
+
+```json
+{ "id": 1, "nome": "Escola", "criadoEm": "2026-12-11T13:38:03.914Z", "atualizadoEm": "2026-12-11T13:38:03.914Z" }
+```
+
+O nome é obrigatório, tem até 50 caracteres e é guardado sem espaços nas pontas. Um nome repetido no mesmo utilizador, sem distinguir maiúsculas, dá 409.
 
 ## Formato dos erros
 
