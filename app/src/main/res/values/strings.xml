@@ -36,6 +36,17 @@
     <string name="voice_placeholder">Aqui vais gravar um comando, por exemplo: \"Cria uma tarefa, board: Pessoal, titulo: estudar\".</string>
     <string name="voice_go_to_confirmation">Ver confirmação</string>
     <string name="voice_go_to_help">Ajuda com os comandos</string>
+    <string name="voice_permission_rationale_title">Permissão do microfone</string>
+    <string name="voice_permission_rationale_body">A FlowTask precisa do microfone para gravar os teus comandos de voz e transformá-los em tarefas ou eventos.</string>
+    <string name="voice_permission_privacy_note">O áudio só é gravado quando inicias um comando e é enviado para o servidor da FlowTask para transcrição.</string>
+    <string name="voice_permission_request_action">Permitir microfone</string>
+    <string name="voice_permission_denied_title">Acesso ao microfone recusado</string>
+    <string name="voice_permission_denied_body">Sem acesso ao microfone não é possível gravar comandos de voz. Podes continuar a criar tarefas e eventos manualmente ou autorizar o microfone abaixo.</string>
+    <string name="voice_permission_retry_action">Pedir permissão novamente</string>
+    <string name="voice_permission_blocked_title">Ativar microfone nas definições</string>
+    <string name="voice_permission_blocked_body">O Android bloqueou novos pedidos automáticos. Para usar comandos de voz, abre as definições da aplicação em Permissões → Microfone e escolhe Permitir.</string>
+    <string name="voice_permission_open_settings">Abrir definições da aplicação</string>
+    <string name="voice_permission_granted_title">Microfone autorizado</string>
     <string name="confirmation_title">Confirmar comando</string>
     <string name="confirmation_placeholder">Aqui vais rever e corrigir o que foi entendido antes de criar a tarefa ou o evento.</string>
     <string name="help_title">Ajuda</string>
