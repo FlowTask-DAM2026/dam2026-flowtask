@@ -1,15 +1,18 @@
 package pt.uptomar.dam2026.flowtask.backend.auth
 
+import jakarta.validation.Validation
 import java.time.Clock
 import java.time.Instant
 import java.time.ZoneOffset
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test
 import pt.uptomar.dam2026.flowtask.backend.config.FlowTaskProperties
 import pt.uptomar.dam2026.flowtask.backend.user.User
+import tools.jackson.databind.ObjectMapper
 
-/** Issue 2.1 (#16): emissão e validação de access tokens JWT assinados com HS256. */
+/** Issue 2.1 (#16): emissão e validação de access tokens JWT assinados com HS256 e validação de DTOs. */
 class JwtTokenServiceTest {
 
     private val fixedInstant = Instant.parse("2026-12-14T23:00:00Z")
@@ -40,6 +43,21 @@ class JwtTokenServiceTest {
 
         assertFailsWith<IllegalStateException> {
             service.issueAccessToken(user)
+        }
+    }
+
+    @Test
+    fun `RegisterRequest trims surrounding spaces from email during JSON deserialization before validation`() {
+        val mapper = ObjectMapper()
+        val parsed = mapper.readValue(
+            """{ "email": "  Ana.Martins@Example.pt ", "password": "password123" }""",
+            RegisterRequest::class.java,
+        )
+
+        Validation.buildDefaultValidatorFactory().use { factory ->
+            val violations = factory.validator.validate(parsed)
+            assertTrue(violations.isEmpty(), "Violations: $violations")
+            assertEquals("Ana.Martins@Example.pt", parsed.email)
         }
     }
 }

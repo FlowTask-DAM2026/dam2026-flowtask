@@ -6,27 +6,36 @@ import jakarta.validation.constraints.Size
 
 // DTOs de autenticação (ADR-0007, issue #16). Os nomes das propriedades seguem o JSON em português.
 
-/** Corpo de `POST /api/auth/registo`. */
-data class RegisterRequest(
-    @NotBlank(message = "O email é obrigatório.")
-    @Email(message = "Indica um email válido.")
-    @Size(max = 254, message = "O email tem no máximo 254 caracteres.")
-    val email: String? = null,
+/**
+ * Corpo de `POST /api/auth/registo`.
+ *
+ * O `email` perde os espaços nas pontas ao ser construído (comuns no preenchimento automático do
+ * teclado Android) antes de o Bean Validation validar `@Email`.
+ */
+class RegisterRequest(
+    email: String? = null,
 
     @NotBlank(message = "A password é obrigatória.")
     @Size(min = 8, max = 72, message = "A password tem de ter entre 8 e 72 caracteres.")
     val password: String? = null,
-)
+) {
+    @field:NotBlank(message = "O email é obrigatório.")
+    @field:Email(message = "Indica um email válido.")
+    @field:Size(max = 254, message = "O email tem no máximo 254 caracteres.")
+    val email: String? = email?.trim()
+}
 
 /** Corpo de `POST /api/auth/login`. */
-data class LoginRequest(
-    @NotBlank(message = "O email é obrigatório.")
-    @Email(message = "Indica um email válido.")
-    val email: String? = null,
+class LoginRequest(
+    email: String? = null,
 
     @NotBlank(message = "A password é obrigatória.")
     val password: String? = null,
-)
+) {
+    @field:NotBlank(message = "O email é obrigatório.")
+    @field:Email(message = "Indica um email válido.")
+    val email: String? = email?.trim()
+}
 
 /** Corpo de `POST /api/auth/refresh` e `POST /api/auth/logout`. */
 data class RefreshRequest(
