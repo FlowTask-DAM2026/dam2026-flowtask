@@ -39,7 +39,7 @@
     <string name="confirmation_title">Confirmar comando</string>
     <string name="confirmation_placeholder">Aqui vais rever e corrigir o que foi entendido antes de criar a tarefa ou o evento.</string>
     <string name="help_title">Ajuda</string>
-    <string name="help_placeholder">Aqui vais encontrar exemplos de comandos de voz e as palavras-chave aceites.</string>
+    <string name="help_intro">Começa o comando com uma ação (por exemplo, \"Cria uma tarefa\" ou \"Agenda uma reunião\") e indica os campos com palavras-chave seguidas de dois pontos.</string>
 
     <!-- Ecrã Sobre (obrigatório pelas regras de DAM, ADR-0014) -->
     <string name="about_title">Sobre</string>
@@ -88,4 +88,44 @@
     <string name="credit_groq">Transcrição de voz (modelo Whisper)</string>
     <string name="credit_render">Alojamento do backend</string>
     <string name="credit_neon">Alojamento da base de dados</string>
+
+    <!-- Ecrã de ajuda dos comandos de voz (ADR-0011, ADR-0012, issue #44) -->
+    <string name="help_tip_colon">Dica: podes dizer \"dois pontos\" em voz alta (por exemplo, \"titulo dois pontos estudar\") e vais sempre rever o comando antes de ser criado.</string>
+    <string name="help_section_examples">Exemplos prontos a dizer</string>
+    <string name="help_section_actions">Ações reconhecidas</string>
+    <string name="help_section_keywords">Palavras-chave dos campos</string>
+    <string name="help_section_dates_times">Datas e horas aceites</string>
+    <string name="help_applies_to_format">Aplica-se a: %1$s</string>
+    <string name="help_scope_task_or_event">Tarefa e evento</string>
+    <string name="help_scope_task">Tarefa</string>
+    <string name="help_scope_event">Evento</string>
+
+    <string name="help_action_task_title">Criar tarefa</string>
+    <string name="help_action_task_phrases">\"cria tarefa\", \"criar tarefa\", \"nova tarefa\", \"adiciona tarefa\" ou \"adicionar tarefa\" (ou indicar apenas o board de destino).</string>
+    <string name="help_action_event_title">Criar evento ou reunião</string>
+    <string name="help_action_event_phrases">\"agenda\", \"agendar\", \"marca\", \"marcar\", \"cria\" ou \"criar\" seguido de \"evento\" ou \"reunião\" (ou usar \"board: calendario\").</string>
+
+    <string name="help_keyword_board_desc">Board de destino da tarefa; usa \"calendario\" para agendar no calendário.</string>
+    <string name="help_keyword_titulo_desc">Título da tarefa ou do evento (até 100 caracteres).</string>
+    <string name="help_keyword_descricao_desc">Detalhes adicionais opcionais (até 1000 caracteres).</string>
+    <string name="help_keyword_prioridade_desc">Prioridade da tarefa: \"baixa\", \"media\" (por omissão) ou \"alta\".</string>
+    <string name="help_keyword_coluna_desc">Coluna inicial no Kanban: \"a fazer\" (por omissão), \"em curso\" ou \"concluido\".</string>
+    <string name="help_keyword_data_desc">Data limite da tarefa ou dia do evento.</string>
+    <string name="help_keyword_hora_desc">Hora de início do evento.</string>
+    <string name="help_keyword_fim_desc">Hora de fim do evento (por omissão, 1 hora depois do início).</string>
+    <string name="help_keyword_local_desc">Local do evento ou reunião (até 100 caracteres).</string>
+
+    <string name="help_dates_title">Formatos de data</string>
+    <string name="help_dates_examples">\"hoje\", \"amanhã\", \"depois de amanhã\", \"dia 15\", \"15 de dezembro\", \"15/12\" ou dias da semana (\"segunda\", \"na sexta\").</string>
+    <string name="help_times_title">Formatos de hora</string>
+    <string name="help_times_examples">\"às 15 horas\", \"15h\", \"15h30\", \"15:30\" ou \"às 3 da tarde\".</string>
+
+    <string name="help_example_1_label">Criar tarefa simples</string>
+    <string name="help_example_1_result">Cria uma tarefa na coluna \"A fazer\" do board \"Pessoal\" com prioridade média.</string>
+    <string name="help_example_2_label">Criar tarefa com prioridade e prazo</string>
+    <string name="help_example_2_result">Cria uma tarefa de prioridade alta no board \"Kanban\" com data limite para amanhã.</string>
+    <string name="help_example_3_label">Agendar reunião rápida</string>
+    <string name="help_example_3_result">Cria um evento no calendário amanhã das 15:00 às 16:00 com o título \"reunião de equipa\".</string>
+    <string name="help_example_4_label">Agendar evento com fim e local</string>
+    <string name="help_example_4_result">Cria um evento no dia 15/12 das 14:30 às 16:00 na Sala O203.</string>
 </resources>
