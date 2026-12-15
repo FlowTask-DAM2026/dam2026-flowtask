@@ -1,0 +1,22 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="pt">
+    <!-- Formulário reutilizável de evento (ADR-0010, ADR-0012, issue #32) -->
+    <string name="event_form_title_label">Título</string>
+    <string name="event_form_date_label">Data</string>
+    <string name="event_form_start_time_label">Hora de início</string>
+    <string name="event_form_end_time_label">Hora de fim</string>
+    <string name="event_form_location_label">Local (opcional)</string>
+    <string name="event_form_description_label">Descrição (opcional)</string>
+    <string name="event_form_pick_date">Escolher data</string>
+    <string name="event_form_pick_time">Escolher hora</string>
+    <string name="event_form_dialog_confirm">Confirmar</string>
+    <string name="event_form_dialog_cancel">Cancelar</string>
+    <string name="event_form_save_create">Criar evento</string>
+    <string name="event_form_save_edit">Guardar alterações</string>
+    <string name="event_form_error_title_required">O título é obrigatório.</string>
+    <string name="event_form_error_title_too_long">O título tem no máximo 100 caracteres.</string>
+    <string name="event_form_error_date_required">A data é obrigatória.</string>
+    <string name="event_form_error_start_time_required">A hora de início é obrigatória.</string>
+    <string name="event_form_error_end_before_start">A hora de fim tem de ser posterior à hora de início.</string>
+    <string name="event_form_error_location_too_long">O local tem no máximo 100 caracteres.</string>
+    <string name="event_form_error_description_too_long">A descrição tem no máximo 1000 caracteres.</string>
+</resources>
