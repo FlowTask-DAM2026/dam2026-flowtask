@@ -30,7 +30,7 @@ import tools.jackson.databind.ObjectMapper
  *
  * Cobre explicitamente os três pilares pedidos pela issue:
  * - pedidos sem autenticação ou com token inválido devolvem `401 NAO_AUTENTICADO`;
- * - dados inválidos devolvem `400 DADOS_INVALIDOS` com erros por campo em português;
+ * - dados inválidos devolvem `400 VALIDACAO` com erros por campo em português;
  * - recursos de outro utilizador devolvem `404 NAO_ENCONTRADO` sem revelar existência nem alterar dados.
  */
 @SpringBootTest(
@@ -91,7 +91,7 @@ class ApiIntegrationTest(
     }
 
     @Test
-    fun `invalid payloads for boards, tasks and events return 400 DADOS_INVALIDOS with field errors`() {
+    fun `invalid payloads for boards, tasks and events return 400 VALIDACAO with field errors`() {
         val auth = registerAndGetTokens("validacao@example.pt")
         val board = createBoard(auth.accessToken, "Faculdade")
         val yesterday = LocalDate.now().minusDays(1)
@@ -103,7 +103,7 @@ class ApiIntegrationTest(
             content = """{ "nome": "   " }"""
         }.andExpect {
             status { isBadRequest() }
-            jsonPath("$.codigo") { value("DADOS_INVALIDOS") }
+            jsonPath("$.codigo") { value("VALIDACAO") }
             jsonPath("$.campos.nome") { isNotEmpty() }
         }
 
@@ -114,7 +114,7 @@ class ApiIntegrationTest(
             content = """{ "titulo": "   " }"""
         }.andExpect {
             status { isBadRequest() }
-            jsonPath("$.codigo") { value("DADOS_INVALIDOS") }
+            jsonPath("$.codigo") { value("VALIDACAO") }
             jsonPath("$.campos.titulo") { isNotEmpty() }
         }
 
@@ -125,7 +125,7 @@ class ApiIntegrationTest(
             content = """{ "titulo": "Entregar ficha", "dataLimite": "$yesterday" }"""
         }.andExpect {
             status { isBadRequest() }
-            jsonPath("$.codigo") { value("DADOS_INVALIDOS") }
+            jsonPath("$.codigo") { value("VALIDACAO") }
             jsonPath("$.campos.dataLimite") { isNotEmpty() }
         }
 
@@ -136,7 +136,7 @@ class ApiIntegrationTest(
             content = """{ "titulo": "Reunião", "data": "2026-12-20", "horaInicio": "15:00", "horaFim": "14:00" }"""
         }.andExpect {
             status { isBadRequest() }
-            jsonPath("$.codigo") { value("DADOS_INVALIDOS") }
+            jsonPath("$.codigo") { value("VALIDACAO") }
             jsonPath("$.campos.horaFim") { isNotEmpty() }
         }
 
@@ -145,7 +145,7 @@ class ApiIntegrationTest(
             header(HttpHeaders.AUTHORIZATION, "Bearer ${auth.accessToken}")
         }.andExpect {
             status { isBadRequest() }
-            jsonPath("$.codigo") { value("DADOS_INVALIDOS") }
+            jsonPath("$.codigo") { value("VALIDACAO") }
         }
     }
 
