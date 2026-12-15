@@ -27,6 +27,9 @@ enum class ErrorCode {
     /** 400: o pedido está mal formado (JSON inválido, parâmetro com tipo errado...). */
     PEDIDO_INVALIDO,
 
+    /** 401: credenciais inválidas ou sessão expirada/revogada. */
+    NAO_AUTENTICADO,
+
     /** 403: o utilizador não pode fazer esta operação. */
     PROIBIDO,
 

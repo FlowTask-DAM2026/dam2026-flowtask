@@ -12,6 +12,10 @@ open class ApiException(
     override val message: String,
 ) : RuntimeException(message)
 
+/** 401: credenciais incorretas ou token expirado/revogado. */
+class UnauthorizedException(message: String) :
+    ApiException(HttpStatus.UNAUTHORIZED, ErrorCode.NAO_AUTENTICADO, message)
+
 /**
  * 404: o recurso não existe. Também se usa quando pertence a outro utilizador, para não revelar
  * que existe (ADR-0007).
