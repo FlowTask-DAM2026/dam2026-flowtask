@@ -14,6 +14,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -30,10 +31,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -45,21 +48,24 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.launch
 import pt.uptomar.dam2026.flowtask.R
 import pt.uptomar.dam2026.flowtask.di.appViewModelFactory
 import pt.uptomar.dam2026.flowtask.ui.theme.FlowTaskTheme
 
-/** Tags usadas pelos testes de UI dos ecrãs de login e registo (issue #22). */
+/** Tags usadas pelos testes de UI dos ecrãs de login e registo (issues #22 e #23). */
 object AuthScreenTags {
     const val EMAIL_FIELD = "auth_email_field"
     const val PASSWORD_FIELD = "auth_password_field"
     const val CONFIRM_PASSWORD_FIELD = "auth_confirm_password_field"
     const val SUBMIT_BUTTON = "auth_submit_button"
+    const val GOOGLE_BUTTON = "auth_google_button"
     const val LOADING_ROW = "auth_loading_row"
 }
 
 /**
- * Ecrã de login com email e palavra-passe (ADR-0007, issue #22).
+ * Ecrã de login com email/palavra-passe e "Entrar com Google" via Credential Manager
+ * (ADR-0007, issues #22 e #23).
  *
  * Redireciona automaticamente para os boards se já existir uma sessão válida e dá acesso ao registo
  * e ao ecrã Sobre.
@@ -70,11 +76,19 @@ fun LoginScreen(
     onRegister: () -> Unit,
     onAbout: () -> Unit,
     gateway: AuthGateway = LocalAuthGateway,
+    googleCredentialClient: GoogleCredentialClient? = null,
+    googleWebClientId: String = stringResource(R.string.google_web_client_id),
     viewModel: LoginViewModel = viewModel(
         factory = appViewModelFactory { LoginViewModel(gateway = gateway) },
     ),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+    val resolvedGoogleClient = googleCredentialClient ?: remember(context) { AndroidGoogleCredentialClient(context) }
+    val noAccountMessage = stringResource(R.string.login_google_no_account)
+    val notConfiguredMessage = stringResource(R.string.login_google_not_configured)
+    val failedMessage = stringResource(R.string.login_google_failed)
 
     LaunchedEffect(uiState.isAuthenticated) {
         if (uiState.isAuthenticated) {
@@ -87,6 +101,19 @@ fun LoginScreen(
         onEmailChanged = viewModel::onEmailChanged,
         onPasswordChanged = viewModel::onPasswordChanged,
         onSubmit = viewModel::submit,
+        onGoogleSignIn = {
+            if (viewModel.onGoogleSignInStarted()) {
+                coroutineScope.launch {
+                    val result = resolvedGoogleClient.requestIdToken(googleWebClientId)
+                    viewModel.onGoogleSignInResult(
+                        result = result,
+                        noAccountMessage = noAccountMessage,
+                        notConfiguredMessage = notConfiguredMessage,
+                        failedMessage = failedMessage,
+                    )
+                }
+            }
+        },
         onSnackbarDismissed = viewModel::onSnackbarDismissed,
         onRegister = onRegister,
         onAbout = onAbout,
@@ -132,6 +159,7 @@ fun LoginScreenContent(
     onSnackbarDismissed: () -> Unit,
     onRegister: () -> Unit,
     onAbout: () -> Unit,
+    onGoogleSignIn: () -> Unit = {},
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     var showPassword by rememberSaveable { mutableStateOf(false) }
@@ -226,6 +254,30 @@ fun LoginScreenContent(
                     .testTag(AuthScreenTags.SUBMIT_BUTTON),
             ) {
                 Text(stringResource(R.string.login_submit))
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                HorizontalDivider(modifier = Modifier.weight(1f))
+                Text(
+                    text = stringResource(R.string.login_google_divider),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                HorizontalDivider(modifier = Modifier.weight(1f))
+            }
+
+            OutlinedButton(
+                onClick = onGoogleSignIn,
+                enabled = !uiState.isLoading,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag(AuthScreenTags.GOOGLE_BUTTON),
+            ) {
+                Text(stringResource(R.string.login_google_button))
             }
 
             OutlinedButton(

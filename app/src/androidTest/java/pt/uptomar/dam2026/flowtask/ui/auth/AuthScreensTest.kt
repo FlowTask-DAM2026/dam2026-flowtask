@@ -78,6 +78,7 @@ class AuthScreensTest {
         val alreadyAuthenticatedGateway = object : AuthGateway {
             override val isAuthenticated: Flow<Boolean> = flowOf(true)
             override suspend fun login(email: String, password: String) = AuthSubmitResult.Success
+            override suspend fun loginWithGoogle(idToken: String) = AuthSubmitResult.Success
             override suspend fun register(email: String, password: String) = AuthSubmitResult.Success
         }
 

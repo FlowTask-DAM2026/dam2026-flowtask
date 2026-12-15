@@ -107,6 +107,76 @@ class LoginViewModel(
         _uiState.update { it.copy(snackbarMessage = null) }
     }
 
+    /**
+     * Inicia o estado de carregamento do login com Google (issue #23).
+     *
+     * Devolve `false` se já existir outro pedido em curso, impedindo toques repetidos.
+     */
+    fun onGoogleSignInStarted(): Boolean {
+        if (_uiState.value.isLoading) return false
+        _uiState.update {
+            it.copy(
+                isLoading = true,
+                emailServerError = null,
+                passwordServerError = null,
+                snackbarMessage = null,
+            )
+        }
+        return true
+    }
+
+    /**
+     * Processa o resultado do Credential Manager: cancelamento silencioso, erro amigável quando não
+     * há contas Google no dispositivo, ou envio do ID token para `POST /api/auth/google` (issue #23).
+     */
+    fun onGoogleSignInResult(
+        result: GoogleSignInResult,
+        noAccountMessage: String,
+        notConfiguredMessage: String,
+        failedMessage: String,
+    ) {
+        when (result) {
+            GoogleSignInResult.Cancelled -> _uiState.update {
+                it.copy(isLoading = false)
+            }
+
+            GoogleSignInResult.NoAccountsAvailable -> _uiState.update {
+                it.copy(isLoading = false, snackbarMessage = noAccountMessage)
+            }
+
+            GoogleSignInResult.NotConfigured -> _uiState.update {
+                it.copy(isLoading = false, snackbarMessage = notConfiguredMessage)
+            }
+
+            is GoogleSignInResult.Failed -> _uiState.update {
+                it.copy(isLoading = false, snackbarMessage = failedMessage)
+            }
+
+            is GoogleSignInResult.Success -> {
+                _uiState.update { it.copy(isLoading = true, snackbarMessage = null) }
+                scope.launch {
+                    when (val authResult = gateway.loginWithGoogle(result.idToken)) {
+                        AuthSubmitResult.Success -> _uiState.update {
+                            it.copy(
+                                isLoading = false,
+                                isFirstRequest = false,
+                                isAuthenticated = true,
+                            )
+                        }
+
+                        is AuthSubmitResult.Error -> _uiState.update {
+                            it.copy(
+                                isLoading = false,
+                                isFirstRequest = false,
+                                snackbarMessage = authResult.message,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     fun submit() {
         val current = _uiState.value
         if (current.isLoading) return
