@@ -1,0 +1,16 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="pt">
+    <!-- Gravação de áudio de comandos de voz (ADR-0005, issue #37) -->
+    <string name="voice_recorder_ready_title">Pronto a gravar</string>
+    <string name="voice_recorder_ready_hint">Toca em Gravar e diz o teu comando (máximo de 30 segundos).</string>
+    <string name="voice_recorder_recording_title">A gravar…</string>
+    <string name="voice_recorder_recorded_title">Áudio pronto a enviar</string>
+    <string name="voice_recorder_recorded_duration">Duração: %1$s</string>
+    <string name="voice_recorder_start">Gravar comando</string>
+    <string name="voice_recorder_stop">Parar gravação</string>
+    <string name="voice_recorder_send">Enviar áudio</string>
+    <string name="voice_recorder_discard">Gravar de novo</string>
+    <string name="voice_recorder_max_reached">Limite máximo de 30 segundos atingido.</string>
+    <string name="voice_recorder_error_start">Não foi possível iniciar a gravação com o microfone.</string>
+    <string name="voice_recorder_error_empty">A gravação ficou vazia. Tenta falar durante pelo menos um segundo.</string>
+    <string name="voice_recorder_timer_format">%1$s / %2$s</string>
+</resources>
