@@ -107,8 +107,8 @@ class TaskApiTest(
 
     @Test
     fun `requests without authentication are refused`() {
-        mockMvc.get("/api/boards/${anaBoard.id}/tasks").andExpect { status { isForbidden() } }
-        mockMvc.get("/api/tasks/1").andExpect { status { isForbidden() } }
+        mockMvc.get("/api/boards/${anaBoard.id}/tasks").andExpect { status { isUnauthorized() } }
+        mockMvc.get("/api/tasks/1").andExpect { status { isUnauthorized() } }
     }
 
     // --- Listar e ler ---
