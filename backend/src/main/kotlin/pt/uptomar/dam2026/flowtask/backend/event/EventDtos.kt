@@ -1,18 +1,28 @@
 package pt.uptomar.dam2026.flowtask.backend.event
 
-import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.NotNull
 import jakarta.validation.constraints.Size
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
 
-// DTOs da API de eventos, separados da entidade [Event]. A API de eventos (issue 1.6) acrescenta
-// as regras entre campos: fim posterior ao início e fim por omissão uma hora depois.
+// DTOs da API de eventos, separados da entidade [Event].
 
-/** Corpo do pedido para criar ou editar um evento. */
+/**
+ * Tipo de evento indicado no pedido. Só serve para escolher o título por omissão e não é guardado:
+ * uma reunião é um evento como os outros (ADR-0010).
+ */
+enum class EventType { EVENTO, REUNIAO }
+
+/**
+ * Corpo de `POST /api/events` e `PUT /api/events/{id}`. As regras que dependem de dois campos
+ * (título obrigatório exceto numa reunião, fim posterior ao início) estão no [ValidEventRequest].
+ */
+@ValidEventRequest
 data class EventRequest(
-    @NotBlank(message = "O título é obrigatório.")
+    /** Opcional; com `REUNIAO`, o título pode faltar e fica "Reunião". */
+    val tipo: EventType? = null,
+
     @Size(max = 100, message = "O título tem no máximo 100 caracteres.")
     val titulo: String? = null,
 
@@ -22,7 +32,7 @@ data class EventRequest(
     @NotNull(message = "A hora de início é obrigatória.")
     val horaInicio: LocalTime? = null,
 
-    /** Opcional: por omissão, uma hora depois do início. */
+    /** Opcional: por omissão, uma hora depois do início (ver [endTimeOrDefault]). */
     val horaFim: LocalTime? = null,
 
     @Size(max = 100, message = "O local tem no máximo 100 caracteres.")
@@ -30,7 +40,24 @@ data class EventRequest(
 
     @Size(max = 1000, message = "A descrição tem no máximo 1000 caracteres.")
     val descricao: String? = null,
-)
+) {
+    /** O título a guardar, sem espaços nas pontas; `null` se faltar e o evento não for uma reunião. */
+    fun titleOrDefault(): String? = when {
+        !titulo.isNullOrBlank() -> titulo.trim()
+        tipo == EventType.REUNIAO -> "Reunião"
+        else -> null
+    }
+
+    /**
+     * A hora de fim a guardar: a do pedido ou, se faltar, uma hora depois de [start]. Um evento
+     * acaba no próprio dia, por isso a partir das 23:00 o fim por omissão é às 23:59.
+     */
+    fun endTimeOrDefault(start: LocalTime): LocalTime = when {
+        horaFim != null -> horaFim
+        start >= LocalTime.of(23, 0) -> LocalTime.of(23, 59)
+        else -> start.plusHours(1)
+    }
+}
 
 /** Um evento, tal como a API o devolve. */
 data class EventResponse(
