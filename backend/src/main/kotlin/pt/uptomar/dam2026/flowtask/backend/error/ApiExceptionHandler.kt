@@ -37,10 +37,10 @@ class ApiExceptionHandler : ResponseEntityExceptionHandler() {
 
     private val log = LoggerFactory.getLogger(javaClass)
 
-    /** Erros esperados lançados pelos serviços: 404, 409... */
+    /** Erros esperados lançados pelos serviços: 400 de um campo, 404, 409... */
     @ExceptionHandler(ApiException::class)
     fun handleApiException(ex: ApiException): ResponseEntity<ApiError> =
-        ResponseEntity.status(ex.status).body(ApiError(ex.codigo, ex.message))
+        ResponseEntity.status(ex.status).body(ApiError(ex.codigo, ex.message, ex.campos))
 
     /** 403: o Spring Security recusou a operação. A mensagem original (em inglês) não é mostrada. */
     @ExceptionHandler(AccessDeniedException::class)
