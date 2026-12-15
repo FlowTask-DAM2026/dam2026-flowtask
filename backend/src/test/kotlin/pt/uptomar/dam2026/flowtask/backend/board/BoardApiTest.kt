@@ -93,8 +93,8 @@ class BoardApiTest(
 
     @Test
     fun `requests without authentication are refused`() {
-        mockMvc.get("/api/boards").andExpect { status { isForbidden() } }
-        mockMvc.post("/api/boards") { jsonBody("""{ "nome": "Escola" }""") }.andExpect { status { isForbidden() } }
+        mockMvc.get("/api/boards").andExpect { status { isUnauthorized() } }
+        mockMvc.post("/api/boards") { jsonBody("""{ "nome": "Escola" }""") }.andExpect { status { isUnauthorized() } }
     }
 
     // --- Criar ---
