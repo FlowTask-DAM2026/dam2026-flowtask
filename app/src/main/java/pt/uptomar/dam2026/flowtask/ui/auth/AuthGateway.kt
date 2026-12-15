@@ -33,6 +33,8 @@ interface AuthGateway {
     suspend fun loginWithGoogle(idToken: String): AuthSubmitResult
 
     suspend fun register(email: String, password: String): AuthSubmitResult
+
+    suspend fun logout() = Unit
 }
 
 /** Implementação provisória sem rede usada em pré-visualizações e testes de navegação. */
