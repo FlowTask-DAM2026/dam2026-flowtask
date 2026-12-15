@@ -4,6 +4,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -24,10 +25,16 @@ private const val EXAMPLE_BOARD_ID = 1L
 fun BoardsScreen(
     onOpenBoard: (Long) -> Unit,
     onAbout: () -> Unit,
+    onLogout: (() -> Unit)? = null,
 ) {
     FlowTaskScaffold(
         title = stringResource(R.string.boards_title),
         actions = {
+            if (onLogout != null) {
+                TextButton(onClick = onLogout) {
+                    Text(stringResource(R.string.action_logout))
+                }
+            }
             IconButton(onClick = onAbout) {
                 Icon(painterResource(R.drawable.ic_info), contentDescription = stringResource(R.string.action_about))
             }

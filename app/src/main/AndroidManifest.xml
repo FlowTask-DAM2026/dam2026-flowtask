@@ -25,4 +25,7 @@
         </activity>
     </application>
 
+    <!-- Comunicação HTTPS com a API REST do backend da FlowTask (ADR-0003, issue #20). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
 </manifest>
