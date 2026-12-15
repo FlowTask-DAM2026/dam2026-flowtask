@@ -1,0 +1,10 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="pt">
+    <!-- Componentes comuns de carregamento, erro, estado vazio e modo sem rede (ADR-0004, ADR-0008, issue #45) -->
+    <string name="feedback_loading_default">A carregar…</string>
+    <string name="feedback_loading_server_waking">A acordar o servidor…</string>
+    <string name="feedback_loading_server_waking_hint">O primeiro pedido pode demorar alguns segundos enquanto o servidor arranca.</string>
+    <string name="feedback_error_title">Não foi possível concluir o pedido</string>
+    <string name="feedback_retry_action">Tentar de novo</string>
+    <string name="feedback_offline_banner_title">Sem ligação à Internet</string>
+    <string name="feedback_offline_banner_body">A mostrar os últimos dados guardados no dispositivo. Para criar ou alterar dados, volta a ligar-te à rede.</string>
+</resources>
