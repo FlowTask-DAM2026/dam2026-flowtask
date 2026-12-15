@@ -7,6 +7,8 @@ import java.time.Clock
 import java.time.Duration
 import java.util.Base64
 import java.util.HexFormat
+import org.springframework.beans.factory.ObjectProvider
+import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.security.crypto.password.PasswordEncoder
 import org.springframework.stereotype.Service
@@ -36,6 +38,22 @@ class AuthService(
     private val jwtTokens: JwtTokenService,
     private val clock: Clock,
 ) {
+    @Autowired
+    constructor(
+        users: UserRepository,
+        boards: BoardRepository,
+        refreshTokens: RefreshTokenRepository,
+        passwordEncoder: PasswordEncoder,
+        jwtTokens: JwtTokenService,
+        clockProvider: ObjectProvider<Clock>,
+    ) : this(
+        users = users,
+        boards = boards,
+        refreshTokens = refreshTokens,
+        passwordEncoder = passwordEncoder,
+        jwtTokens = jwtTokens,
+        clock = clockProvider.getIfAvailable { Clock.systemUTC() },
+    )
 
     private val secureRandom = SecureRandom()
 

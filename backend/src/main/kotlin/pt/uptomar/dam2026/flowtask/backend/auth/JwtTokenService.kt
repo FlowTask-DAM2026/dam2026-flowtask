@@ -6,6 +6,8 @@ import java.nio.charset.StandardCharsets
 import java.time.Clock
 import java.time.Duration
 import javax.crypto.spec.SecretKeySpec
+import org.springframework.beans.factory.ObjectProvider
+import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm
 import org.springframework.security.oauth2.jwt.JwsHeader
@@ -34,6 +36,11 @@ class JwtTokenService(
     private val properties: FlowTaskProperties,
     private val clock: Clock,
 ) {
+    @Autowired
+    constructor(
+        properties: FlowTaskProperties,
+        clockProvider: ObjectProvider<Clock>,
+    ) : this(properties, clockProvider.getIfAvailable { Clock.systemUTC() })
 
     fun issueAccessToken(user: User): IssuedAccessToken {
         val userId = requireNotNull(user.id) { "O utilizador tem de estar gravado antes de emitir um JWT." }
