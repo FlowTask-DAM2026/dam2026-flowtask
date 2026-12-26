@@ -38,6 +38,15 @@ class AuthValidationAndViewModelTest {
     }
 
     @Test
+    fun `limits the password to 72 UTF-8 bytes like the backend`() {
+        // "ã" ocupa 2 bytes em UTF-8.
+        assertNull(AuthValidation.validatePassword("a".repeat(72)))
+        assertNull(AuthValidation.validatePassword("ã".repeat(36)))
+        assertEquals(AuthFieldError.PASSWORD_TOO_LONG, AuthValidation.validatePassword("a".repeat(73)))
+        assertEquals(AuthFieldError.PASSWORD_TOO_LONG, AuthValidation.validatePassword("ã".repeat(37)))
+    }
+
+    @Test
     fun `login blocks invalid submission without calling gateway`() {
         val gateway = FakeAuthGateway()
         val viewModel = LoginViewModel(gateway, testScope())

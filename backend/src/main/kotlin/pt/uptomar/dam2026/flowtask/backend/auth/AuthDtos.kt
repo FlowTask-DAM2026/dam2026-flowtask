@@ -16,7 +16,11 @@ class RegisterRequest(
     email: String? = null,
 
     @NotBlank(message = "A password é obrigatória.")
-    @Size(min = 8, max = 72, message = "A password tem de ter entre 8 e 72 caracteres.")
+    @Size(min = 8, message = "A password tem de ter pelo menos 8 caracteres.")
+    @MaxUtf8Bytes(
+        72,
+        message = "A password é demasiado longa: o máximo são 72 caracteres, e os acentos e emojis contam como mais do que um.",
+    )
     val password: String? = null,
 ) {
     @field:NotBlank(message = "O email é obrigatório.")

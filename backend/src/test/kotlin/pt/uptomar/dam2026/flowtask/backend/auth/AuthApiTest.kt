@@ -104,6 +104,38 @@ class AuthApiTest(
     }
 
     @Test
+    fun `registering accepts a password with exactly 72 UTF-8 bytes`() {
+        // "ã" ocupa 2 bytes em UTF-8.
+        register("limite@example.pt", "ã".repeat(36)).andExpect { status { isCreated() } }
+    }
+
+    @Test
+    fun `registering with a password over 72 bytes returns 400 even with fewer than 72 characters`() {
+        listOf("ã".repeat(37), "a".repeat(73)).forEach { password ->
+            register("longa@example.pt", password).andExpect {
+                status { isBadRequest() }
+                jsonPath("$.codigo") { value("VALIDACAO") }
+                jsonPath("$.campos.password") {
+                    value("A password é demasiado longa: o máximo são 72 caracteres, e os acentos e emojis contam como mais do que um.")
+                }
+            }
+        }
+    }
+
+    @Test
+    fun `login with a password over 72 bytes returns 401`() {
+        register("rui@example.pt", "password123").andExpect { status { isCreated() } }
+
+        mockMvc.post("/api/auth/login") {
+            contentType = MediaType.APPLICATION_JSON
+            content = """{ "email": "rui@example.pt", "password": "${"ã".repeat(40)}" }"""
+        }.andExpect {
+            status { isUnauthorized() }
+            jsonPath("$.codigo") { value("NAO_AUTENTICADO") }
+        }
+    }
+
+    @Test
     fun `login succeeds with valid credentials and returns 401 for wrong password or Google-only account`() {
         mockMvc.post("/api/auth/registo") {
             contentType = MediaType.APPLICATION_JSON
@@ -204,5 +236,10 @@ class AuthApiTest(
             status { isUnauthorized() }
             jsonPath("$.codigo") { value("NAO_AUTENTICADO") }
         }
+    }
+
+    private fun register(email: String, password: String) = mockMvc.post("/api/auth/registo") {
+        contentType = MediaType.APPLICATION_JSON
+        content = """{ "email": "$email", "password": "$password" }"""
     }
 }

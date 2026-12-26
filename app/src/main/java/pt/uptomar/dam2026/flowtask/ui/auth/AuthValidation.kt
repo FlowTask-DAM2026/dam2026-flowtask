@@ -21,13 +21,16 @@ enum class AuthFieldError(@StringRes val messageRes: Int) {
 
 /**
  * Regras de validação dos campos de autenticação, alinhadas com o backend (ADR-0007, issue #16,
- * issue #22): email válido até 254 caracteres, palavra-passe entre 8 e 72 caracteres e confirmação
- * idêntica no registo.
+ * issue #22): email válido até 254 caracteres, palavra-passe entre 8 caracteres e 72 bytes e
+ * confirmação idêntica no registo.
  */
 object AuthValidation {
 
     const val MIN_PASSWORD_LENGTH = 8
-    const val MAX_PASSWORD_LENGTH = 72
+
+    /** Em bytes UTF-8, o limite do BCrypt no backend: "ã" ocupa 2 bytes e um emoji 4 ou mais. */
+    const val MAX_PASSWORD_BYTES = 72
+
     const val MAX_EMAIL_LENGTH = 254
 
     private val EMAIL_REGEX = Regex("""^[A-Za-z0-9+_.-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$""")
@@ -45,7 +48,7 @@ object AuthValidation {
     fun validatePassword(password: String): AuthFieldError? = when {
         password.isEmpty() -> AuthFieldError.PASSWORD_REQUIRED
         password.length < MIN_PASSWORD_LENGTH -> AuthFieldError.PASSWORD_TOO_SHORT
-        password.length > MAX_PASSWORD_LENGTH -> AuthFieldError.PASSWORD_TOO_LONG
+        password.toByteArray(Charsets.UTF_8).size > MAX_PASSWORD_BYTES -> AuthFieldError.PASSWORD_TOO_LONG
         else -> null
     }
 
