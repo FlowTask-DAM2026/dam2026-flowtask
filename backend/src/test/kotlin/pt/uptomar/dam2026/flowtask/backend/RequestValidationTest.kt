@@ -1,16 +1,18 @@
 package pt.uptomar.dam2026.flowtask.backend
 
 import jakarta.validation.Validation
+import java.time.LocalDate
 import java.time.LocalTime
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test
 import pt.uptomar.dam2026.flowtask.backend.board.BoardRequest
 import pt.uptomar.dam2026.flowtask.backend.event.EventRequest
+import pt.uptomar.dam2026.flowtask.backend.event.EventType
 import pt.uptomar.dam2026.flowtask.backend.task.TaskRequest
 
 /**
- * Issue 1.2: os DTOs de pedido têm os limites do ADR-0010, com mensagens em português.
+ * Issues 1.2 e 1.6: os DTOs de pedido têm os limites do ADR-0010, com mensagens em português.
  * Teste unitário, sem Spring nem base de dados: usa o Bean Validation diretamente.
  */
 class RequestValidationTest {
@@ -70,6 +72,23 @@ class RequestValidationTest {
             ),
             errorsOf(EventRequest()),
         )
+    }
+
+    @Test
+    fun `only a meeting can have no title`() {
+        val meeting = EventRequest(tipo = EventType.REUNIAO, data = LocalDate.of(2026, 12, 15), horaInicio = LocalTime.NOON)
+        assertTrue(errorsOf(meeting).isEmpty())
+        assertEquals(mapOf("titulo" to "O título é obrigatório."), errorsOf(meeting.copy(tipo = EventType.EVENTO)))
+    }
+
+    @Test
+    fun `event end time must be after the start time, even when it is the default one`() {
+        val event = EventRequest(titulo = "Consulta", data = LocalDate.of(2026, 12, 15), horaInicio = LocalTime.of(15, 0))
+        val error = mapOf("horaFim" to "A hora de fim tem de ser posterior à hora de início.")
+        assertTrue(errorsOf(event).isEmpty())
+        assertEquals(error, errorsOf(event.copy(horaFim = LocalTime.of(15, 0))))
+        // Às 23:59 já não há uma hora de fim possível no mesmo dia.
+        assertEquals(error, errorsOf(event.copy(horaInicio = LocalTime.of(23, 59))))
     }
 
     @Test
