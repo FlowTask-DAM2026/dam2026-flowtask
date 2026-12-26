@@ -33,7 +33,7 @@
     <string name="auth_error_email_too_long">O email tem no máximo 254 caracteres.</string>
     <string name="auth_error_password_required">A palavra-passe é obrigatória.</string>
     <string name="auth_error_password_too_short">A palavra-passe tem de ter pelo menos 8 caracteres.</string>
-    <string name="auth_error_password_too_long">A palavra-passe tem no máximo 72 caracteres.</string>
+    <string name="auth_error_password_too_long">A palavra-passe é demasiado longa: o máximo são 72 caracteres, e os acentos e emojis contam como mais do que um.</string>
     <string name="auth_error_confirm_password_required">Confirma a palavra-passe.</string>
     <string name="auth_error_confirm_password_mismatch">As palavras-passe não coincidem.</string>
 

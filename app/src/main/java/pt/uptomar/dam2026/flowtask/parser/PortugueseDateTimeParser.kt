@@ -166,7 +166,7 @@ object PortugueseDateTimeParser {
 
         "tarde", "noite" -> when (rawHour) {
             in 1..11 -> rawHour + 12
-            12 -> 12
+            12 -> if (period == "noite") 0 else 12 // "12 da noite" é meia-noite
             in 13..23 -> rawHour
             else -> null
         }

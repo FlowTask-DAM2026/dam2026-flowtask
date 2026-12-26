@@ -32,7 +32,8 @@ android {
             buildConfigField("String", "API_BASE_URL", "\"$debugApiUrl\"")
         }
         release {
-            val releaseApiUrl = (providers.gradleProperty("FLOWTASK_API_URL").orNull ?: "https://flowtask-api.onrender.com/")
+            // O nome do serviço no Render está no render.yaml, na raiz do repositório.
+            val releaseApiUrl = (providers.gradleProperty("FLOWTASK_API_URL").orNull ?: "https://flowtask-backend.onrender.com/")
                 .trimEnd('/') + "/"
             buildConfigField("String", "API_BASE_URL", "\"$releaseApiUrl\"")
             optimization {
