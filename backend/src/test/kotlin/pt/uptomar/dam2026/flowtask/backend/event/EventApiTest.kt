@@ -118,7 +118,7 @@ class EventApiTest(
 
     @Test
     fun `requests without authentication are refused`() {
-        mockMvc.get("/api/events?de=2026-12-10&ate=2026-12-20").andExpect { status { isForbidden() } }
+        mockMvc.get("/api/events?de=2026-12-10&ate=2026-12-20").andExpect { status { isUnauthorized() } }
     }
 
     // --- Criar ---
