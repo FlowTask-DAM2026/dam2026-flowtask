@@ -7,6 +7,7 @@ import pt.uptomar.dam2026.flowtask.data.repository.AuthRepository
 import pt.uptomar.dam2026.flowtask.data.repository.BoardRepository
 import pt.uptomar.dam2026.flowtask.data.repository.EventRepository
 import pt.uptomar.dam2026.flowtask.data.repository.TaskRepository
+import pt.uptomar.dam2026.flowtask.data.repository.VoiceRepository
 import pt.uptomar.dam2026.flowtask.data.session.SessionStore
 import pt.uptomar.dam2026.flowtask.data.session.SessionTokenProvider
 
@@ -75,6 +76,14 @@ class AppContainer(
         EventRepository(
             eventApi = network.eventApi,
             eventDao = database.eventDao(),
+            json = network.json,
+        )
+    }
+
+    /** Repositório de envio e transcrição de comandos de voz (Fase 5, issue #38). */
+    val voiceRepository: VoiceRepository by lazy {
+        VoiceRepository(
+            voiceApi = network.voiceApi,
             json = network.json,
         )
     }

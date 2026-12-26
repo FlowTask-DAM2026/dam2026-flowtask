@@ -11,8 +11,10 @@ import kotlinx.coroutines.launch
 import pt.uptomar.dam2026.flowtask.data.repository.BoardGateway
 import pt.uptomar.dam2026.flowtask.data.repository.EmptyEventGateway
 import pt.uptomar.dam2026.flowtask.data.repository.EmptyTaskGateway
+import pt.uptomar.dam2026.flowtask.data.repository.EmptyVoiceGateway
 import pt.uptomar.dam2026.flowtask.data.repository.EventGateway
 import pt.uptomar.dam2026.flowtask.data.repository.TaskGateway
+import pt.uptomar.dam2026.flowtask.data.repository.VoiceGateway
 import pt.uptomar.dam2026.flowtask.ui.about.AboutScreen
 import pt.uptomar.dam2026.flowtask.ui.auth.AuthGateway
 import pt.uptomar.dam2026.flowtask.ui.auth.LocalAuthGateway
@@ -40,6 +42,7 @@ fun FlowTaskNavHost(
     boardGateway: BoardGateway = SampleBoardGateway,
     taskGateway: TaskGateway = EmptyTaskGateway,
     eventGateway: EventGateway = EmptyEventGateway,
+    voiceGateway: VoiceGateway = EmptyVoiceGateway,
     onBoardVisited: suspend (Long) -> Unit = {},
 ) {
     val goBack: () -> Unit = { navController.navigateUp() }
@@ -95,6 +98,7 @@ fun FlowTaskNavHost(
                 onConfirm = { navController.navigate(ConfirmationRoute) },
                 onHelp = { navController.navigate(HelpRoute) },
                 onBack = goBack,
+                voiceGateway = voiceGateway,
             )
         }
         composable<ConfirmationRoute> {

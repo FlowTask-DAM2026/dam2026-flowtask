@@ -21,6 +21,7 @@ class MainActivity : ComponentActivity() {
                         boardGateway = container.boardRepository,
                         taskGateway = container.taskRepository,
                         eventGateway = container.eventRepository,
+                        voiceGateway = container.voiceRepository,
                         onBoardVisited = { id -> container.sessionStore.setLastUsedBoardId(id) },
                     )
                 } else {

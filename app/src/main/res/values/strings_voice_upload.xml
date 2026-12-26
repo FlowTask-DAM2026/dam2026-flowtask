@@ -1,0 +1,12 @@
+<resources>
+    <string name="voice_upload_sending">A enviar áudio…</string>
+    <string name="voice_upload_transcribing">A transcrever o comando…</string>
+    <string name="voice_upload_result_title">Texto transcrito</string>
+    <string name="voice_upload_confirm_action">Rever e confirmar comando</string>
+    <string name="voice_upload_retry_action">Tentar enviar de novo</string>
+    <string name="voice_upload_record_again_action">Gravar de novo</string>
+    <string name="voice_upload_error_offline">Sem ligação à Internet. A transcrição de voz precisa de ligação ativa.</string>
+    <string name="voice_upload_error_rate_limit">Limite de transcrições atingido. Tenta novamente dentro de instantes.</string>
+    <string name="voice_upload_error_no_speech">Não foi possível detetar fala no áudio. Tenta gravar novamente.</string>
+    <string name="voice_upload_error_generic">Não foi possível transcrever o áudio. Tenta novamente.</string>
+</resources>
