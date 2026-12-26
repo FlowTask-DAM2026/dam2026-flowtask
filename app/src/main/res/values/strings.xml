@@ -13,12 +13,29 @@
 
     <!-- Login e registo -->
     <string name="login_title">Entrar</string>
-    <string name="login_placeholder">Aqui vais entrar com o teu email e palavra-passe, ou com a tua conta Google.</string>
+    <string name="login_subtitle">Entra com o teu email e palavra-passe para aceder aos teus boards e calendário.</string>
     <string name="login_submit">Entrar</string>
     <string name="login_go_to_register">Criar conta</string>
     <string name="register_title">Criar conta</string>
-    <string name="register_placeholder">Aqui vais criar a tua conta FlowTask com nome, email e palavra-passe.</string>
+    <string name="register_subtitle">Cria a tua conta FlowTask para sincronizar tarefas, eventos e comandos de voz.</string>
     <string name="register_submit">Criar conta</string>
+    <string name="auth_email_label">Email</string>
+    <string name="auth_password_label">Palavra-passe</string>
+    <string name="auth_confirm_password_label">Confirmar palavra-passe</string>
+    <string name="auth_password_hint">Pelo menos 8 caracteres</string>
+    <string name="auth_show_password">Mostrar palavra-passe</string>
+    <string name="auth_hide_password">Ocultar palavra-passe</string>
+    <string name="auth_connecting_server">A ligar ao servidor…</string>
+    <string name="auth_logging_in">A iniciar sessão…</string>
+    <string name="auth_registering">A criar conta…</string>
+    <string name="auth_error_email_required">O email é obrigatório.</string>
+    <string name="auth_error_email_invalid">Indica um email válido.</string>
+    <string name="auth_error_email_too_long">O email tem no máximo 254 caracteres.</string>
+    <string name="auth_error_password_required">A palavra-passe é obrigatória.</string>
+    <string name="auth_error_password_too_short">A palavra-passe tem de ter pelo menos 8 caracteres.</string>
+    <string name="auth_error_password_too_long">A palavra-passe tem no máximo 72 caracteres.</string>
+    <string name="auth_error_confirm_password_required">Confirma a palavra-passe.</string>
+    <string name="auth_error_confirm_password_mismatch">As palavras-passe não coincidem.</string>
 
     <!-- Boards e tarefas -->
     <string name="boards_title">Os meus boards</string>
