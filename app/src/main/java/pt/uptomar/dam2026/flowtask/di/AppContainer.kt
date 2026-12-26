@@ -5,6 +5,7 @@ import pt.uptomar.dam2026.flowtask.data.remote.FlowTaskNetwork
 import pt.uptomar.dam2026.flowtask.data.repository.AuthRepository
 import pt.uptomar.dam2026.flowtask.data.session.SessionStore
 import pt.uptomar.dam2026.flowtask.data.session.SessionTokenProvider
+import pt.uptomar.dam2026.flowtask.data.local.FlowTaskDatabase
 
 /**
  * Contentor de dependências da app: injeção de dependências manual, sem Hilt (ADR-0013).
@@ -40,5 +41,10 @@ class AppContainer(
             tokenProvider = tokenProvider,
             json = network.json,
         )
+    }
+
+    /** Instância única da cache local Room (ADR-0008), criada apenas quando é acedida. */
+    val database: FlowTaskDatabase by lazy {
+        FlowTaskDatabase.build(applicationContext)
     }
 }
