@@ -24,6 +24,9 @@ spring:
 server:
   # O Render indica a porta na variável PORT.
   port: ${PORT:8080}
+  # O Render recebe os pedidos em HTTPS e passa-os ao backend em HTTP, com o endereço original nos
+  # cabeçalhos X-Forwarded-*. Sem isto, o cabeçalho Location das respostas 201 sairia com http://.
+  forward-headers-strategy: framework
 
 management:
   endpoints:
