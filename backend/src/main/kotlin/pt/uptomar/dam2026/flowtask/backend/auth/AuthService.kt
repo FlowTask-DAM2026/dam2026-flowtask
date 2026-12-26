@@ -36,6 +36,7 @@ class AuthService(
     private val refreshTokens: RefreshTokenRepository,
     private val passwordEncoder: PasswordEncoder,
     private val jwtTokens: JwtTokenService,
+    private val googleVerifier: GoogleIdTokenVerifier,
     private val clock: Clock,
 ) {
     @Autowired
@@ -45,6 +46,7 @@ class AuthService(
         refreshTokens: RefreshTokenRepository,
         passwordEncoder: PasswordEncoder,
         jwtTokens: JwtTokenService,
+        googleVerifier: GoogleIdTokenVerifier,
         clockProvider: ObjectProvider<Clock>,
     ) : this(
         users = users,
@@ -52,6 +54,7 @@ class AuthService(
         refreshTokens = refreshTokens,
         passwordEncoder = passwordEncoder,
         jwtTokens = jwtTokens,
+        googleVerifier = googleVerifier,
         clock = clockProvider.getIfAvailable { Clock.systemUTC() },
     )
 
@@ -84,6 +87,26 @@ class AuthService(
         val hash = user.passwordHash ?: throw invalidCredentials()
         if (!passwordEncoder.matches(request.password!!, hash)) {
             throw invalidCredentials()
+        }
+        return issueSession(user)
+    }
+
+    /**
+     * Valida o ID token da Google e devolve o par de tokens próprio da FlowTask (ADR-0007, issue #19).
+     *
+     * Se o email já existir, associa à conta existente; caso contrário, cria um utilizador sem
+     * password e o board inicial `"Pessoal"`.
+     */
+    fun loginWithGoogle(request: GoogleLoginRequest): AuthResponse {
+        val verified = googleVerifier.verify(request.idToken!!.trim())
+        val email = verified.email.trim().lowercase()
+        val existing = users.findByEmailIgnoreCase(email)
+        val user = if (existing != null) {
+            existing
+        } else {
+            val created = users.saveAndFlush(User(email = email, passwordHash = null))
+            boards.save(Board(owner = created, name = DEFAULT_BOARD_NAME))
+            created
         }
         return issueSession(user)
     }
