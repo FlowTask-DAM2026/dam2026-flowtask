@@ -22,6 +22,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import pt.uptomar.dam2026.flowtask.R
+import pt.uptomar.dam2026.flowtask.ui.auth.AuthGateway
+import pt.uptomar.dam2026.flowtask.ui.auth.LocalAuthGateway
 import pt.uptomar.dam2026.flowtask.ui.navigation.FlowTaskNavHost
 import pt.uptomar.dam2026.flowtask.ui.navigation.TopLevelDestination
 import pt.uptomar.dam2026.flowtask.ui.navigation.VoiceRoute
@@ -38,7 +40,10 @@ object FlowTaskAppTags {
  * visíveis só nos ecrãs principais. Os restantes ecrãs ocupam o espaço todo.
  */
 @Composable
-fun FlowTaskApp(navController: NavHostController = rememberNavController()) {
+fun FlowTaskApp(
+    navController: NavHostController = rememberNavController(),
+    authGateway: AuthGateway = LocalAuthGateway,
+) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
     val isTopLevel = TopLevelDestination.entries.any { currentDestination.isOn(it) }
@@ -74,6 +79,7 @@ fun FlowTaskApp(navController: NavHostController = rememberNavController()) {
     ) { innerPadding ->
         FlowTaskNavHost(
             navController = navController,
+            authGateway = authGateway,
             modifier = Modifier
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding),

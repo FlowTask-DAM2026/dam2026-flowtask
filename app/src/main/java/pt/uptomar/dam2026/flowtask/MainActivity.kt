@@ -12,9 +12,14 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val authGateway = (application as? FlowTaskApplication)?.container?.authRepository
         setContent {
             FlowTaskTheme {
-                FlowTaskApp()
+                if (authGateway != null) {
+                    FlowTaskApp(authGateway = authGateway)
+                } else {
+                    FlowTaskApp()
+                }
             }
         }
     }
