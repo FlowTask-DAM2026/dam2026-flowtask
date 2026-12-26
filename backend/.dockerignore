@@ -1,0 +1,7 @@
+# Só entra na imagem o que é preciso para compilar; o .env (segredos) nunca pode entrar.
+*
+!gradlew
+!gradle
+!build.gradle.kts
+!settings.gradle.kts
+!src/main

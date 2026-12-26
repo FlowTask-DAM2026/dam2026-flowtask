@@ -10,6 +10,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
@@ -27,6 +28,7 @@ import org.junit.runner.RunWith
 import pt.uptomar.dam2026.flowtask.R
 import pt.uptomar.dam2026.flowtask.ui.FlowTaskApp
 import pt.uptomar.dam2026.flowtask.ui.FlowTaskAppTags
+import pt.uptomar.dam2026.flowtask.ui.auth.AuthScreenTags
 import pt.uptomar.dam2026.flowtask.ui.theme.FlowTaskTheme
 
 /**
@@ -52,12 +54,12 @@ class NavigationTest {
     @Test
     fun appStartsOnLogin() {
         assertCurrentRoute(LoginRoute::class)
-        composeRule.onNodeWithText(text(R.string.login_placeholder)).assertIsDisplayed()
+        composeRule.onNodeWithText(text(R.string.login_subtitle)).assertIsDisplayed()
     }
 
     @Test
     fun loginOpensBoardsAndBackDoesNotReturnToLogin() {
-        click(R.string.login_submit)
+        submitValidLogin()
 
         assertCurrentRoute(BoardsRoute::class)
         composeRule.onNodeWithText(text(R.string.boards_title)).assertIsDisplayed()
@@ -78,6 +80,9 @@ class NavigationTest {
     @Test
     fun registeringOpensBoardsWithoutAuthScreensInTheBackStack() {
         click(R.string.login_go_to_register)
+        composeRule.onNodeWithTag(AuthScreenTags.EMAIL_FIELD).performTextInput("ana@example.pt")
+        composeRule.onNodeWithTag(AuthScreenTags.PASSWORD_FIELD).performTextInput("password123")
+        composeRule.onNodeWithTag(AuthScreenTags.CONFIRM_PASSWORD_FIELD).performTextInput("password123")
         click(R.string.register_submit)
 
         assertCurrentRoute(BoardsRoute::class)
@@ -86,7 +91,7 @@ class NavigationTest {
 
     @Test
     fun bottomBarSwitchesBetweenBoardsAndCalendarAndBackReturnsToBoards() {
-        click(R.string.login_submit)
+        submitValidLogin()
 
         composeRule.onNodeWithTag(FlowTaskAppTags.navItem(TopLevelDestination.CALENDAR)).performClick()
         assertCurrentRoute(CalendarRoute::class)
@@ -102,7 +107,7 @@ class NavigationTest {
 
     @Test
     fun boardOpensWithItsIdAndBackReturnsToBoards() {
-        click(R.string.login_submit)
+        submitValidLogin()
         click(R.string.boards_open_example)
 
         assertCurrentRoute(BoardRoute::class)
@@ -114,7 +119,7 @@ class NavigationTest {
 
     @Test
     fun micButtonOpensVoiceThenConfirmationAndHelp() {
-        click(R.string.login_submit)
+        submitValidLogin()
         composeRule.onNodeWithTag(FlowTaskAppTags.VOICE_BUTTON).performClick()
         assertCurrentRoute(VoiceRoute::class)
 
@@ -132,7 +137,7 @@ class NavigationTest {
 
     @Test
     fun micButtonIsAlsoAvailableOnCalendar() {
-        click(R.string.login_submit)
+        submitValidLogin()
         composeRule.onNodeWithTag(FlowTaskAppTags.navItem(TopLevelDestination.CALENDAR)).performClick()
 
         composeRule.onNodeWithTag(FlowTaskAppTags.VOICE_BUTTON).performClick()
@@ -151,13 +156,19 @@ class NavigationTest {
 
     @Test
     fun aboutIsReachableFromBoards() {
-        click(R.string.login_submit)
+        submitValidLogin()
         composeRule.onNodeWithContentDescription(text(R.string.action_about)).performClick()
 
         assertCurrentRoute(AboutRoute::class)
         composeRule.onNodeWithText(text(R.string.about_course)).assertIsDisplayed()
         Espresso.pressBack()
         assertCurrentRoute(BoardsRoute::class)
+    }
+
+    private fun submitValidLogin() {
+        composeRule.onNodeWithTag(AuthScreenTags.EMAIL_FIELD).performTextInput("ana@example.pt")
+        composeRule.onNodeWithTag(AuthScreenTags.PASSWORD_FIELD).performTextInput("password123")
+        click(R.string.login_submit)
     }
 
     private fun text(@StringRes id: Int): String = composeRule.activity.getString(id)

@@ -43,6 +43,12 @@ data class RefreshRequest(
     val refreshToken: String? = null,
 )
 
+/** Corpo de `POST /api/auth/google` (ADR-0007, issue #19). */
+data class GoogleLoginRequest(
+    @NotBlank(message = "O ID token da Google é obrigatório.")
+    val idToken: String? = null,
+)
+
 /** Dados públicos do utilizador autenticado devolvidos junto dos tokens. */
 data class AuthUserResponse(
     val id: Long,

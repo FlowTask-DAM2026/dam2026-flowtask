@@ -14,6 +14,7 @@ dam2026-flowtask/
 ├── app/          # app Android (Kotlin, Jetpack Compose), aberta pelo Android Studio a partir da raiz
 ├── backend/      # API REST em Spring Boot, com build Gradle próprio (ver backend/README.md)
 ├── docs/         # visão do produto e ADRs
+├── render.yaml   # deploy do backend no Render (ver backend/README.md)
 └── .github/      # template de pull request e workflows de testes
 ```
 

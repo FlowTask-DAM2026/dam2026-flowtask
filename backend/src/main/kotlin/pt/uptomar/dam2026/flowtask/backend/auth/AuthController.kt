@@ -31,6 +31,10 @@ class AuthController(private val authService: AuthService) {
     fun login(@Valid @RequestBody request: LoginRequest): AuthResponse =
         authService.login(request)
 
+    @PostMapping("/google")
+    fun loginWithGoogle(@Valid @RequestBody request: GoogleLoginRequest): AuthResponse =
+        authService.loginWithGoogle(request)
+
     @PostMapping("/refresh")
     fun refresh(@Valid @RequestBody request: RefreshRequest): AuthResponse =
         authService.refresh(request)
