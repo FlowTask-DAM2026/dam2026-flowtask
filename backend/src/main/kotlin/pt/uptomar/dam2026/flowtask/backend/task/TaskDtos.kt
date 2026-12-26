@@ -1,14 +1,15 @@
 package pt.uptomar.dam2026.flowtask.backend.task
 
 import jakarta.validation.constraints.NotBlank
+import jakarta.validation.constraints.NotNull
 import jakarta.validation.constraints.Size
 import java.time.Instant
 import java.time.LocalDate
 
-// DTOs da API de tarefas, separados da entidade [Task]. A API de tarefas (issue 1.5) acrescenta
-// as regras que dependem do pedido, como a data limite não poder estar no passado ao criar.
+// DTOs da API de tarefas, separados da entidade [Task]. A regra que só vale ao criar (a data
+// limite não pode estar no passado) está no [TaskService].
 
-/** Corpo do pedido para criar ou editar uma tarefa. */
+/** Corpo de `POST /api/boards/{boardId}/tasks` e `PUT /api/tasks/{id}`. */
 data class TaskRequest(
     @NotBlank(message = "O título é obrigatório.")
     @Size(max = 100, message = "O título tem no máximo 100 caracteres.")
@@ -17,13 +18,19 @@ data class TaskRequest(
     @Size(max = 1000, message = "A descrição tem no máximo 1000 caracteres.")
     val descricao: String? = null,
 
-    /** Média por omissão. */
+    /** Ao criar, Média por omissão; ao editar, sem valor mantém a prioridade atual. */
     val prioridade: Priority? = null,
 
-    /** A fazer por omissão. */
+    /** Ao criar, A fazer por omissão; ao editar, sem valor mantém a coluna atual. */
     val coluna: KanbanColumn? = null,
 
     val dataLimite: LocalDate? = null,
+)
+
+/** Corpo de `PATCH /api/tasks/{id}/coluna`. */
+data class TaskColumnRequest(
+    @NotNull(message = "A coluna é obrigatória.")
+    val coluna: KanbanColumn? = null,
 )
 
 /** Uma tarefa, tal como a API a devolve. */
