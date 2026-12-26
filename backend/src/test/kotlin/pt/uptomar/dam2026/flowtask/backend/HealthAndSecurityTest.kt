@@ -28,14 +28,16 @@ class HealthAndSecurityTest(@Autowired private val mockMvc: MockMvc) {
     @Test
     fun `other endpoints are refused without authentication`() {
         mockMvc.get("/api/boards").andExpect {
-            status { isForbidden() }
+            status { isUnauthorized() }
+            jsonPath("$.codigo") { value("NAO_AUTENTICADO") }
         }
     }
 
     @Test
     fun `other actuator endpoints are not exposed publicly`() {
         mockMvc.get("/actuator/env").andExpect {
-            status { isForbidden() }
+            status { isUnauthorized() }
+            jsonPath("$.codigo") { value("NAO_AUTENTICADO") }
         }
     }
 }
