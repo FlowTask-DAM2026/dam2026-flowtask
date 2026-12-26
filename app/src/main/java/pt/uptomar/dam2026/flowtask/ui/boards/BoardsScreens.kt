@@ -53,9 +53,7 @@ import pt.uptomar.dam2026.flowtask.di.appViewModelFactory
 import pt.uptomar.dam2026.flowtask.ui.components.FlowTaskEmptyState
 import pt.uptomar.dam2026.flowtask.ui.components.FlowTaskErrorState
 import pt.uptomar.dam2026.flowtask.ui.components.FlowTaskLoadingState
-import pt.uptomar.dam2026.flowtask.ui.components.FlowTaskScaffold
 import pt.uptomar.dam2026.flowtask.ui.components.OfflineCacheBanner
-import pt.uptomar.dam2026.flowtask.ui.components.PlaceholderContent
 import pt.uptomar.dam2026.flowtask.ui.theme.FlowTaskTheme
 
 /** Tags usadas pelos testes de UI do ecrã de lista de boards (issue #26). */
@@ -405,15 +403,22 @@ private fun BoardDeleteConfirmationDialog(
     )
 }
 
-/** Board Kanban com as colunas A fazer, Em curso e Concluído (implementado na issue #27). */
+/** Board Kanban com as colunas A fazer, Em curso e Concluído (issue #27). */
 @Composable
 fun BoardScreen(
     boardId: Long,
     onBack: () -> Unit,
+    boardGateway: BoardGateway = SampleBoardGateway,
+    taskGateway: pt.uptomar.dam2026.flowtask.data.repository.TaskGateway = pt.uptomar.dam2026.flowtask.data.repository.EmptyTaskGateway,
+    onBoardVisited: suspend (Long) -> Unit = {},
 ) {
-    FlowTaskScaffold(title = stringResource(R.string.board_title), onBack = onBack) { padding ->
-        PlaceholderContent(stringResource(R.string.board_placeholder, boardId), padding)
-    }
+    KanbanBoardScreen(
+        boardId = boardId,
+        onBack = onBack,
+        boardGateway = boardGateway,
+        taskGateway = taskGateway,
+        onBoardVisited = onBoardVisited,
+    )
 }
 
 @Preview(showBackground = true)

@@ -19,6 +19,8 @@ class MainActivity : ComponentActivity() {
                     FlowTaskApp(
                         authGateway = container.authRepository,
                         boardGateway = container.boardRepository,
+                        taskGateway = container.taskRepository,
+                        onBoardVisited = { id -> container.sessionStore.setLastUsedBoardId(id) },
                     )
                 } else {
                     FlowTaskApp()
