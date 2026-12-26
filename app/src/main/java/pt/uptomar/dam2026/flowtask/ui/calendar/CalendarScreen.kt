@@ -93,6 +93,8 @@ object CalendarScreenTags {
 fun CalendarScreen(
     eventGateway: EventGateway = EmptyEventGateway,
     initialDate: LocalDate = LocalDate.now(),
+    requestedDate: LocalDate? = null,
+    onRequestedDateConsumed: () -> Unit = {},
     onEventClick: (EventEntity) -> Unit = {},
     viewModel: CalendarViewModel = viewModel(
         factory = appViewModelFactory {
@@ -101,6 +103,13 @@ fun CalendarScreen(
     ),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    LaunchedEffect(requestedDate) {
+        if (requestedDate != null) {
+            viewModel.selectDate(requestedDate)
+            onRequestedDateConsumed()
+        }
+    }
 
     CalendarScreenContent(
         uiState = uiState,

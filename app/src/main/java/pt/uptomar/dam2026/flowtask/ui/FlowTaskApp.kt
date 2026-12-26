@@ -21,6 +21,8 @@ import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 import pt.uptomar.dam2026.flowtask.R
 import pt.uptomar.dam2026.flowtask.data.repository.BoardGateway
 import pt.uptomar.dam2026.flowtask.data.repository.EmptyEventGateway
@@ -55,6 +57,7 @@ fun FlowTaskApp(
     taskGateway: TaskGateway = EmptyTaskGateway,
     eventGateway: EventGateway = EmptyEventGateway,
     voiceGateway: VoiceGateway = EmptyVoiceGateway,
+    lastUsedBoardIdFlow: Flow<Long?> = flowOf(null),
     onBoardVisited: suspend (Long) -> Unit = {},
 ) {
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -97,6 +100,7 @@ fun FlowTaskApp(
             taskGateway = taskGateway,
             eventGateway = eventGateway,
             voiceGateway = voiceGateway,
+            lastUsedBoardIdFlow = lastUsedBoardIdFlow,
             onBoardVisited = onBoardVisited,
             modifier = Modifier
                 .padding(innerPadding)

@@ -31,8 +31,6 @@ import pt.uptomar.dam2026.flowtask.R
 import pt.uptomar.dam2026.flowtask.data.repository.EmptyVoiceGateway
 import pt.uptomar.dam2026.flowtask.data.repository.VoiceGateway
 import pt.uptomar.dam2026.flowtask.di.appViewModelFactory
-import pt.uptomar.dam2026.flowtask.ui.components.FlowTaskScaffold
-import pt.uptomar.dam2026.flowtask.ui.components.PlaceholderContent
 import pt.uptomar.dam2026.flowtask.ui.theme.FlowTaskTheme
 
 /** Tags usadas pelos testes de UI da transcrição de voz (issue #38). */
@@ -208,12 +206,35 @@ private fun VoiceUploadProgressRow(label: String) {
     }
 }
 
-/** Mostra o que foi entendido do comando, editável, antes de executar (implementado na issue #43). */
+/** Mostra o que foi entendido do comando, editável, antes de executar (ADR-0012, issue #43). */
 @Composable
-fun ConfirmationScreen(onBack: () -> Unit) {
-    FlowTaskScaffold(title = stringResource(R.string.confirmation_title), onBack = onBack) { padding ->
-        PlaceholderContent(stringResource(R.string.confirmation_placeholder), padding)
-    }
+fun ConfirmationScreen(
+    onBack: () -> Unit,
+    initialTranscript: String = "",
+    onRecordAgain: () -> Unit = onBack,
+    onCancel: () -> Unit = onBack,
+    onTaskCreated: (Long) -> Unit = {},
+    onEventCreated: (java.time.LocalDate) -> Unit = {},
+    boardGateway: pt.uptomar.dam2026.flowtask.data.repository.BoardGateway =
+        pt.uptomar.dam2026.flowtask.ui.boards.SampleBoardGateway,
+    taskGateway: pt.uptomar.dam2026.flowtask.data.repository.TaskGateway =
+        pt.uptomar.dam2026.flowtask.data.repository.EmptyTaskGateway,
+    eventGateway: pt.uptomar.dam2026.flowtask.data.repository.EventGateway =
+        pt.uptomar.dam2026.flowtask.data.repository.EmptyEventGateway,
+    lastUsedBoardIdFlow: kotlinx.coroutines.flow.Flow<Long?> = kotlinx.coroutines.flow.flowOf(null),
+) {
+    VoiceConfirmationScreen(
+        initialTranscript = initialTranscript,
+        onBack = onBack,
+        onRecordAgain = onRecordAgain,
+        onCancel = onCancel,
+        onTaskCreated = onTaskCreated,
+        onEventCreated = onEventCreated,
+        boardGateway = boardGateway,
+        taskGateway = taskGateway,
+        eventGateway = eventGateway,
+        lastUsedBoardIdFlow = lastUsedBoardIdFlow,
+    )
 }
 
 @Preview(showBackground = true)
