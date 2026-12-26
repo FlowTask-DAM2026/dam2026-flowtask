@@ -31,6 +31,10 @@ data class BoardDetailUiState(
     val movingTaskId: Long? = null,
     val isCreateSheetOpen: Boolean = false,
     val isSavingTask: Boolean = false,
+    val selectedTask: TaskEntity? = null,
+    val editingTask: TaskEntity? = null,
+    val deleteTaskDialog: TaskEntity? = null,
+    val isDeletingTask: Boolean = false,
 ) {
     fun tasksIn(column: KanbanColumn): List<TaskEntity> =
         tasks.filter { it.kanbanColumn == column }
@@ -75,8 +79,10 @@ class BoardDetailViewModel(
         scope.launch {
             taskGateway.observeTasks(boardId).collect { items ->
                 _uiState.update { state ->
+                    val refreshedSelected = state.selectedTask?.let { sel -> items.find { it.id == sel.id } }
                     state.copy(
                         tasks = items,
+                        selectedTask = refreshedSelected,
                         isInitialLoading = if (items.isNotEmpty()) false else state.isInitialLoading,
                         fullScreenError = if (items.isNotEmpty()) null else state.fullScreenError,
                     )
@@ -177,6 +183,95 @@ class BoardDetailViewModel(
                 is RepositoryResult.Error -> _uiState.update {
                     it.copy(
                         isSavingTask = false,
+                        isOffline = result.isOffline || it.isOffline,
+                        snackbarMessage = result.message,
+                    )
+                }
+            }
+        }
+    }
+
+    fun openTaskDetail(task: TaskEntity) {
+        _uiState.update { it.copy(selectedTask = task) }
+    }
+
+    fun dismissTaskDetail() {
+        _uiState.update { it.copy(selectedTask = null) }
+    }
+
+    fun startEditingSelectedTask() {
+        val task = _uiState.value.selectedTask ?: return
+        _uiState.update { it.copy(selectedTask = null, editingTask = task) }
+    }
+
+    fun dismissEditTask() {
+        if (_uiState.value.isSavingTask) return
+        _uiState.update { it.copy(editingTask = null) }
+    }
+
+    fun updateTask(values: TaskFormValues) {
+        val task = _uiState.value.editingTask ?: return
+        if (_uiState.value.isSavingTask) return
+        _uiState.update { it.copy(isSavingTask = true) }
+        scope.launch {
+            val result = taskGateway.updateTask(
+                taskId = task.id,
+                title = values.title,
+                description = values.description.takeIf { it.isNotBlank() },
+                priority = values.priority.toDomainPriority(),
+                column = values.column.toDomainColumn(),
+                dueDate = values.dueDate,
+            )
+            when (result) {
+                is RepositoryResult.Success -> _uiState.update {
+                    it.copy(
+                        isSavingTask = false,
+                        editingTask = null,
+                        selectedColumn = result.data.kanbanColumn,
+                        isOffline = false,
+                    )
+                }
+
+                is RepositoryResult.Error -> _uiState.update {
+                    it.copy(
+                        isSavingTask = false,
+                        isOffline = result.isOffline || it.isOffline,
+                        snackbarMessage = result.message,
+                    )
+                }
+            }
+        }
+    }
+
+    fun requestDeleteSelectedTask() {
+        val task = _uiState.value.selectedTask ?: return
+        _uiState.update { it.copy(deleteTaskDialog = task) }
+    }
+
+    fun dismissDeleteTask() {
+        if (_uiState.value.isDeletingTask) return
+        _uiState.update { it.copy(deleteTaskDialog = null) }
+    }
+
+    fun confirmDeleteTask() {
+        val task = _uiState.value.deleteTaskDialog ?: return
+        if (_uiState.value.isDeletingTask) return
+        _uiState.update { it.copy(isDeletingTask = true) }
+        scope.launch {
+            when (val result = taskGateway.deleteTask(task.id)) {
+                is RepositoryResult.Success -> _uiState.update {
+                    it.copy(
+                        isDeletingTask = false,
+                        deleteTaskDialog = null,
+                        selectedTask = null,
+                        isOffline = false,
+                    )
+                }
+
+                is RepositoryResult.Error -> _uiState.update {
+                    it.copy(
+                        isDeletingTask = false,
+                        deleteTaskDialog = null,
                         isOffline = result.isOffline || it.isOffline,
                         snackbarMessage = result.message,
                     )

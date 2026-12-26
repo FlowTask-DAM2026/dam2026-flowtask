@@ -11,16 +11,20 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -59,9 +63,13 @@ import pt.uptomar.dam2026.flowtask.ui.components.FlowTaskErrorState
 import pt.uptomar.dam2026.flowtask.ui.components.FlowTaskLoadingState
 import pt.uptomar.dam2026.flowtask.ui.components.OfflineCacheBanner
 
-/** Tags usadas pelos testes de UI do ecrã do board Kanban (issue #27). */
+/** Tags usadas pelos testes de UI do ecrã do board Kanban e do detalhe da tarefa (issues #27 e #29). */
 object KanbanBoardTags {
     const val NEW_TASK_FAB = "kanban_new_task_fab"
+    const val DETAIL_EDIT_BUTTON = "task_detail_edit_button"
+    const val DETAIL_DELETE_BUTTON = "task_detail_delete_button"
+    const val DELETE_CONFIRM_BUTTON = "task_delete_confirm_button"
+    const val DELETE_CANCEL_BUTTON = "task_delete_cancel_button"
     fun columnTab(column: KanbanColumn) = "kanban_tab_${column.name.lowercase()}"
     fun taskCard(taskId: Long) = "kanban_task_$taskId"
     fun moveButton(taskId: Long) = "kanban_move_$taskId"
@@ -100,10 +108,20 @@ fun KanbanBoardScreen(
         onSelectColumn = viewModel::selectColumn,
         onRefresh = viewModel::refresh,
         onMoveTask = viewModel::moveTask,
-        onTaskClick = onTaskClick,
+        onTaskClick = { task ->
+            viewModel.openTaskDetail(task)
+            onTaskClick(task)
+        },
         onOpenCreateTask = viewModel::openCreateTask,
         onDismissCreateTask = viewModel::dismissCreateTask,
         onCreateTask = viewModel::createTask,
+        onDismissTaskDetail = viewModel::dismissTaskDetail,
+        onEditSelectedTask = viewModel::startEditingSelectedTask,
+        onDismissEditTask = viewModel::dismissEditTask,
+        onUpdateTask = viewModel::updateTask,
+        onRequestDeleteSelectedTask = viewModel::requestDeleteSelectedTask,
+        onDismissDeleteTask = viewModel::dismissDeleteTask,
+        onConfirmDeleteTask = viewModel::confirmDeleteTask,
         onSnackbarDismissed = viewModel::onSnackbarDismissed,
     )
 }
@@ -121,6 +139,13 @@ fun KanbanBoardScreenContent(
     onDismissCreateTask: () -> Unit,
     onCreateTask: (TaskFormValues) -> Unit,
     onSnackbarDismissed: () -> Unit,
+    onDismissTaskDetail: () -> Unit = {},
+    onEditSelectedTask: () -> Unit = {},
+    onDismissEditTask: () -> Unit = {},
+    onUpdateTask: (TaskFormValues) -> Unit = {},
+    onRequestDeleteSelectedTask: () -> Unit = {},
+    onDismissDeleteTask: () -> Unit = {},
+    onConfirmDeleteTask: () -> Unit = {},
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     val dateFormatter = remember { DateTimeFormatter.ofPattern("dd/MM/yyyy") }
@@ -284,6 +309,156 @@ fun KanbanBoardScreenContent(
                     isSaving = uiState.isSavingTask,
                     onSubmit = onCreateTask,
                 )
+            }
+        }
+    }
+
+    uiState.selectedTask?.let { task ->
+        ModalBottomSheet(
+            onDismissRequest = onDismissTaskDetail,
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        ) {
+            TaskDetailSheetContent(
+                task = task,
+                dateFormatter = dateFormatter,
+                onEdit = onEditSelectedTask,
+                onDelete = onRequestDeleteSelectedTask,
+            )
+        }
+    }
+
+    uiState.editingTask?.let { task ->
+        val boardOptions = uiState.availableBoards.ifEmpty {
+            listOf(BoardOption(id = task.boardId, name = uiState.boardName ?: stringResource(R.string.board_title)))
+        }
+        ModalBottomSheet(
+            onDismissRequest = onDismissEditTask,
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
+                    .padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.task_detail_edit_title),
+                    style = MaterialTheme.typography.titleLarge,
+                )
+                TaskForm(
+                    boards = boardOptions,
+                    initialValues = TaskFormValues(
+                        boardId = task.boardId,
+                        title = task.title,
+                        description = task.description.orEmpty(),
+                        priority = task.priority.toFormPriority(),
+                        column = task.kanbanColumn.toFormColumn(),
+                        dueDate = task.dueDate,
+                    ),
+                    isEditing = true,
+                    isSaving = uiState.isSavingTask,
+                    onSubmit = onUpdateTask,
+                )
+            }
+        }
+    }
+
+    uiState.deleteTaskDialog?.let { task ->
+        AlertDialog(
+            onDismissRequest = { if (!uiState.isDeletingTask) onDismissDeleteTask() },
+            title = { Text(stringResource(R.string.task_delete_title)) },
+            text = { Text(stringResource(R.string.task_delete_message, task.title)) },
+            confirmButton = {
+                TextButton(
+                    onClick = onConfirmDeleteTask,
+                    enabled = !uiState.isDeletingTask,
+                    modifier = Modifier.testTag(KanbanBoardTags.DELETE_CONFIRM_BUTTON),
+                ) {
+                    Text(stringResource(R.string.task_delete_confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = onDismissDeleteTask,
+                    enabled = !uiState.isDeletingTask,
+                    modifier = Modifier.testTag(KanbanBoardTags.DELETE_CANCEL_BUTTON),
+                ) {
+                    Text(stringResource(R.string.task_delete_cancel))
+                }
+            },
+        )
+    }
+}
+
+@Composable
+private fun TaskDetailSheetContent(
+    task: TaskEntity,
+    dateFormatter: DateTimeFormatter,
+    onEdit: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .padding(bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.task_detail_title),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            text = task.title,
+            style = MaterialTheme.typography.headlineSmall,
+        )
+        HorizontalDivider()
+        Text(
+            text = "${stringResource(R.string.task_detail_column_label)}: ${stringResource(task.kanbanColumn.labelRes())}",
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        Text(
+            text = "${stringResource(R.string.task_detail_priority_label)}: ${stringResource(task.priority.labelRes())}",
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        Text(
+            text = "${stringResource(R.string.task_detail_due_date_label)}: ${
+                task.dueDate?.format(dateFormatter) ?: stringResource(R.string.task_detail_due_date_none)
+            }",
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        Text(
+            text = stringResource(R.string.task_detail_description_label),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            text = task.description?.takeIf { it.isNotBlank() }
+                ?: stringResource(R.string.task_detail_description_none),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Button(
+                onClick = onEdit,
+                modifier = Modifier
+                    .weight(1f)
+                    .testTag(KanbanBoardTags.DETAIL_EDIT_BUTTON),
+            ) {
+                Text(stringResource(R.string.task_detail_action_edit))
+            }
+            OutlinedButton(
+                onClick = onDelete,
+                modifier = Modifier
+                    .weight(1f)
+                    .testTag(KanbanBoardTags.DETAIL_DELETE_BUTTON),
+            ) {
+                Text(stringResource(R.string.task_detail_action_delete))
             }
         }
     }
