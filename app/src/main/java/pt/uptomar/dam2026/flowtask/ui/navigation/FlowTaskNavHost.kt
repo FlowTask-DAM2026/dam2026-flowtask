@@ -9,7 +9,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import kotlinx.coroutines.launch
 import pt.uptomar.dam2026.flowtask.data.repository.BoardGateway
+import pt.uptomar.dam2026.flowtask.data.repository.EmptyEventGateway
 import pt.uptomar.dam2026.flowtask.data.repository.EmptyTaskGateway
+import pt.uptomar.dam2026.flowtask.data.repository.EventGateway
 import pt.uptomar.dam2026.flowtask.data.repository.TaskGateway
 import pt.uptomar.dam2026.flowtask.ui.about.AboutScreen
 import pt.uptomar.dam2026.flowtask.ui.auth.AuthGateway
@@ -37,6 +39,7 @@ fun FlowTaskNavHost(
     authGateway: AuthGateway = LocalAuthGateway,
     boardGateway: BoardGateway = SampleBoardGateway,
     taskGateway: TaskGateway = EmptyTaskGateway,
+    eventGateway: EventGateway = EmptyEventGateway,
     onBoardVisited: suspend (Long) -> Unit = {},
 ) {
     val goBack: () -> Unit = { navController.navigateUp() }
@@ -85,7 +88,7 @@ fun FlowTaskNavHost(
             )
         }
         composable<CalendarRoute> {
-            CalendarScreen()
+            CalendarScreen(eventGateway = eventGateway)
         }
         composable<VoiceRoute> {
             VoiceScreen(

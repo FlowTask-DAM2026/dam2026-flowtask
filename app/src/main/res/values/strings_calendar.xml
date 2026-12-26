@@ -1,0 +1,17 @@
+<resources>
+    <string name="calendar_action_today">Hoje</string>
+    <string name="calendar_action_new_event">Novo evento</string>
+    <string name="calendar_create_event_title">Novo evento</string>
+    <string name="calendar_previous_month">Mês anterior</string>
+    <string name="calendar_next_month">Mês seguinte</string>
+    <string name="calendar_empty_day_title">Sem eventos neste dia</string>
+    <string name="calendar_empty_day_description">Cria um evento para este dia ou seleciona outra data no calendário.</string>
+    <string name="calendar_time_range">%1$s – %2$s</string>
+    <string name="calendar_day_mon">Seg</string>
+    <string name="calendar_day_tue">Ter</string>
+    <string name="calendar_day_wed">Qua</string>
+    <string name="calendar_day_thu">Qui</string>
+    <string name="calendar_day_fri">Sex</string>
+    <string name="calendar_day_sat">Sáb</string>
+    <string name="calendar_day_sun">Dom</string>
+</resources>

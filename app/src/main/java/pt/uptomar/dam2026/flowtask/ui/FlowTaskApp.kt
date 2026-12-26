@@ -23,7 +23,9 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import pt.uptomar.dam2026.flowtask.R
 import pt.uptomar.dam2026.flowtask.data.repository.BoardGateway
+import pt.uptomar.dam2026.flowtask.data.repository.EmptyEventGateway
 import pt.uptomar.dam2026.flowtask.data.repository.EmptyTaskGateway
+import pt.uptomar.dam2026.flowtask.data.repository.EventGateway
 import pt.uptomar.dam2026.flowtask.data.repository.TaskGateway
 import pt.uptomar.dam2026.flowtask.ui.auth.AuthGateway
 import pt.uptomar.dam2026.flowtask.ui.auth.LocalAuthGateway
@@ -49,6 +51,7 @@ fun FlowTaskApp(
     authGateway: AuthGateway = LocalAuthGateway,
     boardGateway: BoardGateway = SampleBoardGateway,
     taskGateway: TaskGateway = EmptyTaskGateway,
+    eventGateway: EventGateway = EmptyEventGateway,
     onBoardVisited: suspend (Long) -> Unit = {},
 ) {
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -89,6 +92,7 @@ fun FlowTaskApp(
             authGateway = authGateway,
             boardGateway = boardGateway,
             taskGateway = taskGateway,
+            eventGateway = eventGateway,
             onBoardVisited = onBoardVisited,
             modifier = Modifier
                 .padding(innerPadding)
