@@ -1,0 +1,28 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="pt">
+    <!-- Formulário reutilizável de tarefa (ADR-0010, ADR-0012, issue #28) -->
+    <string name="task_form_board_label">Board</string>
+    <string name="task_form_board_select">Escolher board</string>
+    <string name="task_form_title_label">Título</string>
+    <string name="task_form_description_label">Descrição (opcional)</string>
+    <string name="task_form_priority_label">Prioridade</string>
+    <string name="task_form_priority_low">Baixa</string>
+    <string name="task_form_priority_medium">Média</string>
+    <string name="task_form_priority_high">Alta</string>
+    <string name="task_form_column_label">Coluna</string>
+    <string name="task_form_column_todo">A fazer</string>
+    <string name="task_form_column_in_progress">Em curso</string>
+    <string name="task_form_column_done">Concluído</string>
+    <string name="task_form_due_date_label">Data limite (opcional)</string>
+    <string name="task_form_due_date_empty">Sem data limite</string>
+    <string name="task_form_due_date_pick">Escolher data</string>
+    <string name="task_form_due_date_clear">Limpar data</string>
+    <string name="task_form_date_confirm">Confirmar</string>
+    <string name="task_form_date_cancel">Cancelar</string>
+    <string name="task_form_save_create">Criar tarefa</string>
+    <string name="task_form_save_edit">Guardar alterações</string>
+    <string name="task_form_error_board_required">Escolhe um board para a tarefa.</string>
+    <string name="task_form_error_title_required">O título é obrigatório.</string>
+    <string name="task_form_error_title_too_long">O título tem no máximo 100 caracteres.</string>
+    <string name="task_form_error_description_too_long">A descrição tem no máximo 1000 caracteres.</string>
+    <string name="task_form_error_due_date_past">A data limite não pode estar no passado ao criar a tarefa.</string>
+</resources>

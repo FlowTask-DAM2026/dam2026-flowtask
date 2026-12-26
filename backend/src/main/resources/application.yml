@@ -16,6 +16,10 @@ spring:
     hibernate:
       ddl-auto: validate
     open-in-view: false
+  flyway:
+    # Os dados de exemplo só existem no perfil demo. "repeatable:missing" deixa arrancar sem esse
+    # perfil numa base de dados onde já foram aplicados; "*:future" é o valor por omissão.
+    ignore-migration-patterns: "*:future,repeatable:missing"
   docker:
     compose:
       # Só o perfil local usa o compose.yaml (application-local.yml).
@@ -24,6 +28,9 @@ spring:
 server:
   # O Render indica a porta na variável PORT.
   port: ${PORT:8080}
+  # O Render recebe os pedidos em HTTPS e passa-os ao backend em HTTP, com o endereço original nos
+  # cabeçalhos X-Forwarded-*. Sem isto, o cabeçalho Location das respostas 201 sairia com http://.
+  forward-headers-strategy: framework
 
 management:
   endpoints:
