@@ -33,3 +33,15 @@ class NotFoundException(message: String) : ApiException(HttpStatus.NOT_FOUND, Er
 
 /** 409: a operação entra em conflito com dados existentes, como um nome de board repetido. */
 class ConflictException(message: String) : ApiException(HttpStatus.CONFLICT, ErrorCode.CONFLITO, message)
+
+/** 413: o ficheiro enviado excede o tamanho máximo aceite pelo endpoint. */
+class PayloadTooLargeException(message: String) :
+    ApiException(HttpStatus.valueOf(413), ErrorCode.PEDIDO_INVALIDO, message)
+
+/** 429: limite de pedidos atingido num serviço externo (ex.: quota da Groq, ADR-0005). */
+class TooManyRequestsException(message: String) :
+    ApiException(HttpStatus.TOO_MANY_REQUESTS, ErrorCode.LIMITE_ATINGIDO, message)
+
+/** 502: falha ou indisponibilidade ao contactar um serviço externo (ex.: Groq, ADR-0005). */
+class BadGatewayException(message: String) :
+    ApiException(HttpStatus.BAD_GATEWAY, ErrorCode.SERVICO_INDISPONIVEL, message)

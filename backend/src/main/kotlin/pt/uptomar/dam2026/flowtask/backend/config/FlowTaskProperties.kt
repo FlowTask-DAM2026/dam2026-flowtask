@@ -22,6 +22,7 @@ data class FlowTaskProperties(
     data class Groq(
         val apiKey: String = "",
         val model: String = "whisper-large-v3-turbo",
+        val baseUrl: String = "https://api.groq.com/openai/v1",
     )
 
     /** Validação dos ID tokens do login com Google (ADR-0007). */

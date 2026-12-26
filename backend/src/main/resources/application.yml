@@ -24,6 +24,11 @@ spring:
     compose:
       # Só o perfil local usa o compose.yaml (application-local.yml).
       enabled: false
+  servlet:
+    multipart:
+      # Permite receber ficheiros acima de 5 MB para o VoiceService devolver erro claro da API.
+      max-file-size: 6MB
+      max-request-size: 6MB
 
 server:
   # O Render indica a porta na variável PORT.
@@ -45,6 +50,7 @@ flowtask:
     secret: ${JWT_SECRET:}
   groq:
     api-key: ${GROQ_API_KEY:}
-    model: whisper-large-v3-turbo
+    model: ${GROQ_MODEL:whisper-large-v3-turbo}
+    base-url: ${GROQ_BASE_URL:https://api.groq.com/openai/v1}
   google:
     client-id: ${GOOGLE_CLIENT_ID:}
