@@ -52,4 +52,12 @@ class PortugueseDateTimeParserTest {
         assertEquals(LocalTime.of(12, 0), PortugueseDateTimeParser.parseTime("meio-dia"))
         assertNull(PortugueseDateTimeParser.parseTime("sem hora válida"))
     }
+
+    @Test
+    fun `parses 12 at night as midnight and 12 in the afternoon as noon`() {
+        assertEquals(LocalTime.of(0, 0), PortugueseDateTimeParser.parseTime("às 12 da noite"))
+        assertEquals(LocalTime.of(0, 30), PortugueseDateTimeParser.parseTime("12h30 da noite"))
+        assertEquals(LocalTime.of(12, 0), PortugueseDateTimeParser.parseTime("às 12 da tarde"))
+        assertEquals(LocalTime.of(0, 0), PortugueseDateTimeParser.parseTime("meia-noite"))
+    }
 }
