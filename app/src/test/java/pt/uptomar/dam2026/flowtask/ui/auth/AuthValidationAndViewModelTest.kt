@@ -130,6 +130,8 @@ class AuthValidationAndViewModelTest {
             return loginHandler(email, password)
         }
 
+        override suspend fun loginWithGoogle(idToken: String): AuthSubmitResult = AuthSubmitResult.Success
+
         override suspend fun register(email: String, password: String): AuthSubmitResult {
             registerCalls++
             lastEmail = email

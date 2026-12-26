@@ -1,0 +1,11 @@
+<resources>
+    <!-- Web Client ID (Google Cloud Console) para o Credential Manager (ADR-0007, issue #23).
+         Mantido vazio em Git; preencher apenas na configuração local/CI após a issue #18. -->
+    <string name="google_web_client_id" translatable="false"></string>
+
+    <string name="login_google_button">Entrar com Google</string>
+    <string name="login_google_divider">ou</string>
+    <string name="login_google_not_configured">O início de sessão com Google ainda não está configurado.</string>
+    <string name="login_google_no_account">Não existe nenhuma conta Google configurada neste dispositivo.</string>
+    <string name="login_google_failed">Não foi possível entrar com Google. Tenta novamente.</string>
+</resources>

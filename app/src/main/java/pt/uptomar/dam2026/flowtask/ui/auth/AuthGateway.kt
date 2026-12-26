@@ -30,6 +30,8 @@ interface AuthGateway {
 
     suspend fun login(email: String, password: String): AuthSubmitResult
 
+    suspend fun loginWithGoogle(idToken: String): AuthSubmitResult
+
     suspend fun register(email: String, password: String): AuthSubmitResult
 }
 
@@ -38,6 +40,8 @@ object LocalAuthGateway : AuthGateway {
     override val isAuthenticated: Flow<Boolean> = flowOf(false)
 
     override suspend fun login(email: String, password: String): AuthSubmitResult = AuthSubmitResult.Success
+
+    override suspend fun loginWithGoogle(idToken: String): AuthSubmitResult = AuthSubmitResult.Success
 
     override suspend fun register(email: String, password: String): AuthSubmitResult = AuthSubmitResult.Success
 }
