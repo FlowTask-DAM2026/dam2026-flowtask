@@ -27,6 +27,10 @@ data class CalendarUiState(
     val snackbarMessage: String? = null,
     val isCreateSheetOpen: Boolean = false,
     val isSavingEvent: Boolean = false,
+    val selectedEvent: EventEntity? = null,
+    val editingEvent: EventEntity? = null,
+    val deleteEventDialog: EventEntity? = null,
+    val isDeletingEvent: Boolean = false,
 ) {
     val datesWithEvents: Set<LocalDate>
         get() = eventsInMonth.mapTo(mutableSetOf()) { it.date }
@@ -72,7 +76,10 @@ class CalendarViewModel(
                     gateway.observeEventsInRange(month.atDay(1), month.atEndOfMonth())
                 }
                 .collect { events ->
-                    _uiState.update { it.copy(eventsInMonth = events) }
+                    _uiState.update { state ->
+                        val refreshedSelected = state.selectedEvent?.let { sel -> events.find { it.id == sel.id } }
+                        state.copy(eventsInMonth = events, selectedEvent = refreshedSelected)
+                    }
                 }
         }
         if (refreshOnInit) {
@@ -171,6 +178,107 @@ class CalendarViewModel(
                 is RepositoryResult.Error -> _uiState.update {
                     it.copy(
                         isSavingEvent = false,
+                        isOffline = result.isOffline || it.isOffline,
+                        snackbarMessage = result.message,
+                    )
+                }
+            }
+        }
+    }
+
+    fun openEventDetail(event: EventEntity) {
+        _uiState.update { it.copy(selectedEvent = event) }
+    }
+
+    fun dismissEventDetail() {
+        _uiState.update { it.copy(selectedEvent = null) }
+    }
+
+    fun startEditingSelectedEvent() {
+        val event = _uiState.value.selectedEvent ?: return
+        _uiState.update { it.copy(selectedEvent = null, editingEvent = event) }
+    }
+
+    fun dismissEditEvent() {
+        if (_uiState.value.isSavingEvent) return
+        _uiState.update { it.copy(editingEvent = null) }
+    }
+
+    fun updateEvent(values: EventFormValues) {
+        val event = _uiState.value.editingEvent ?: return
+        if (_uiState.value.isSavingEvent) return
+        val date = values.date ?: return
+        val startTime = values.startTime ?: return
+        _uiState.update { it.copy(isSavingEvent = true) }
+
+        scope.launch {
+            val result = gateway.updateEvent(
+                eventId = event.id,
+                title = values.title,
+                date = date,
+                startTime = startTime,
+                endTime = values.endTime,
+                location = values.location.takeIf { it.isNotBlank() },
+                description = values.description.takeIf { it.isNotBlank() },
+            )
+            when (result) {
+                is RepositoryResult.Success -> {
+                    val updatedMonth = YearMonth.from(result.data.date)
+                    val monthChanged = updatedMonth != _uiState.value.visibleMonth
+                    _uiState.update {
+                        it.copy(
+                            isSavingEvent = false,
+                            editingEvent = null,
+                            selectedDate = result.data.date,
+                            visibleMonth = updatedMonth,
+                            isOffline = false,
+                        )
+                    }
+                    if (monthChanged) {
+                        visibleMonthFlow.value = updatedMonth
+                    }
+                }
+
+                is RepositoryResult.Error -> _uiState.update {
+                    it.copy(
+                        isSavingEvent = false,
+                        isOffline = result.isOffline || it.isOffline,
+                        snackbarMessage = result.message,
+                    )
+                }
+            }
+        }
+    }
+
+    fun requestDeleteSelectedEvent() {
+        val event = _uiState.value.selectedEvent ?: return
+        _uiState.update { it.copy(deleteEventDialog = event) }
+    }
+
+    fun dismissDeleteEvent() {
+        if (_uiState.value.isDeletingEvent) return
+        _uiState.update { it.copy(deleteEventDialog = null) }
+    }
+
+    fun confirmDeleteEvent() {
+        val event = _uiState.value.deleteEventDialog ?: return
+        if (_uiState.value.isDeletingEvent) return
+        _uiState.update { it.copy(isDeletingEvent = true) }
+        scope.launch {
+            when (val result = gateway.deleteEvent(event.id)) {
+                is RepositoryResult.Success -> _uiState.update {
+                    it.copy(
+                        isDeletingEvent = false,
+                        deleteEventDialog = null,
+                        selectedEvent = null,
+                        isOffline = false,
+                    )
+                }
+
+                is RepositoryResult.Error -> _uiState.update {
+                    it.copy(
+                        isDeletingEvent = false,
+                        deleteEventDialog = null,
                         isOffline = result.isOffline || it.isOffline,
                         snackbarMessage = result.message,
                     )

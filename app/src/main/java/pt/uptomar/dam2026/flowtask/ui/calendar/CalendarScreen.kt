@@ -18,10 +18,14 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -61,13 +65,17 @@ import pt.uptomar.dam2026.flowtask.ui.components.FlowTaskEmptyState
 import pt.uptomar.dam2026.flowtask.ui.components.OfflineCacheBanner
 import pt.uptomar.dam2026.flowtask.ui.theme.FlowTaskTheme
 
-/** Tags usadas pelos testes de UI do ecrã de calendário (issue #31). */
+/** Tags usadas pelos testes de UI do ecrã de calendário e do detalhe de evento (issues #31 e #33). */
 object CalendarScreenTags {
     const val NEW_EVENT_BUTTON = "calendar_new_event_button"
     const val PREVIOUS_MONTH_BUTTON = "calendar_prev_month"
     const val NEXT_MONTH_BUTTON = "calendar_next_month"
     const val TODAY_BUTTON = "calendar_today_button"
     const val MONTH_LABEL = "calendar_month_label"
+    const val DETAIL_EDIT_BUTTON = "event_detail_edit_button"
+    const val DETAIL_DELETE_BUTTON = "event_detail_delete_button"
+    const val DELETE_CONFIRM_BUTTON = "event_delete_confirm_button"
+    const val DELETE_CANCEL_BUTTON = "event_delete_cancel_button"
     fun dayCell(date: LocalDate) = "calendar_day_$date"
     fun dayMarker(date: LocalDate) = "calendar_marker_$date"
     fun eventCard(eventId: Long) = "calendar_event_$eventId"
@@ -104,7 +112,17 @@ fun CalendarScreen(
         onOpenCreateEvent = viewModel::openCreateEvent,
         onDismissCreateEvent = viewModel::dismissCreateEvent,
         onCreateEvent = viewModel::createEvent,
-        onEventClick = onEventClick,
+        onEventClick = { event ->
+            viewModel.openEventDetail(event)
+            onEventClick(event)
+        },
+        onDismissEventDetail = viewModel::dismissEventDetail,
+        onEditSelectedEvent = viewModel::startEditingSelectedEvent,
+        onDismissEditEvent = viewModel::dismissEditEvent,
+        onUpdateEvent = viewModel::updateEvent,
+        onRequestDeleteSelectedEvent = viewModel::requestDeleteSelectedEvent,
+        onDismissDeleteEvent = viewModel::dismissDeleteEvent,
+        onConfirmDeleteEvent = viewModel::confirmDeleteEvent,
         onSnackbarDismissed = viewModel::onSnackbarDismissed,
     )
 }
@@ -123,6 +141,13 @@ fun CalendarScreenContent(
     onCreateEvent: (EventFormValues) -> Unit,
     onEventClick: (EventEntity) -> Unit,
     onSnackbarDismissed: () -> Unit,
+    onDismissEventDetail: () -> Unit = {},
+    onEditSelectedEvent: () -> Unit = {},
+    onDismissEditEvent: () -> Unit = {},
+    onUpdateEvent: (EventFormValues) -> Unit = {},
+    onRequestDeleteSelectedEvent: () -> Unit = {},
+    onDismissDeleteEvent: () -> Unit = {},
+    onConfirmDeleteEvent: () -> Unit = {},
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     val portugueseLocale = remember { Locale.forLanguageTag("pt-PT") }
@@ -242,6 +267,162 @@ fun CalendarScreenContent(
                     isSaving = uiState.isSavingEvent,
                     onSubmit = onCreateEvent,
                 )
+            }
+        }
+    }
+
+    val detailDateFormatter = remember { DateTimeFormatter.ofPattern("dd/MM/yyyy") }
+
+    uiState.selectedEvent?.let { event ->
+        ModalBottomSheet(
+            onDismissRequest = onDismissEventDetail,
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        ) {
+            EventDetailSheetContent(
+                event = event,
+                dateFormatter = detailDateFormatter,
+                timeFormatter = timeFormatter,
+                onEdit = onEditSelectedEvent,
+                onDelete = onRequestDeleteSelectedEvent,
+            )
+        }
+    }
+
+    uiState.editingEvent?.let { event ->
+        ModalBottomSheet(
+            onDismissRequest = onDismissEditEvent,
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
+                    .padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.event_detail_edit_title),
+                    style = MaterialTheme.typography.titleLarge,
+                )
+                EventForm(
+                    initialValues = EventFormValues(
+                        title = event.title,
+                        date = event.date,
+                        startTime = event.startTime,
+                        endTime = event.endTime,
+                        location = event.location.orEmpty(),
+                        description = event.description.orEmpty(),
+                    ),
+                    isEditing = true,
+                    isSaving = uiState.isSavingEvent,
+                    onSubmit = onUpdateEvent,
+                )
+            }
+        }
+    }
+
+    uiState.deleteEventDialog?.let { event ->
+        AlertDialog(
+            onDismissRequest = { if (!uiState.isDeletingEvent) onDismissDeleteEvent() },
+            title = { Text(stringResource(R.string.event_delete_title)) },
+            text = { Text(stringResource(R.string.event_delete_message, event.title)) },
+            confirmButton = {
+                TextButton(
+                    onClick = onConfirmDeleteEvent,
+                    enabled = !uiState.isDeletingEvent,
+                    modifier = Modifier.testTag(CalendarScreenTags.DELETE_CONFIRM_BUTTON),
+                ) {
+                    Text(stringResource(R.string.event_delete_confirm))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = onDismissDeleteEvent,
+                    enabled = !uiState.isDeletingEvent,
+                    modifier = Modifier.testTag(CalendarScreenTags.DELETE_CANCEL_BUTTON),
+                ) {
+                    Text(stringResource(R.string.event_delete_cancel))
+                }
+            },
+        )
+    }
+}
+
+@Composable
+private fun EventDetailSheetContent(
+    event: EventEntity,
+    dateFormatter: DateTimeFormatter,
+    timeFormatter: DateTimeFormatter,
+    onEdit: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .padding(bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.event_detail_title),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            text = event.title,
+            style = MaterialTheme.typography.headlineSmall,
+        )
+        HorizontalDivider()
+        Text(
+            text = "${stringResource(R.string.event_detail_date_label)}: ${event.date.format(dateFormatter)}",
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        Text(
+            text = "${stringResource(R.string.event_detail_time_label)}: ${
+                stringResource(
+                    R.string.calendar_time_range,
+                    event.startTime.format(timeFormatter),
+                    event.endTime.format(timeFormatter),
+                )
+            }",
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        Text(
+            text = "${stringResource(R.string.event_detail_location_label)}: ${
+                event.location?.takeIf { it.isNotBlank() } ?: stringResource(R.string.event_detail_location_none)
+            }",
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        Text(
+            text = stringResource(R.string.event_detail_description_label),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            text = event.description?.takeIf { it.isNotBlank() }
+                ?: stringResource(R.string.event_detail_description_none),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Button(
+                onClick = onEdit,
+                modifier = Modifier
+                    .weight(1f)
+                    .testTag(CalendarScreenTags.DETAIL_EDIT_BUTTON),
+            ) {
+                Text(stringResource(R.string.event_detail_action_edit))
+            }
+            OutlinedButton(
+                onClick = onDelete,
+                modifier = Modifier
+                    .weight(1f)
+                    .testTag(CalendarScreenTags.DETAIL_DELETE_BUTTON),
+            ) {
+                Text(stringResource(R.string.event_detail_action_delete))
             }
         }
     }
