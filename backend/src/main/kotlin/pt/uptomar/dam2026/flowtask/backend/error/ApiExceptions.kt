@@ -14,6 +14,10 @@ open class ApiException(
     val campos: Map<String, String> = emptyMap(),
 ) : RuntimeException(message)
 
+/** 401: credenciais incorretas ou token expirado/revogado. */
+class UnauthorizedException(message: String) :
+    ApiException(HttpStatus.UNAUTHORIZED, ErrorCode.NAO_AUTENTICADO, message)
+
 /**
  * 400: um campo não cumpre uma regra que as anotações do Bean Validation não exprimem, por exemplo
  * por só valer ao criar. A resposta é igual à de um campo recusado pelo `@Valid`.

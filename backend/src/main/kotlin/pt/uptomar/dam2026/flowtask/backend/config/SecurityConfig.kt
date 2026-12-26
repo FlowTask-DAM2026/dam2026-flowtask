@@ -23,6 +23,7 @@ class SecurityConfig {
             .sessionManagement { it.sessionCreationPolicy(SessionCreationPolicy.STATELESS) }
             .authorizeHttpRequests {
                 it.requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
+                it.requestMatchers("/api/auth/**").permitAll()
                 it.anyRequest().authenticated()
             }
             .build()
