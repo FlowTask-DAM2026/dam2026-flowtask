@@ -1,10 +1,18 @@
 package pt.uptomar.dam2026.flowtask.data.local
 
+import androidx.room.ColumnInfo
 import androidx.room.Dao
+import androidx.room.Embedded
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
+
+/** Projeção de leitura de um board acompanhado do número de tarefas em cache (issues #25 e #26). */
+data class BoardWithTaskCount(
+    @Embedded val board: BoardEntity,
+    @ColumnInfo(name = "task_count") val taskCount: Int,
+)
 
 /**
  * Acesso à cache local de boards Kanban (ADR-0008).
@@ -17,6 +25,17 @@ interface BoardDao {
 
     @Query("SELECT * FROM boards ORDER BY created_at ASC, id ASC")
     fun observeAll(): Flow<List<BoardEntity>>
+
+    @Query(
+        """
+        SELECT boards.*, COUNT(tasks.id) AS task_count
+        FROM boards
+        LEFT JOIN tasks ON tasks.board_id = boards.id
+        GROUP BY boards.id
+        ORDER BY boards.created_at ASC, boards.id ASC
+        """,
+    )
+    fun observeAllWithTaskCounts(): Flow<List<BoardWithTaskCount>>
 
     @Query("SELECT * FROM boards WHERE id = :id")
     fun observeById(id: Long): Flow<BoardEntity?>
