@@ -29,6 +29,7 @@ import pt.uptomar.dam2026.flowtask.R
 import pt.uptomar.dam2026.flowtask.ui.FlowTaskApp
 import pt.uptomar.dam2026.flowtask.ui.FlowTaskAppTags
 import pt.uptomar.dam2026.flowtask.ui.auth.AuthScreenTags
+import pt.uptomar.dam2026.flowtask.ui.boards.BoardsScreenTags
 import pt.uptomar.dam2026.flowtask.ui.theme.FlowTaskTheme
 
 /**
@@ -108,7 +109,7 @@ class NavigationTest {
     @Test
     fun boardOpensWithItsIdAndBackReturnsToBoards() {
         submitValidLogin()
-        click(R.string.boards_open_example)
+        composeRule.onNodeWithTag(BoardsScreenTags.boardCard(1L)).performClick()
 
         assertCurrentRoute(BoardRoute::class)
         assertEquals(1L, navController.currentBackStackEntry!!.toRoute<BoardRoute>().id)
