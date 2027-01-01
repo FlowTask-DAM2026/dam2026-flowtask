@@ -42,6 +42,12 @@ enum class ErrorCode {
     /** 409: a operação entra em conflito com dados que já existem (por exemplo, um nome repetido). */
     CONFLITO,
 
+    /** 429: limite de utilização de um serviço externo atingido (por exemplo, Groq). */
+    LIMITE_ATINGIDO,
+
+    /** 502: falha ao comunicar com um serviço externo (por exemplo, Groq). */
+    SERVICO_INDISPONIVEL,
+
     /** 500: erro inesperado no servidor. */
     ERRO_INTERNO,
 }
