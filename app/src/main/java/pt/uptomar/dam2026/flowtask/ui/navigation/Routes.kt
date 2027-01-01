@@ -26,7 +26,7 @@ data object CalendarRoute
 data object VoiceRoute
 
 @Serializable
-data object ConfirmationRoute
+data class ConfirmationRoute(val transcript: String = "")
 
 @Serializable
 data object HelpRoute

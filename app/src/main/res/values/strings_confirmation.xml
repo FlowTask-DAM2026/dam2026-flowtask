@@ -1,0 +1,12 @@
+<resources>
+    <string name="confirmation_transcript_label">Texto transcrito</string>
+    <string name="confirmation_reparse_action">Interpretar de novo</string>
+    <string name="confirmation_action_label">Ação entendida</string>
+    <string name="confirmation_action_create_task">Criar tarefa</string>
+    <string name="confirmation_action_create_event">Criar evento</string>
+    <string name="confirmation_unmatched_board_message">O board "%1$s" ainda não existe. Podes escolher outro abaixo ou criá-lo agora.</string>
+    <string name="confirmation_create_board_action">Criar board "%1$s"</string>
+    <string name="confirmation_cancel_action">Cancelar</string>
+    <string name="confirmation_record_again_action">Gravar de novo</string>
+    <string name="confirmation_create_button">Criar</string>
+</resources>

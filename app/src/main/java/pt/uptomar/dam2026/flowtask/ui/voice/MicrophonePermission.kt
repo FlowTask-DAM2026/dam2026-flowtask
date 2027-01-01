@@ -105,6 +105,7 @@ fun VoicePermissionRoute(
     onConfirm: () -> Unit,
     onHelp: () -> Unit,
     onBack: () -> Unit,
+    grantedContent: (@Composable () -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -150,6 +151,7 @@ fun VoicePermissionRoute(
         onConfirm = onConfirm,
         onHelp = onHelp,
         onBack = onBack,
+        grantedContent = grantedContent,
     )
 }
 
@@ -165,6 +167,7 @@ fun VoiceScreenContent(
     onConfirm: () -> Unit,
     onHelp: () -> Unit,
     onBack: () -> Unit,
+    grantedContent: (@Composable () -> Unit)? = null,
 ) {
     FlowTaskScaffold(title = stringResource(R.string.voice_title), onBack = onBack) { padding ->
         Column(
@@ -180,6 +183,10 @@ fun VoiceScreenContent(
                 onRequestPermission = onRequestPermission,
                 onOpenSettings = onOpenSettings,
             )
+
+            if (permissionState == MicrophonePermissionState.GRANTED && grantedContent != null) {
+                grantedContent()
+            }
 
             OutlinedButton(onClick = onConfirm) {
                 Text(stringResource(R.string.voice_go_to_confirmation))

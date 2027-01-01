@@ -1,0 +1,16 @@
+<resources>
+    <string name="event_detail_title">Detalhe do evento</string>
+    <string name="event_detail_edit_title">Editar evento</string>
+    <string name="event_detail_date_label">Data</string>
+    <string name="event_detail_time_label">Horário</string>
+    <string name="event_detail_location_label">Local</string>
+    <string name="event_detail_location_none">Sem local definido</string>
+    <string name="event_detail_description_label">Descrição</string>
+    <string name="event_detail_description_none">Sem descrição.</string>
+    <string name="event_detail_action_edit">Editar</string>
+    <string name="event_detail_action_delete">Apagar</string>
+    <string name="event_delete_title">Apagar evento?</string>
+    <string name="event_delete_message">Tens a certeza de que queres apagar o evento "%1$s"? Esta ação não pode ser anulada.</string>
+    <string name="event_delete_confirm">Apagar</string>
+    <string name="event_delete_cancel">Cancelar</string>
+</resources>
