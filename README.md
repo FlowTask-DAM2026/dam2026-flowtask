@@ -14,7 +14,6 @@ dam2026-flowtask/
 ├── app/          # app Android (Kotlin, Jetpack Compose), aberta pelo Android Studio a partir da raiz
 ├── backend/      # API REST em Spring Boot, com build Gradle próprio (ver backend/README.md)
 ├── docs/         # visão do produto e ADRs
-├── render.yaml   # deploy do backend no Render (ver backend/README.md)
 └── .github/      # template de pull request e workflows de testes
 ```
 
@@ -49,6 +48,15 @@ Abrir a raiz do repositório no Android Studio e correr a configuração `app`. 
 ./gradlew :app:testDebugUnitTest       # testes unitários
 ./gradlew :app:connectedDebugAndroidTest   # testes de UI (precisa de um emulador ou telemóvel ligado)
 ```
+
+Em debug, a app liga-se ao backend local em `http://10.0.2.2:8080/`, o endereço do computador visto do emulador. Num telemóvel físico ligado por USB:
+
+```sh
+adb reverse tcp:8080 tcp:8080
+./gradlew :app:installDebug -PFLOWTASK_API_URL=http://localhost:8080/
+```
+
+O backend só é publicado na Internet na fase final ([ADR-0016](docs/adr/0016-alojamento-azure-container-apps.md)). Até lá, um build de release precisa de `-PFLOWTASK_API_URL=https://...` para ter a que se ligar.
 
 Sempre que se adiciona uma biblioteca, ela entra também no ecrã Sobre (`ui/about/AboutContent.kt`); o teste `AboutLibrariesTest` falha se faltar alguma.
 

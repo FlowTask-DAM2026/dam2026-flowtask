@@ -1,11 +1,11 @@
 # Configuração comum a todos os ambientes. Nenhum segredo fica aqui (ADR-0014): os valores vêm
-# de variáveis de ambiente (no Render) ou do ficheiro backend/.env (em desenvolvimento, fora do
+# de variáveis de ambiente (em produção) ou do ficheiro backend/.env (em desenvolvimento, fora do
 # Git). Ver .env.example para a lista completa.
 spring:
   application:
     name: flowtask-backend
   config:
-    # Em desenvolvimento lê backend/.env, se existir. No Render não existe e é ignorado.
+    # Em desenvolvimento lê backend/.env, se existir. Em produção não existe e é ignorado.
     import: optional:file:.env[.properties]
   datasource:
     url: ${DATABASE_URL}
@@ -26,9 +26,9 @@ spring:
       enabled: false
 
 server:
-  # O Render indica a porta na variável PORT.
+  # A variável PORT permite mudar a porta; o ingress do Azure aponta para a 8080.
   port: ${PORT:8080}
-  # O Render recebe os pedidos em HTTPS e passa-os ao backend em HTTP, com o endereço original nos
+  # O Azure recebe os pedidos em HTTPS e passa-os ao backend em HTTP, com o endereço original nos
   # cabeçalhos X-Forwarded-*. Sem isto, o cabeçalho Location das respostas 201 sairia com http://.
   forward-headers-strategy: framework
 

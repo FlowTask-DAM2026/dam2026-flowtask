@@ -194,7 +194,7 @@ class NetworkLayerTest {
         }
 
         try {
-            executeApiCall<Unit> { throw SocketTimeoutException("Render a acordar") }
+            executeApiCall<Unit> { throw SocketTimeoutException("Servidor a acordar") }
             fail("Timeout devia lançar ServerTimeoutException")
         } catch (ex: ServerTimeoutException) {
             assertTrue(ex.message.contains("demorou"))

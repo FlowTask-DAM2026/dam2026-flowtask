@@ -27,9 +27,9 @@ class AboutLibrariesTest {
     }
 
     @Test
-    fun `external services Groq, Render and Neon are credited`() {
+    fun `external services Groq, Azure and Neon are credited`() {
         val names = AboutContent.services.map { it.name }
-        listOf("Groq", "Render", "Neon").forEach { service ->
+        listOf("Groq", "Microsoft Azure", "Neon").forEach { service ->
             assertTrue("Falta o serviço $service no ecrã Sobre", service in names)
         }
     }

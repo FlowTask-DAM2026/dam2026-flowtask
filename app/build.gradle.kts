@@ -32,8 +32,8 @@ android {
             buildConfigField("String", "API_BASE_URL", "\"$debugApiUrl\"")
         }
         release {
-            // O nome do serviço no Render está no render.yaml, na raiz do repositório.
-            val releaseApiUrl = (providers.gradleProperty("FLOWTASK_API_URL").orNull ?: "https://flowtask-backend.onrender.com/")
+            // Ainda não há backend publicado (ADR-0016): ".invalid" nunca resolve. A tarefa 7.1 põe aqui o URL do Azure.
+            val releaseApiUrl = (providers.gradleProperty("FLOWTASK_API_URL").orNull ?: "https://flowtask-backend.invalid/")
                 .trimEnd('/') + "/"
             buildConfigField("String", "API_BASE_URL", "\"$releaseApiUrl\"")
             optimization {

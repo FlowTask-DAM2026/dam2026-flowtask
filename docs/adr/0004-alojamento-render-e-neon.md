@@ -1,6 +1,6 @@
 # ADR-0004: Alojamento gratuito no Render (backend) e Neon (PostgreSQL)
 
-- **Estado:** Aceite
+- **Estado:** Substituído por [ADR-0016](0016-alojamento-azure-container-apps.md)
 - **Data:** 2026-12-04
 - **Decisores:** Equipa FlowTask
 

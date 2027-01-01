@@ -66,7 +66,7 @@ object AboutContent {
 
     val services = listOf(
         Credit("Groq", R.string.credit_groq, "https://console.groq.com/docs/speech-to-text"),
-        Credit("Render", R.string.credit_render, "https://render.com"),
+        Credit("Microsoft Azure", R.string.credit_azure, "https://azure.microsoft.com/products/container-apps"),
         Credit("Neon", R.string.credit_neon, "https://neon.com"),
     )
 

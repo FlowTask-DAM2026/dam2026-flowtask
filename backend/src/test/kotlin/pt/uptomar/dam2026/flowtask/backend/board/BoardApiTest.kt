@@ -115,7 +115,7 @@ class BoardApiTest(
     }
 
     @Test
-    fun `behind the Render proxy the location uses the public https address`() {
+    fun `behind the hosting proxy the location uses the public https address`() {
         mockMvc.post("/api/boards") {
             with(asUser(ana))
             header("X-Forwarded-Proto", "https")
