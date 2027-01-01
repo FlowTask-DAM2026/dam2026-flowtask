@@ -8,6 +8,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import kotlinx.coroutines.launch
+import pt.uptomar.dam2026.flowtask.data.repository.BoardGateway
+import pt.uptomar.dam2026.flowtask.data.repository.EmptyTaskGateway
+import pt.uptomar.dam2026.flowtask.data.repository.TaskGateway
 import pt.uptomar.dam2026.flowtask.ui.about.AboutScreen
 import pt.uptomar.dam2026.flowtask.ui.auth.AuthGateway
 import pt.uptomar.dam2026.flowtask.ui.auth.LocalAuthGateway
@@ -15,6 +18,7 @@ import pt.uptomar.dam2026.flowtask.ui.auth.LoginScreen
 import pt.uptomar.dam2026.flowtask.ui.auth.RegisterScreen
 import pt.uptomar.dam2026.flowtask.ui.boards.BoardScreen
 import pt.uptomar.dam2026.flowtask.ui.boards.BoardsScreen
+import pt.uptomar.dam2026.flowtask.ui.boards.SampleBoardGateway
 import pt.uptomar.dam2026.flowtask.ui.calendar.CalendarScreen
 import pt.uptomar.dam2026.flowtask.ui.voice.ConfirmationScreen
 import pt.uptomar.dam2026.flowtask.ui.voice.HelpScreen
@@ -31,6 +35,9 @@ fun FlowTaskNavHost(
     navController: NavHostController,
     modifier: Modifier = Modifier,
     authGateway: AuthGateway = LocalAuthGateway,
+    boardGateway: BoardGateway = SampleBoardGateway,
+    taskGateway: TaskGateway = EmptyTaskGateway,
+    onBoardVisited: suspend (Long) -> Unit = {},
 ) {
     val goBack: () -> Unit = { navController.navigateUp() }
     val coroutineScope = rememberCoroutineScope()
@@ -65,12 +72,16 @@ fun FlowTaskNavHost(
                         navController.navigateToLogin()
                     }
                 },
+                boardGateway = boardGateway,
             )
         }
         composable<BoardRoute> { entry ->
             BoardScreen(
                 boardId = entry.toRoute<BoardRoute>().id,
                 onBack = goBack,
+                boardGateway = boardGateway,
+                taskGateway = taskGateway,
+                onBoardVisited = onBoardVisited,
             )
         }
         composable<CalendarRoute> {
