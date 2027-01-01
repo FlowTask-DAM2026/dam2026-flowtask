@@ -34,9 +34,9 @@ Nenhum segredo vai para o repositório ([ADR-0014](../docs/adr/0014-fluxo-de-tra
 | `GROQ_API_KEY` | Transcrição de voz na Groq (fase 5) |
 | `GOOGLE_CLIENT_ID` | Validar o login com Google (fase 2) |
 | `DEMO_PASSWORD`, `DEMO_DATE` | [Dados de exemplo](#dados-de-exemplo) (só no perfil `demo`) |
-| `PORT` | Porta HTTP (o Render define-a; por omissão 8080) |
+| `PORT` | Porta HTTP (por omissão 8080) |
 
-Em desenvolvimento, copia [`.env.example`](.env.example) para `.env` e preenche o que precisares; o `.env` é lido no arranque e está no `.gitignore`. No Render, as mesmas variáveis definem-se no painel do serviço.
+Em desenvolvimento, copia [`.env.example`](.env.example) para `.env` e preenche o que precisares; o `.env` é lido no arranque e está no `.gitignore`. Em produção, as mesmas variáveis definem-se na Container App ([Alojamento](#alojamento)).
 
 Para usar uma branch de desenvolvimento do Neon em vez do Docker, preenche `DATABASE_*` no `.env` e corre sem o perfil local:
 
@@ -52,10 +52,10 @@ O perfil `demo` cria dois utilizadores de teste, `ana.martins@example.com` e `ru
 SPRING_PROFILES_ACTIVE=local,demo ./gradlew bootRun
 ```
 
-- `DEMO_PASSWORD`: a password dos dois utilizadores. Como o repositório é público, não se escreve aqui nem no código: fica no `.env` e no Render, e entra só no relatório.
+- `DEMO_PASSWORD`: a password dos dois utilizadores. Como o repositório é público, não se escreve aqui nem no código: fica no `.env` e nos *secrets* do Azure, e entra só no relatório.
 - `DEMO_DATE` (`AAAA-MM-DD`): os eventos começam na semana desta data. Vazia, conta o dia em que os dados são criados.
 
-Arrancar outra vez não altera nada. Mudar uma das duas variáveis repõe os boards e os eventos dos utilizadores de teste, sem tocar nos outros. Antes da avaliação, muda-se a `DEMO_DATE` no Render para o calendário voltar a ter eventos nas semanas seguintes.
+Arrancar outra vez não altera nada. Mudar uma das duas variáveis repõe os boards e os eventos dos utilizadores de teste, sem tocar nos outros. Antes da avaliação, muda-se a `DEMO_DATE` no Azure para o calendário voltar a ter eventos nas semanas seguintes.
 
 ## Testes
 
@@ -65,33 +65,23 @@ Arrancar outra vez não altera nada. Mudar uma das duas variáveis repõe os boa
 
 Os testes correm contra um PostgreSQL real, num contentor criado pelo Testcontainers (precisa do Docker). O mesmo comando corre no GitHub Actions em cada pull request que mexe em `backend/`.
 
-## Deploy
+## Alojamento
 
-O backend corre no Render e a base de dados no Neon, nos planos grátis ([ADR-0004](../docs/adr/0004-alojamento-render-e-neon.md)). O serviço está descrito no [`render.yaml`](../render.yaml), na raiz do repositório, e a imagem no [`Dockerfile`](Dockerfile). Depois de configurado, cada push na `main` que mexa em `backend/` faz um deploy sozinho.
+O backend ainda não está publicado: o alojamento é a última etapa do desenvolvimento (tarefa [7.1], [ADR-0016](../docs/adr/0016-alojamento-azure-container-apps.md)) e até lá usa-se sempre o backend local. Vai correr no Azure Container Apps, com a imagem do [`Dockerfile`](Dockerfile), e a base de dados no Neon. O passo a passo entra aqui com essa tarefa.
 
-Para configurar pela primeira vez, com o `render.yaml` já na `main`:
+Variáveis a definir na Container App, com os segredos guardados como *secrets*:
 
-1. **Neon** (https://console.neon.tech): criar um projeto `flowtask` com PostgreSQL 17, na região *AWS Europe Central 1 (Frankfurt)*. Em *Connect*, desligar *Connection pooling* (as migrações do Flyway precisam de uma ligação direta) e copiar o servidor, a base de dados, o utilizador e a password.
-2. **Render** (https://dashboard.render.com): *New → Blueprint*, escolher este repositório e preencher as variáveis pedidas:
-   - `DATABASE_URL`: `jdbc:postgresql://<servidor>/<base-de-dados>?sslmode=require`. Começa por `jdbc:` e não leva o utilizador nem a password, ao contrário do endereço que o Neon mostra.
-   - `DATABASE_USER` e `DATABASE_PASSWORD`: os do Neon.
+- `DATABASE_URL`: `jdbc:postgresql://<servidor>/<base-de-dados>?sslmode=require`. Começa por `jdbc:` e não leva o utilizador nem a password, ao contrário do endereço que o Neon mostra. Usa-se a ligação direta, sem *Connection pooling*, porque as migrações do Flyway precisam dela.
+- `DATABASE_USER` e `DATABASE_PASSWORD`: os do Neon.
+- `JWT_SECRET`: gerado com `openssl rand -base64 48`.
+- `GROQ_API_KEY` e `GOOGLE_CLIENT_ID`.
+- `SPRING_PROFILES_ACTIVE=demo`, `DEMO_PASSWORD` e `DEMO_DATE`: ver [Dados de exemplo](#dados-de-exemplo).
 
-   - `DEMO_PASSWORD` e `DEMO_DATE`: ver [Dados de exemplo](#dados-de-exemplo).
-
-   O `JWT_SECRET` é gerado pelo Render. Uma variável acrescentada ao `render.yaml` depois desta configuração não volta a ser pedida: preenche-se à mão em *Environment*, no painel do serviço, antes do merge que precisa dela.
-3. Esperar pelo fim do deploy e confirmar, com o URL que o Render atribuiu:
-   ```sh
-   curl https://<serviço>.onrender.com/actuator/health
-   # {"groups":["liveness","readiness"],"status":"UP"}
-   ```
-
-Até a autenticação da fase 2 existir, todas as rotas `/api/**` respondem 403 em produção.
-
-O Render adormece o serviço após 15 minutos sem pedidos, e o primeiro pedido a seguir demora pouco mais de 1 minuto. Para experimentar a imagem no computador com os mesmos limites de memória e CPU, com o `.env` preenchido (`DATABASE_*` de uma branch de desenvolvimento do Neon):
+Para experimentar a imagem no computador com os limites de memória e CPU previstos no Azure, com o `.env` preenchido (`DATABASE_*` de uma branch de desenvolvimento do Neon):
 
 ```sh
 docker build -t flowtask-backend .
-docker run --rm -m 512m --memory-swap 512m --cpus 0.1 -p 8080:8080 --env-file .env flowtask-backend
+docker run --rm -m 1g --memory-swap 1g --cpus 0.5 -p 8080:8080 --env-file .env flowtask-backend
 ```
 
 ## Estrutura

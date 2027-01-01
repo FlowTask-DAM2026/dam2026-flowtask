@@ -114,7 +114,7 @@
     <string name="credit_postgresql">Base de dados do servidor</string>
     <string name="credit_testcontainers">Testes do backend com PostgreSQL real</string>
     <string name="credit_groq">Transcrição de voz (modelo Whisper)</string>
-    <string name="credit_render">Alojamento do backend</string>
+    <string name="credit_azure">Alojamento do backend</string>
     <string name="credit_neon">Alojamento da base de dados</string>
 
     <!-- Ecrã de ajuda dos comandos de voz (ADR-0011, ADR-0012, issue #44) -->

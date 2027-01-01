@@ -8,7 +8,7 @@ import org.springframework.context.annotation.Configuration
 /**
  * Relógio usado para saber que dia é hoje (`LocalDate.now(clock)`).
  *
- * O servidor do Render está em UTC; com a hora de Portugal, "hoje" é o mesmo dia para o backend e
+ * O servidor de produção está em UTC; com a hora de Portugal, "hoje" é o mesmo dia para o backend e
  * para quem usa a app, também perto da meia-noite. Nos testes troca-se por um relógio fixo.
  */
 @Configuration

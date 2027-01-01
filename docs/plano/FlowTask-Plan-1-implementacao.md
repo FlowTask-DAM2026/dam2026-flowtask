@@ -1,7 +1,7 @@
 ---
 status: proposto
 date: 2026-12-05
-relaciona-se-com: ADR-0001 a ADR-0015
+relaciona-se-com: ADR-0001 a ADR-0016
 ---
 
 # FlowTask-Plan-1: Plano de implementação
@@ -12,11 +12,12 @@ Este plano assume as decisões dos [ADRs](../adr/README.md) e não as volta a di
 
 ## Restrições orientadoras
 
-1. **O backend vai à frente da app.** Uma fase da app só começa quando os endpoints que chama estão na `main` do backend e publicados no Render. Construir contra um contrato adivinhado é o retrabalho que este plano quer evitar.
-2. **Cada fase termina testável à mão.** A última tarefa de cada fase da app é um walkthrough com passos numerados, corrido no emulador e num telemóvel físico. A fase não está feita até ele passar.
+1. **O backend vai à frente da app.** Uma fase da app só começa quando os endpoints que chama estão na `main` e correm no backend local. Construir contra um contrato adivinhado é o retrabalho que este plano quer evitar.
+2. **Cada fase termina testável à mão.** A última tarefa de cada fase da app é um walkthrough com passos numerados, corrido no emulador e num telemóvel físico, contra o backend local. A fase não está feita até ele passar.
 3. **Adiar é permitido; refazer não.** Quando algo espera por uma fase seguinte, é construído para que essa fase acrescente e não reescreva. O caso principal são os formulários de tarefa e evento, que a voz reaproveita (ADR-0012).
 4. **Nenhum ecrã com dados está acessível sem sessão.** A navegação separa as rotas públicas (login, registo, sobre) das restantes desde a Fase 2.
-5. **Tudo grátis.** Nenhuma tarefa pode depender de um serviço pago ou de um cartão de crédito (ADR-0004, ADR-0005).
+5. **Sem custos para a equipa.** Só se usam planos grátis e os créditos do Azure que a equipa já tem (ADR-0005, ADR-0016).
+6. **O alojamento é a última etapa.** Nenhuma tarefa das Fases 0 a 6 depende do backend publicado na Internet. O deploy abre a Fase 7 (ADR-0016).
 
 ## Estratégia de testes
 
@@ -48,13 +49,13 @@ Escritos como testes com nome logo que o comportamento existe, e nunca apagados 
 | # | Fase | Produz | Precisa de | Tamanho |
 |---|---|---|---|---|
 | 0 | Fundações | Estrutura da app, dependências, navegação, ecrã Sobre, esqueleto do backend | nada | M |
-| 1 | Backend base | Esquema e migrações, API REST de boards, tarefas e eventos, deploy no Render com Neon, dados de exemplo | Fase 0 | L |
+| 1 | Backend base | Esquema e migrações, API REST de boards, tarefas e eventos, dados de exemplo | Fase 0 | L |
 | 2 | Autenticação | Registo, login com email e Google, JWT e refresh token, controlo de acesso, camada de rede e ecrãs de login na app | Fase 1 | L |
 | 3 | Boards e tarefas | Cache Room, lista de boards, board Kanban com 3 colunas, formulário de tarefa | Fase 2 | L |
 | 4 | Calendário e eventos | Vista de calendário, formulário de evento, detalhe e remoção | Fase 2 (pode correr em paralelo com a Fase 3) | M |
 | 5 | Voz | Permissão e gravação, endpoint de transcrição com a Groq, parser com testes, ecrã de confirmação, ajuda | Fases 3 e 4 (o parser pode começar logo após a Fase 0) | L |
 | 6 | Qualidade | Estados de erro e sem rede, revisão de usabilidade, comentários, README, verificação final | Fases 3, 4 e 5 | M |
-| 7 | Entrega | Builds assinados, publicação na Google Play, relatório, disponibilidade, preparação da defesa | Fase 6 | M |
+| 7 | Entrega | Deploy no Azure Container Apps, builds assinados, publicação na Google Play, relatório, disponibilidade, preparação da defesa | Fase 6 | M |
 
 **Prioridade:** P0 é necessário para cumprir as regras da UC ou a funcionalidade central; P1 é importante mas pode ser simplificado se o prazo apertar; P2 é opcional. **Tamanho:** XS (menos de 2 horas), S (cerca de meio dia), M (1 a 2 dias), L (3 a 4 dias).
 
@@ -77,7 +78,7 @@ Escritos como testes com nome logo que o comportamento existe, e nunca apagados 
 
 ### Fase 1 — Backend base
 
-**Objetivo:** O backend guarda boards, tarefas e eventos numa base de dados real, com validação e erros uniformes, e já está publicado no Render.
+**Objetivo:** O backend guarda boards, tarefas e eventos numa base de dados real, com validação e erros uniformes.
 
 **Precisa de:** Fase 0.
 
@@ -87,12 +88,11 @@ Escritos como testes com nome logo que o comportamento existe, e nunca apagados 
 - **[1.4] API REST de boards.** CRUD de boards do utilizador autenticado. *(P0, S)*
 - **[1.5] API REST de tarefas.** CRUD de tarefas dentro de um board. *(P0, M)*
 - **[1.6] API REST de eventos.** CRUD de eventos do calendário do utilizador. *(P0, M)*
-- **[1.7] Deploy no Render com base de dados no Neon.** Pôr o backend acessível na Internet com custo zero. *(P0, M)*
 - **[1.8] Dados de exemplo realistas e utilizadores de teste.** Preencher a base de dados com conteúdos que pareçam reais, como pedem as regras da UC. *(P0, S)*
 
-**Concluída quando:** as migrações Flyway correm do zero numa base de dados vazia; os endpoints de boards, tarefas e eventos validam os dados e devolvem erros no formato uniforme; o URL público do Render responde em `/actuator/health`; há dados de exemplo realistas para os utilizadores de teste.
+**Concluída quando:** as migrações Flyway correm do zero numa base de dados vazia; os endpoints de boards, tarefas e eventos validam os dados e devolvem erros no formato uniforme; há dados de exemplo realistas para os utilizadores de teste.
 
-**Porquê nesta ordem.** O deploy entra cedo porque 512 MB para Spring Boot é o maior risco técnico do alojamento grátis (ADR-0004).
+**Porquê nesta ordem.** A app só começa quando os endpoints que chama existem. A antiga tarefa [1.7], de deploy, passou a [7.1] (ADR-0016).
 
 ### Fase 2 — Autenticação
 
@@ -109,20 +109,20 @@ Escritos como testes com nome logo que o comportamento existe, e nunca apagados 
 - **[2.7] Guardar a sessão em segurança.** Guardar tokens e preferências com DataStore e Android Keystore. *(P0, S)*
 - **[2.8] Ecrãs de login e registo.** Permitir entrar e criar conta com email e password. *(P0, M)*
 - **[2.9] Login com Google na app.** Botão "Entrar com Google" usando o Credential Manager. *(P1, S)*
-- **[2.10] Walkthrough da fase 2 (autenticação).** Provar à mão, num emulador e num telemóvel físico, que a autenticação funciona contra o backend em produção. *(P0, S)*
+- **[2.10] Walkthrough da fase 2 (autenticação).** Provar à mão, num emulador e num telemóvel físico, que a autenticação funciona contra o backend local. *(P0, S)*
 
 **Concluída quando:** pedido sem token devolve 401 e pedido a recurso de outro utilizador devolve 404; um token expirado é renovado sem o utilizador perceber; os testes de integração da API passam; o walkthrough da fase passa no emulador e num telemóvel físico.
 
 *Walkthrough:*
 
-1. Instalar a app de debug com o URL do backend do Render.
+1. Arrancar o backend local e instalar a app de debug ligada a ele (README, "Correr a app").
 2. *Criar conta* com um email novo e uma password de 8 caracteres → os boards, com o board "Pessoal".
 3. *Sair* → o ecrã de login. Entrar com o mesmo email e password → os boards.
 4. Entrar com uma password errada → "Email ou password incorretos".
 5. Registar o mesmo email outra vez → "Já existe uma conta com este email".
 6. *Entrar com Google* com uma conta do telemóvel → os boards.
 7. Fechar a app por completo e abrir de novo → continua com sessão.
-8. Com o backend a dormir (15 minutos sem pedidos), abrir a app → "A ligar ao servidor..." e depois os boards.
+8. Sair, correr `docker compose pause` em `backend/` para simular o servidor a acordar e entrar → "A ligar ao servidor…". Correr `docker compose unpause` em menos de 30 segundos → os boards.
 9. Em modo avião, tentar entrar → "Sem ligação à Internet".
 
 **Porquê nesta ordem.** Sem autenticação, os endpoints de dados teriam de receber o id do utilizador como parâmetro e seriam reescritos depois.
@@ -141,7 +141,7 @@ Escritos como testes com nome logo que o comportamento existe, e nunca apagados 
 - **[3.6] Detalhe e remoção de tarefa.** Ver todos os dados de uma tarefa, editar e apagar com confirmação. *(P1, S)*
 - **[3.7] Walkthrough da fase 3 (boards e tarefas).** Provar à mão que boards e tarefas funcionam de ponta a ponta, com e sem rede. *(P0, S)*
 
-**Concluída quando:** criar, editar, mover e apagar tarefas funciona contra o backend em produção; apagar exige sempre confirmação; sem rede, os dados já vistos continuam visíveis; o walkthrough da fase passa.
+**Concluída quando:** criar, editar, mover e apagar tarefas funciona contra o backend local; apagar exige sempre confirmação; sem rede, os dados já vistos continuam visíveis; o walkthrough da fase passa.
 
 *Walkthrough:*
 
@@ -233,19 +233,20 @@ Escritos como testes com nome logo que o comportamento existe, e nunca apagados 
 
 ### Fase 7 — Entrega
 
-**Objetivo:** A app está publicada na Google Play, entregue no e-learning, e o backend fica disponível durante toda a avaliação.
+**Objetivo:** O backend está alojado no Azure, a app está publicada na Google Play e entregue no e-learning, e o backend fica disponível durante toda a avaliação.
 
 **Precisa de:** Fase 6.
 
-- **[7.1] Assinatura e builds de release.** Gerar a app assinada para a loja e para o e-learning. *(P0, M)*
-- **[7.2] Publicação na Google Play.** Publicar a app com a conta fornecida pelos docentes. *(P0, S)*
-- **[7.3] Relatório PDF.** Relatório assinado digitalmente por cada autor. *(P0, S)*
-- **[7.4] Disponibilidade durante a avaliação.** Garantir que o backend e os serviços estão sempre disponíveis para avaliação. *(P0, S)*
-- **[7.5] Preparar a defesa.** Preparar os 40 minutos de defesa, incluindo alterações de código ao vivo. *(P1, S)*
+- **[7.1] Deploy no Azure Container Apps com base de dados no Neon.** Pôr o backend acessível na Internet com os créditos do Azure. *(P0, M)*
+- **[7.2] Assinatura e builds de release.** Gerar a app assinada para a loja e para o e-learning. *(P0, M)*
+- **[7.3] Publicação na Google Play.** Publicar a app com a conta fornecida pelos docentes. *(P0, S)*
+- **[7.4] Relatório PDF.** Relatório assinado digitalmente por cada autor. *(P0, S)*
+- **[7.5] Disponibilidade durante a avaliação.** Garantir que o backend e os serviços estão sempre disponíveis para avaliação. *(P0, S)*
+- **[7.6] Preparar a defesa.** Preparar os 40 minutos de defesa, incluindo alterações de código ao vivo. *(P1, S)*
 
-**Concluída quando:** a app está na Google Play; aPK, código e relatório PDF entregues no e-learning; o repositório é público; o backend responde no dia da defesa.
+**Concluída quando:** o URL público do Azure responde em `/actuator/health`; a app está na Google Play; APK, código e relatório PDF entregues no e-learning; o repositório é público; o backend responde no dia da defesa.
 
-**Porquê nesta ordem.** A revisão da Google Play pode demorar dias, por isso esta fase deve começar com margem antes do prazo.
+**Porquê nesta ordem.** O deploy vem primeiro porque o APK de release e a Google Play precisam do URL público. A revisão da Google Play pode demorar dias, por isso esta fase deve começar com margem antes do prazo.
 
 ## Trabalho em paralelo
 
@@ -263,10 +264,11 @@ Lembretes e notificações, eventos recorrentes, partilha de boards, colunas con
 
 ## Riscos em aberto
 
-1. **Spring Boot em 512 MB no Render** ([1.7]): o deploy entra na Fase 1 para os problemas de memória aparecerem cedo.
+1. **Deploy só no fim** ([7.1]): os problemas do alojamento aparecem perto da entrega. Antes da Fase 7, correr a imagem do backend no computador com os limites do Azure (backend/README.md, "Alojamento").
 2. **Qualidade da transcrição em pt-PT** ([5.9]): gravar comandos reais assim que [5.2] existir, para ajustar o parser cedo.
-3. **Login com Google** ([2.4], [2.5], [2.9], [7.1]): depende de configuração externa e das SHA-1. Se o prazo apertar, o login com email cobre a regra da UC e o Google fica para o fim (por isso é P1).
-4. **Revisão da Google Play** ([7.2]): pode demorar dias; submeter com margem.
+3. **Login com Google** ([2.4], [2.5], [2.9], [7.2]): depende de configuração externa e das SHA-1. Se o prazo apertar, o login com email cobre a regra da UC e o Google fica para o fim (por isso é P1).
+4. **Revisão da Google Play** ([7.3]): pode demorar dias; submeter com margem.
+5. **Créditos do Azure** ([7.1], [7.5]): se acabarem ou expirarem, o backend para. Criar um alerta de orçamento e confirmar o saldo antes da avaliação.
 
 ## Como julgar este plano
 

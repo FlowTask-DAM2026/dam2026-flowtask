@@ -15,8 +15,8 @@ import retrofit2.converter.kotlinx.serialization.asConverterFactory
  * Fábrica central da camada de rede com Retrofit + OkHttp + `kotlinx.serialization` (ADR-0003,
  * ADR-0007, ADR-0013, issue #20).
  *
- * - Usa timeouts de 60 segundos para acomodar o arranque a frio do backend no plano gratuito do
- *   Render (ADR-0004).
+ * - Usa timeouts de 60 segundos para acomodar o arranque a frio do backend no Azure
+ *   Container Apps (ADR-0016).
  * - Junta `Authorization: Bearer` automaticamente e renova o access token com o refresh token sem
  *   intervenção do utilizador.
  * - Oculta o cabeçalho `Authorization` nos logs de debug para nunca escrever tokens no Logcat.

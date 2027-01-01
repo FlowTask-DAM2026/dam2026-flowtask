@@ -36,7 +36,7 @@ object FlowTaskFeedbackTags {
 
 /**
  * Estado de carregamento partilhado entre todos os ecrãs. Quando [isServerWaking] é verdadeiro
- * (ex.: primeiro pedido após 15 minutos no plano gratuito do Render, ADR-0004), explica ao
+ * (ex.: primeiro pedido com o backend sem réplicas ativas no Azure, ADR-0016), explica ao
  * utilizador porque pode demorar alguns segundos.
  */
 @Composable

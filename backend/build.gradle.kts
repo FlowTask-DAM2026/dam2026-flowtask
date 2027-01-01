@@ -35,13 +35,13 @@ dependencies {
     // Spring Security + Resource Server: autenticação com JWT e controlo de acesso (ADR-0007).
     implementation("org.springframework.boot:spring-boot-starter-security")
     implementation("org.springframework.boot:spring-boot-starter-security-oauth2-resource-server")
-    // Spring Data JPA + PostgreSQL: acesso à base de dados no Neon (ADR-0004).
+    // Spring Data JPA + PostgreSQL: acesso à base de dados no Neon (ADR-0016).
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     runtimeOnly("org.postgresql:postgresql")
     // Flyway: migrações versionadas do esquema e dados de exemplo.
     implementation("org.springframework.boot:spring-boot-starter-flyway")
     implementation("org.flywaydb:flyway-database-postgresql")
-    // Actuator: /actuator/health, usado pelo Render para saber se o serviço está vivo.
+    // Actuator: /actuator/health, usado pelo Azure para saber se o serviço está vivo.
     implementation("org.springframework.boot:spring-boot-starter-actuator")
     // Só em desenvolvimento: o perfil local arranca o PostgreSQL do compose.yaml sozinho.
     developmentOnly("org.springframework.boot:spring-boot-docker-compose")

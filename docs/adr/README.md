@@ -9,7 +9,7 @@ Cada ficheiro regista uma decisão de arquitetura, com o contexto, as opções c
 | [0001](0001-registar-decisoes-com-adrs.md) | Registar as decisões de arquitetura com ADRs | Aceite |
 | [0002](0002-app-android-nativa-kotlin-compose.md) | App Android nativa em Kotlin com Jetpack Compose | Aceite |
 | [0003](0003-backend-rest-proprio-spring-boot.md) | Backend REST próprio em Spring Boot (Kotlin) | Aceite |
-| [0004](0004-alojamento-render-e-neon.md) | Alojamento gratuito no Render e Neon (PostgreSQL) | Aceite |
+| [0004](0004-alojamento-render-e-neon.md) | Alojamento gratuito no Render e Neon (PostgreSQL) | Substituído pelo 0016 |
 | [0005](0005-transcricao-de-voz-groq-whisper.md) | Transcrição de voz com Whisper na Groq, através do backend | Aceite |
 | [0006](0006-interpretacao-por-palavras-chave.md) | Interpretação com um parser próprio de palavras-chave | Aceite |
 | [0007](0007-autenticacao-email-google-jwt.md) | Autenticação com email/password ou Google, com JWT do backend | Aceite |
@@ -21,11 +21,12 @@ Cada ficheiro regista uma decisão de arquitetura, com o contexto, as opções c
 | [0013](0013-arquitetura-da-app-mvvm-simples.md) | Arquitetura da app: MVVM simples com bibliotecas Jetpack | Aceite |
 | [0014](0014-fluxo-de-trabalho-github-e-entrega.md) | Fluxo de trabalho no GitHub e entrega | Parcialmente substituído pelo 0015 |
 | [0015](0015-board-branches-e-pull-requests.md) | Board, branches e pull requests no modelo do Thoth | Aceite |
+| [0016](0016-alojamento-azure-container-apps.md) | Alojamento no Azure Container Apps, na fase final | Aceite |
 
 ## Visão geral
 
 ```
-[App Android]                                   [Backend Spring Boot @ Render]        [Serviços externos]
+[App Android]                                   [Backend @ Azure Container Apps]      [Serviços externos]
  Compose + ViewModels                            REST + Spring Security (JWT)
  Room (cache) + DataStore (tokens)  ── HTTPS ──▶ Boards / Tarefas / Eventos  ───────▶ Neon (PostgreSQL)
  Microfone (MediaRecorder)                       Proxy de transcrição        ───────▶ Groq (Whisper)
@@ -40,13 +41,13 @@ Fluxo de um comando de voz: gravar áudio → backend → Groq devolve texto →
 |---|---|
 | Desenvolvimento nativo, Kotlin, interface em português | ADR-0002 |
 | Componente de hardware com sentido para o tema | Microfone, ADR-0005 |
-| API REST que guarda/altera dados, sem Firebase | ADR-0003, ADR-0004 |
+| API REST que guarda/altera dados, sem Firebase | ADR-0003, ADR-0016 |
 | Dados guardados localmente | ADR-0008 |
 | Autenticação e controlo de acesso | ADR-0007 |
 | Validação na inserção e edição, confirmação de remoções, mensagens de erro | ADR-0010, ADR-0012 |
 | Código de terceiros justificado e referenciado; ecrã "Sobre" | ADR-0013, ADR-0014 |
 | GitHub com evolução e contributos, repositório público | ADR-0014, ADR-0015 |
-| Publicação na Google Play, APK, relatório, recursos disponíveis na avaliação | ADR-0004, ADR-0014 |
+| Publicação na Google Play, APK, relatório, recursos disponíveis na avaliação | ADR-0014, ADR-0016 |
 
 ## Plano de implementação
 
