@@ -1,0 +1,26 @@
+<resources>
+    <string name="boards_new_action">Novo board</string>
+    <string name="boards_empty_title">Ainda não tens boards</string>
+    <string name="boards_empty_description">Cria um board para começar a organizar as tuas tarefas.</string>
+    <string name="boards_task_count_zero">Sem tarefas</string>
+    <string name="boards_task_count_one">1 tarefa</string>
+    <string name="boards_task_count_many">%1$d tarefas</string>
+    <string name="boards_options_content_description">Opções do board</string>
+    <string name="boards_action_rename">Renomear</string>
+    <string name="boards_action_delete">Apagar</string>
+
+    <string name="boards_dialog_create_title">Novo board</string>
+    <string name="boards_dialog_rename_title">Renomear board</string>
+    <string name="boards_dialog_name_label">Nome do board</string>
+    <string name="boards_dialog_create_confirm">Criar</string>
+    <string name="boards_dialog_rename_confirm">Guardar</string>
+    <string name="boards_dialog_cancel">Cancelar</string>
+
+    <string name="boards_error_name_required">O nome do board é obrigatório.</string>
+    <string name="boards_error_name_too_long">O nome tem no máximo 60 caracteres.</string>
+    <string name="boards_error_name_duplicate">Já existe um board com este nome.</string>
+
+    <string name="boards_delete_title">Apagar board?</string>
+    <string name="boards_delete_message">Vais apagar o board "%1$s". Todas as tarefas deste board também vão ser apagadas e esta ação não pode ser anulada.</string>
+    <string name="boards_delete_confirm">Apagar</string>
+</resources>
