@@ -1,11 +1,14 @@
 package pt.uptomar.dam2026.flowtask.di
 
 import android.content.Context
+import pt.uptomar.dam2026.flowtask.data.local.FlowTaskDatabase
 import pt.uptomar.dam2026.flowtask.data.remote.FlowTaskNetwork
 import pt.uptomar.dam2026.flowtask.data.repository.AuthRepository
+import pt.uptomar.dam2026.flowtask.data.repository.BoardRepository
+import pt.uptomar.dam2026.flowtask.data.repository.EventRepository
+import pt.uptomar.dam2026.flowtask.data.repository.TaskRepository
 import pt.uptomar.dam2026.flowtask.data.session.SessionStore
 import pt.uptomar.dam2026.flowtask.data.session.SessionTokenProvider
-import pt.uptomar.dam2026.flowtask.data.local.FlowTaskDatabase
 
 /**
  * Contentor de dependências da app: injeção de dependências manual, sem Hilt (ADR-0013).
@@ -40,11 +43,39 @@ class AppContainer(
             sessionStore = sessionStore,
             tokenProvider = tokenProvider,
             json = network.json,
+            clearLocalCache = { database.clearCache() },
         )
     }
 
     /** Instância única da cache local Room (ADR-0008), criada apenas quando é acedida. */
     val database: FlowTaskDatabase by lazy {
         FlowTaskDatabase.build(applicationContext)
+    }
+
+    /** Repositório online-primeiro de boards Kanban (Fase 3, issue #25). */
+    val boardRepository: BoardRepository by lazy {
+        BoardRepository(
+            boardApi = network.boardApi,
+            boardDao = database.boardDao(),
+            json = network.json,
+        )
+    }
+
+    /** Repositório online-primeiro de tarefas (Fase 3, issue #25). */
+    val taskRepository: TaskRepository by lazy {
+        TaskRepository(
+            taskApi = network.taskApi,
+            taskDao = database.taskDao(),
+            json = network.json,
+        )
+    }
+
+    /** Repositório online-primeiro de eventos do calendário (Fase 4, issue #30). */
+    val eventRepository: EventRepository by lazy {
+        EventRepository(
+            eventApi = network.eventApi,
+            eventDao = database.eventDao(),
+            json = network.json,
+        )
     }
 }
