@@ -22,8 +22,16 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import pt.uptomar.dam2026.flowtask.R
+import pt.uptomar.dam2026.flowtask.data.repository.BoardGateway
+import pt.uptomar.dam2026.flowtask.data.repository.EmptyEventGateway
+import pt.uptomar.dam2026.flowtask.data.repository.EmptyTaskGateway
+import pt.uptomar.dam2026.flowtask.data.repository.EmptyVoiceGateway
+import pt.uptomar.dam2026.flowtask.data.repository.EventGateway
+import pt.uptomar.dam2026.flowtask.data.repository.TaskGateway
+import pt.uptomar.dam2026.flowtask.data.repository.VoiceGateway
 import pt.uptomar.dam2026.flowtask.ui.auth.AuthGateway
 import pt.uptomar.dam2026.flowtask.ui.auth.LocalAuthGateway
+import pt.uptomar.dam2026.flowtask.ui.boards.SampleBoardGateway
 import pt.uptomar.dam2026.flowtask.ui.navigation.FlowTaskNavHost
 import pt.uptomar.dam2026.flowtask.ui.navigation.TopLevelDestination
 import pt.uptomar.dam2026.flowtask.ui.navigation.VoiceRoute
@@ -43,6 +51,11 @@ object FlowTaskAppTags {
 fun FlowTaskApp(
     navController: NavHostController = rememberNavController(),
     authGateway: AuthGateway = LocalAuthGateway,
+    boardGateway: BoardGateway = SampleBoardGateway,
+    taskGateway: TaskGateway = EmptyTaskGateway,
+    eventGateway: EventGateway = EmptyEventGateway,
+    voiceGateway: VoiceGateway = EmptyVoiceGateway,
+    onBoardVisited: suspend (Long) -> Unit = {},
 ) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
@@ -80,6 +93,11 @@ fun FlowTaskApp(
         FlowTaskNavHost(
             navController = navController,
             authGateway = authGateway,
+            boardGateway = boardGateway,
+            taskGateway = taskGateway,
+            eventGateway = eventGateway,
+            voiceGateway = voiceGateway,
+            onBoardVisited = onBoardVisited,
             modifier = Modifier
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding),

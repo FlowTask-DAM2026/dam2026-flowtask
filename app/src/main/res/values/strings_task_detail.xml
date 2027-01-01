@@ -1,0 +1,16 @@
+<resources>
+    <string name="task_detail_title">Detalhe da tarefa</string>
+    <string name="task_detail_edit_title">Editar tarefa</string>
+    <string name="task_detail_column_label">Coluna</string>
+    <string name="task_detail_priority_label">Prioridade</string>
+    <string name="task_detail_due_date_label">Data limite</string>
+    <string name="task_detail_due_date_none">Sem data limite</string>
+    <string name="task_detail_description_label">Descrição</string>
+    <string name="task_detail_description_none">Sem descrição.</string>
+    <string name="task_detail_action_edit">Editar</string>
+    <string name="task_detail_action_delete">Apagar</string>
+    <string name="task_delete_title">Apagar tarefa?</string>
+    <string name="task_delete_message">Tens a certeza de que queres apagar a tarefa "%1$s"? Esta ação não pode ser anulada.</string>
+    <string name="task_delete_confirm">Apagar</string>
+    <string name="task_delete_cancel">Cancelar</string>
+</resources>
